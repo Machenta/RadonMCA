@@ -9,9 +9,12 @@
   import { addPeak, analyze, CHAINS, CHANNELS, count, energy, energyTicks, ISOTOPES, mev, moveRegion, stack, validRegion, type Line } from '$lib/core'
   import { app, store } from '$lib/state.svelte'
 
-  /** While `adding`, the next drag or click on the spectrum marks a new peak. */
-  let { bins, calibration, adding = $bindable(false), class: size = '' }:
-    { bins: number[]; calibration: Line | null; adding?: boolean; class?: string } = $props()
+  /**
+   * `bins` can be negative after a subtraction. `other` is drawn as a line on top.
+   * While `adding`, the next drag or click on the spectrum marks a new peak.
+   */
+  let { bins, other = null, calibration, adding = $bindable(false), class: size = '' }:
+    { bins: number[]; other?: { name: string; bins: number[] } | null; calibration: Line | null; adding?: boolean; class?: string } = $props()
 
   let box: HTMLDivElement
   let plot = $state.raw<uPlot>()
@@ -38,11 +41,15 @@
     .filter(({ at }) => at >= 0 && at <= CHANNELS))
   const channels = Array.from({ length: CHANNELS + 1 }, (_, i) => i)
   // Each step covers [channel, channel + 1), so the last needs a right edge.
-  const data = $derived([channels, [...bins, bins.at(-1) ?? 0]] as uPlot.AlignedData)
+  const data = $derived([
+    channels, [...bins, bins.at(-1) ?? 0], other ? [...other.bins, other.bins.at(-1) ?? 0] : channels.map(() => null),
+  ] as uPlot.AlignedData)
 
   const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
   const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 })
+  /** The power of ten that a value fits under, for the ends of the log scale. */
+  const decade = (n: number) => 10 ** Math.ceil(Math.log10(Math.max(10, n)))
   function drawRegions(u: uPlot) {
     const { ctx, bbox } = u
     const px = uPlot.pxRatio
@@ -224,11 +231,14 @@
       scales: {
         x: { time: false, min: view.min, max: view.max, auto: false },
         y: log
-          ? { distr: 4, asinh: 1, range: (_, __, max) => [0, 10 ** Math.ceil(Math.log10(Math.max(10, max)))] }
-          : { range: (_, __, max) => [0, Math.max(4, max * (markers.length ? 1.18 : 1.05))] },
+          ? { distr: 4, asinh: 1, range: (_, min, max) => [min < 0 ? -decade(-min) : 0, decade(max)] }
+          : { range: (_, min, max) => [Math.min(0, min * 1.05), Math.max(4, max * (markers.length ? 1.18 : 1.05))] },
       },
       series: [{}, {
         stroke: color, width: 1.5, fill: color + '30', points: { show: false },
+        paths: uPlot.paths.stepped!({ align: 1 }),
+      }, {
+        stroke: css('--foreground'), width: 1.25, points: { show: false },
         paths: uPlot.paths.stepped!({ align: 1 }),
       }],
       axes: [
@@ -253,10 +263,10 @@
           labelFont: axis.font,
           incrs: [1, 2, 5, 10, 20, 50, 100, 200, 500, 1e3, 2e3, 5e3, 1e4, 2e4, 5e4, 1e5, 2e5, 5e5, 1e6, 1e7, 1e8, 1e9],
           ...(log && { splits: (u: uPlot) => {
-            const top = u.scales.y!.max!
-            return [0, ...Array.from({ length: Math.round(Math.log10(top)) + 1 }, (_, i) => 10 ** i)]
+            const powers = (top: number) => top > 0 ? Array.from({ length: Math.round(Math.log10(top)) + 1 }, (_, i) => 10 ** i) : []
+            return [...powers(-u.scales.y!.min!).map(n => -n).reverse(), 0, ...powers(u.scales.y!.max!)]
           }, filter: (_: uPlot, splits: number[]) => splits }),
-          values: (_, splits) => splits.map(v => v === null ? '' : v >= 1e4 ? v / 1000 + 'k' : String(v)),
+          values: (_, splits) => splits.map(v => v === null ? '' : Math.abs(v) >= 1e4 ? v / 1000 + 'k' : String(v)),
         },
       ],
       hooks: {
@@ -299,7 +309,7 @@
   <div class="flex flex-wrap items-center gap-2">
     <output class="text-muted-foreground w-full text-sm sm:mr-auto sm:w-auto">
       {#if adding}Drag across a peak, or click its middle
-      {:else if hover !== null}<strong class="text-foreground font-semibold">{count(bins[hover] ?? 0)}</strong> counts in channel {hover}{calibration ? `, ${mev(energy(calibration, hover + .5))} MeV` : ''}
+      {:else if hover !== null}<strong class="text-foreground font-semibold">{count(bins[hover] ?? 0)}</strong> counts{other ? `, ${count(other.bins[hover] ?? 0)} in the other run,` : ''} in channel {hover}{calibration ? `, ${mev(energy(calibration, hover + .5))} MeV` : ''}
       {:else if zoomed}Double-click the spectrum to reset the zoom
       {:else}Drag across the spectrum to zoom{/if}
     </output>
@@ -330,7 +340,7 @@
     aria-valuemin={Math.floor(view.min)}
     aria-valuemax={Math.ceil(view.max) - 1}
     aria-valuenow={hover ?? Math.floor(view.min)}
-    aria-valuetext={hover === null ? 'No channel selected' : `Channel ${hover}, ${bins[hover]} counts`}
+    aria-valuetext={hover === null ? 'No channel selected' : `Channel ${hover}, ${count(bins[hover] ?? 0)} counts`}
     onkeydown={key}
   ></div>
   <div class="pointer-events-none absolute" style:left="{frame.left}px" style:top="{frame.top}px" style:width="{frame.width}px" style:height="{frame.height}px">
@@ -349,6 +359,12 @@
     {/if}
   </div>
   </div>
+  {#if other}
+    <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+      <span class="flex items-center gap-2"><i class="h-0.5 w-4 rounded" style:background="var(--spectrum)"></i>This run</span>
+      <span class="flex min-w-0 items-center gap-2"><i class="bg-foreground h-0.5 w-4 shrink-0 rounded"></i><span class="truncate">{other.name}</span></span>
+    </div>
+  {/if}
   {#if calibration}
     <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
       <span id="marks" class="text-muted-foreground text-sm">Mark isotopes</span>

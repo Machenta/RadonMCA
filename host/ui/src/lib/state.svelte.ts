@@ -36,6 +36,9 @@ class App {
   axis = $state(stored('axis', (v): v is string => v === 'energy' || v === 'channel', 'energy'))
   /** The decay chains marked on calibrated spectra. */
   marks = $state.raw<Chain[]>(stored('marks', (v): v is Chain[] => Array.isArray(v) && v.every(c => CHAINS.includes(c)), ['Radon']))
+  /** The run that others are compared with in Analysis, and how the spectrum shows it. */
+  reference = $state(stored('reference', (v): v is string => typeof v === 'string', ''))
+  comparison = $state(stored('comparison', (v): v is string => v === 'overlay' || v === 'subtract', 'overlay'))
   /** By gain. New runs receive these. */
   calibrations = $state.raw<Record<string, Calibration>>({})
   page = $state<Page>('live')

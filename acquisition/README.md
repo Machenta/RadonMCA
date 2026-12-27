@@ -51,6 +51,8 @@ The detector enforces the preset, so a run ends on time without a host. Invalid 
     ctest --test-dir build/acquisition --output-on-failure
     build/acquisition/simulator --speed 10
 
+Add `--strength 0.05` for something like a blank sample.
+
 Firmware, with Pico SDK 2.1.1 and `PICO_SDK_PATH` set:
 
     cmake -S acquisition/pico -B build/pico -DPICO_BOARD=pico

@@ -7,9 +7,11 @@
   import { Badge } from '$lib/components/ui/badge'
   import { Button, buttonVariants } from '$lib/components/ui/button'
   import { Input } from '$lib/components/ui/input'
+  import { Label } from '$lib/components/ui/label'
   import * as Select from '$lib/components/ui/native-select'
-  import { analyze, centre, count, energy, MAX_PEAKS, mev, near, peakRates, title, validRegion, when, type Peak, type Run } from '$lib/core'
-  import { app, read, runLink } from '$lib/state.svelte'
+  import * as ToggleGroup from '$lib/components/ui/toggle-group'
+  import { analyze, centre, compare, count, energy, MAX_PEAKS, mev, near, peakRates, title, validRegion, when, type Peak, type Run } from '$lib/core'
+  import { app, read, runLink, store } from '$lib/state.svelte'
   import Calibrate from '../parts/Calibrate.svelte'
   import EditRun from '../parts/EditRun.svelte'
   import { history } from '../parts/history.svelte'
@@ -33,6 +35,25 @@
     } catch { if (wanted === id) missing = true }
   }
   $effect(() => { if (id && !live) load(id) })
+
+  // Channels only line up between runs at the same gain.
+  const comparable = $derived(app.runs.filter(r => r.id !== id && r.gain === run?.gain))
+  const reference = $derived(comparable.some(r => r.id === app.reference) ? app.reference : '')
+  const mismatch = $derived(app.runs.find(r => r.id === app.reference && r.id !== id && r.gain !== run?.gain))
+  const onDetector = $derived(reference !== '' && reference === app.current?.id)
+  let loaded = $state.raw<Run | null>(null)
+  $effect(() => {
+    const wanted = reference
+    if (!wanted || onDetector || !app.online) return
+    read<Run>('/runs/' + wanted).then(r => { if (wanted === reference) loaded = r }, () => { /* retried on reconnect */ })
+  })
+  const other = $derived(onDetector ? app.current : loaded?.id === reference ? loaded : null)
+  const factor = $derived(run && other?.live_us ? run.live_us / other.live_us : 0)
+  const scaled = $derived(other && factor ? { name: title(other), bins: other.bins.map(n => n * factor) } : null)
+  const subtracting = $derived(scaled !== null && app.comparison === 'subtract')
+  const shownBins = $derived(run && scaled && subtracting ? run.bins.map((n, i) => n - scaled.bins[i]!) : run?.bins ?? [])
+  const compared = $derived(run && other && factor
+    ? app.peaks.filter(validRegion).map(r => ({ number: r.number, ...compare(run.bins, other.bins, factor, r) })) : [])
 
   const results = $derived(app.peaks.map(r => run && validRegion(r) ? { ...analyze(run.bins, r), centre: centre(run.bins, r) } : null))
   const rows = $derived(app.peaks.map(({ number }, i) => ({ number, peak: results[i] })))
@@ -97,7 +118,25 @@
   </div>
   {#if run.notes}<p class="mt-2 max-w-prose text-sm whitespace-pre-wrap">{run.notes}</p>{/if}
 
-  <div class="mt-5"><Spectrum bins={run.bins} bind:adding calibration={run.calibration} class="h-[clamp(280px,42vh,520px)]" /></div>
+  <div class="mt-5 flex flex-wrap items-center gap-2">
+    <Label for="reference">Compare with</Label>
+    <Select.Root id="reference" class="w-full max-w-xs" bind:value={() => reference, v => { app.reference = v; store('reference', v) }}>
+      <option value="">No other run</option>
+      {#each comparable as r (r.id)}<option value={r.id}>{title(r)}{r.id === app.current?.id ? ' (on the detector)' : ''}</option>{/each}
+    </Select.Root>
+    {#if scaled}
+      <ToggleGroup.Root type="single" variant="outline" size="sm" class="overflow-hidden rounded-md" aria-label="Show the other run as"
+        bind:value={() => app.comparison, v => { if (v) { app.comparison = v; store('comparison', v) } }}>
+        <ToggleGroup.Item value="overlay">Overlay</ToggleGroup.Item>
+        <ToggleGroup.Item value="subtract">Subtract</ToggleGroup.Item>
+      </ToggleGroup.Root>
+      <span class="text-muted-foreground text-sm">{subtracting ? 'Subtracted after scaling' : 'Scaled'} by {+factor.toPrecision(3)} to match live time</span>
+    {:else if mismatch}
+      <span class="text-muted-foreground text-sm">{title(mismatch)} is not compared because it used gain ×{mismatch.gain}</span>
+    {/if}
+  </div>
+
+  <div class="mt-4"><Spectrum bins={shownBins} other={subtracting ? null : scaled} bind:adding calibration={run.calibration} class="h-[clamp(280px,42vh,520px)]" /></div>
 
   <section class="mt-6">
     <div class="flex items-center justify-between">
@@ -110,7 +149,7 @@
         <thead class="text-muted-foreground"><tr>
           <th class="text-left font-normal">Peak</th><th class="font-normal">First<span class="max-sm:sr-only">{' '}channel</span></th><th class="font-normal">Last<span class="max-sm:sr-only">{' '}channel</span></th>
           <th class="font-normal">Center</th>
-          <th class="font-normal max-sm:hidden">Gross</th><th class="font-normal max-sm:hidden">Background</th><th class="font-normal">Net<span class="max-sm:sr-only">{' '}counts</span></th><th><span class="sr-only">Remove</span></th>
+          <th class="font-normal max-sm:hidden">Gross</th><th class="font-normal max-sm:hidden">Baseline</th><th class="font-normal">Net<span class="max-sm:sr-only">{' '}counts</span></th><th><span class="sr-only">Remove</span></th>
         </tr></thead>
         <tbody>
           {#each rows as { number, peak }, i (number)}
@@ -141,12 +180,34 @@
       </table>
     </div>
     <p class="text-muted-foreground mt-2 text-sm">
-      Background is a straight line fitted to 16 channels on each side. The ± is one standard deviation. Results are not calibrated to activity or concentration.
+      The baseline is a straight line through 16 channels on each side. The ± is one standard deviation. Results are not calibrated to activity or concentration.
     </p>
     {:else}
-      <p class="text-muted-foreground mt-2 text-sm">No peaks marked. Add one to count what is above its background.</p>
+      <p class="text-muted-foreground mt-2 text-sm">No peaks marked. Add one to count what is above its baseline.</p>
     {/if}
   </section>
+
+  {#if scaled && compared.length}
+    <section class="mt-8">
+      <h2 class="break-words">Compared with {scaled.name}</h2>
+      <table class="mt-2 w-full text-right text-sm [&_td]:py-2 [&_td]:pl-3 [&_th]:py-2 [&_th]:pl-3 [&_th:first-child]:pl-0 [&_tr]:border-b">
+        <thead class="text-muted-foreground"><tr>
+          <th class="text-left font-normal">Peak</th><th class="font-normal">This run</th><th class="font-normal">Other, scaled</th><th class="font-normal">Difference</th>
+        </tr></thead>
+        <tbody>
+          {#each compared as { number, own, other, difference } (number)}
+            <tr>
+              <th scope="row" class="text-left font-medium whitespace-nowrap">
+                <i class="mr-2 inline-block size-3 rounded-sm" style:background="var(--peak-{number})"></i>{number}
+              </th>
+              {@render counts(own)}{@render counts(other)}{@render counts(difference, true)}
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+      <p class="text-muted-foreground mt-2 text-sm">Net counts over this run's live time. A difference under about twice its ± can easily be chance.</p>
+    </section>
+  {/if}
 
   {#if app.peaks.length}
     <section class="mt-8">
@@ -160,6 +221,10 @@
 {:else if !id}
   <p class="text-muted-foreground mt-8">Runs appear here once the detector has recorded some counts.</p>
 {/if}
+
+{#snippet counts({ net, error }: { net: number; error: number }, strong = false)}
+  <td class="whitespace-nowrap"><span class={strong ? 'font-semibold' : ''}>{count(net)}</span> <span class="text-muted-foreground max-sm:block">± {count(error)}</span></td>
+{/snippet}
 
 {#snippet position(kev: number)}
   {mev(kev)} MeV

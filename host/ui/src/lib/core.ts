@@ -94,6 +94,16 @@ export function analyze(bins: number[], region: Region) {
   return subtract(sum(first, last), sum(first - SIDEBAND, first - 1) + sum(last + 1, last + SIDEBAND), region)
 }
 
+/** Net counts of two runs in one region, with the other run scaled by `factor` to the same live time. */
+export function compare(bins: number[], other: number[], factor: number, region: Region) {
+  const a = analyze(bins, region), b = analyze(other, region)
+  return {
+    own: { net: a.net, error: a.error },
+    other: { net: factor * b.net, error: factor * b.error },
+    difference: { net: a.net - factor * b.net, error: Math.hypot(a.error, factor * b.error) },
+  }
+}
+
 /**
  * Mean position of the net counts in the upper half of the peak, on an axis where
  * channel n covers n to n + 1. Leaving out the lower half keeps the long tail that
@@ -223,7 +233,8 @@ export function progress(run: Run): { fraction: number; text: string } | null {
   return { fraction, text: `${Math.floor(fraction * 100)}% of ${goal}` + (done > 0 ? `, about ${span(left)} left` : '') }
 }
 
-export const count = (n: number) => Math.round(n).toLocaleString('en-US')
+// Adding 0 turns a rounded -0 into 0.
+export const count = (n: number) => (Math.round(n) + 0).toLocaleString('en-US')
 export const rate = (r: Summary) => (r.live_us ? r.accepted / r.live_us * 1e6 : 0).toFixed(2)
 export const when = (ms: number) =>
   new Date(ms).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })

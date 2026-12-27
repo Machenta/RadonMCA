@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import {
-  analyze, centre, clock, near, stack, energyTicks, fit, addPeak, defaultPeaks, historyRanges, moveRegion, restorePeaks, peakRates, progress, search, span, validRegion,
+  analyze, centre, clock, compare, count, near, stack, energyTicks, fit, addPeak, defaultPeaks, historyRanges, moveRegion, restorePeaks, peakRates, progress, search, span, validRegion,
   type Point, type Run, type Summary,
 } from './core'
 
@@ -51,6 +51,18 @@ test('labels that would overlap move to another row', () => {
   const at = (...xs: number[]) => xs.map(at => ({ at, width: 40 }))
   expect(stack(at(200, 100, 144), 4, 3)).toEqual([0, 0, 0])
   expect(stack(at(100, 110, 120, 130, 150, 300), 4, 3)).toEqual([0, 1, 2, null, 0, 0])
+})
+
+test('another run is scaled before it is compared', () => {
+  const flat = (level: number, net: number) => Array.from({ length: 1024 }, (_, i) => level + (i === 110 ? net : 0))
+  // 32 channels and 32 sideband channels, so the errors are sqrt(gross + background).
+  const r = compare(flat(4, 144), flat(8, 64), .5, { first: 100, last: 131 })
+  expect(r.own).toEqual({ net: 144, error: 20 })
+  expect(r.other.net).toBe(32)
+  expect(r.other.error).toBeCloseTo(.5 * Math.sqrt(576), 9)
+  expect(r.difference.net).toBe(112)
+  expect(r.difference.error).toBeCloseTo(Math.hypot(20, 12), 9)
+  expect(count(-.3)).toBe('0')
 })
 
 // The same numbers are used in src/calibration.rs.

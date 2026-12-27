@@ -37,16 +37,18 @@ static uint64_t next_event(double rate) {
 }
 
 int main(int argc, char **argv) {
-    double speed = 1;
+    double speed = 1, strength = 1;
     long seconds = 0, seed = time(NULL);
     for (int i = 1; i < argc; i += 2) {
         if (i + 1 < argc && !strcmp(argv[i], "--speed")) speed = atof(argv[i + 1]);
+        else if (i + 1 < argc && !strcmp(argv[i], "--strength")) strength = atof(argv[i + 1]);
         else if (i + 1 < argc && !strcmp(argv[i], "--seconds")) seconds = atol(argv[i + 1]);
         else if (i + 1 < argc && !strcmp(argv[i], "--seed")) seed = atol(argv[i + 1]);
         else speed = 0;
     }
-    if (!(speed > 0) || seconds < 0) {
-        fprintf(stderr, "Usage: simulator [--speed N] [--seconds N] [--seed N]\n"
+    if (!(speed > 0) || !(strength >= 0) || seconds < 0) {
+        fprintf(stderr, "Usage: simulator [--speed N] [--strength N] [--seconds N] [--seed N]\n"
+                        "--strength multiplies the radon signal, so 0.05 is like a blank sample.\n"
                         "--seconds runs that much simulated time without waiting, then exits.\n");
         return 2;
     }
@@ -54,7 +56,8 @@ int main(int argc, char **argv) {
     // About 12 keV per channel: Po-210 at 5.30, Po-218 at 6.00 and Po-214 at 7.69 MeV.
     for (int i = 1; i < CHANNELS; i++)
         cumulative[i] = cumulative[i - 1] + 0.11 + 5 * exp(-i / 56.)
-            + 60 * alpha(i, 432) + 590 * alpha(i, 490) + 790 * alpha(i, 631);
+            + strength * (60 * alpha(i, 432) + 590 * alpha(i, 490) + 790 * alpha(i, 631));
+    const double rate = cumulative[CHANNELS - 1] / 22; // about 82 per second at full strength
 
     static const double shape[] = {.25, .7, 1, .75, .35, .1};
     static Acquisition a;
@@ -63,14 +66,14 @@ int main(int argc, char **argv) {
     acquisition_start(&a, 0, 1, (Preset){ENDLESS, 0});
     CommandReader reader = {0};
     uint32_t boot = (uint32_t)mrand48(), seq = 0;
-    uint64_t clock = 0, event = next_event(82);
+    uint64_t clock = 0, event = next_event(rate);
     if (!seconds) fcntl(STDIN_FILENO, F_SETFL, fcntl(STDIN_FILENO, F_GETFL) | O_NONBLOCK);
     while (!seconds || seq < (uint32_t)seconds) {
         for (int i = 0; i < RATE; i++, clock++) {
             if (!--event) {
                 double height = 2 * draw_channel() * a.gain;
                 for (int j = 0; j < 6; j++) wave[(clock + j) & 7] += shape[j] * height;
-                event = next_event(82);
+                event = next_event(rate);
             }
             int code = 2112 + (int)lround(wave[clock & 7]) + (int)(drand48() * 7) - 3;
             wave[clock & 7] = 0;
