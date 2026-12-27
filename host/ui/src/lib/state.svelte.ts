@@ -29,7 +29,7 @@ export const read = async <T>(path: string): Promise<T> => (await request(path))
 class App {
   live = $state.raw<Live | null>(null)
   online = $state(false)
-  runs = $state.raw<Summary[]>([])
+  #saved = $state.raw<Summary[]>([])
   info = $state.raw<Info | null>(null)
   peaks = $state<Peak[]>(restorePeaks(stored('regions', (v): v is unknown => true, null)) ?? defaultPeaks.map(p => ({ ...p })))
   /** What the spectrum shows along its axis once a run is calibrated. */
@@ -43,6 +43,13 @@ class App {
   chosen = $state('')
 
   current = $derived(this.live?.run ?? null)
+  /** Saved runs, newest first. The one on the detector is always up to date. */
+  runs = $derived.by((): Summary[] => {
+    const run = this.current
+    if (!run) return this.#saved
+    if (this.#saved.some(r => r.id === run.id)) return this.#saved.map(r => r.id === run.id ? run : r)
+    return run.running && run.accepted ? [run, ...this.#saved] : this.#saved
+  })
   ready = $derived(this.online && this.live?.link === 'receiving')
   status = $derived.by((): { text: string; tone: 'good' | 'idle' | 'bad' } => {
     if (!this.online) return { text: 'Host offline', tone: 'bad' }
@@ -62,7 +69,7 @@ class App {
   }
 
   refresh = async () => {
-    try { this.runs = await read('/runs') } catch { /* shown as offline, and retried on reconnect */ }
+    try { this.#saved = await read('/runs') } catch { /* shown as offline, and retried on reconnect */ }
   }
 
   loadCalibrations = async () => {
