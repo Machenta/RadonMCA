@@ -13,7 +13,7 @@
   const run = $derived(app.current)
   const series = $derived(app.live?.series ?? null)
   const goal = $derived(run && progress(run))
-  const over = history(() => run && { id: run.id, growing: run.running, ranges: '' })
+  const over = history(() => run && { id: run.id, growing: run.running, peaks: [] })
   const lines = $derived([{
     label: 'Counts per second',
     color: '--spectrum',
@@ -45,7 +45,7 @@
     </div>
   {/if}
 
-  <div class="mt-5"><Spectrum bins={run.bins} regions={app.regions} calibration={run.calibration} class="h-[clamp(300px,52vh,620px)]" /></div>
+  <div class="mt-5"><Spectrum bins={run.bins} calibration={run.calibration} class="h-[clamp(300px,52vh,620px)]" /></div>
   <div class="mt-5"><Readings {run} /></div>
 
   <section class="mt-8">

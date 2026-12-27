@@ -1,13 +1,15 @@
 <script lang="ts">
   import Download from '@lucide/svelte/icons/download'
+  import Plus from '@lucide/svelte/icons/plus'
   import Trash from '@lucide/svelte/icons/trash-2'
+  import X from '@lucide/svelte/icons/x'
   import * as Alert from '$lib/components/ui/alert-dialog'
   import { Badge } from '$lib/components/ui/badge'
   import { Button, buttonVariants } from '$lib/components/ui/button'
   import { Input } from '$lib/components/ui/input'
   import * as Select from '$lib/components/ui/native-select'
-  import { analyze, centre, count, energy, mev, historyRanges, peakRates, title, validRegion, when, type Region, type Run } from '$lib/core'
-  import { app, read, runLink, store } from '$lib/state.svelte'
+  import { analyze, centre, count, energy, MAX_PEAKS, mev, peakRates, title, validRegion, when, type Peak, type Run } from '$lib/core'
+  import { app, read, runLink } from '$lib/state.svelte'
   import Calibrate from '../parts/Calibrate.svelte'
   import EditRun from '../parts/EditRun.svelte'
   import { history } from '../parts/history.svelte'
@@ -17,6 +19,7 @@
 
   let saved = $state.raw<Run | null>(null)
   let missing = $state(false)
+  let adding = $state(false)
   const id = $derived(app.chosen || app.current?.id || '')
   const live = $derived(id === app.current?.id)
   const run = $derived(live ? app.current : saved?.id === id ? saved : null)
@@ -31,21 +34,21 @@
   }
   $effect(() => { if (id && !live) load(id) })
 
-  const peaks = $derived(app.regions.map(r => run && validRegion(r) ? { ...analyze(run.bins, r), centre: centre(run.bins, r) } : null))
-  // The graph follows the last valid regions while a number is being typed.
-  let regions = $state.raw<Region[]>([])
+  const results = $derived(app.peaks.map(r => run && validRegion(r) ? { ...analyze(run.bins, r), centre: centre(run.bins, r) } : null))
+  const rows = $derived(app.peaks.map(({ number }, i) => ({ number, peak: results[i] })))
+  // The graph waits for a pause in dragging or typing.
+  let settled = $state.raw<Peak[]>([])
   $effect(() => {
-    const next = $state.snapshot(app.regions)
+    const next = $state.snapshot(app.peaks)
     if (!next.every(validRegion)) return
-    store('regions', next)
-    const timer = setTimeout(() => (regions = next), regions.length ? 400 : 0)
+    const timer = setTimeout(() => (settled = next), settled.length ? 400 : 0)
     return () => clearTimeout(timer)
   })
-  const over = history(() => run && regions.length ? { id: run.id, growing: live && run.running, ranges: historyRanges(regions) } : null)
-  const lines = $derived(regions.map((_, i) => ({
-    label: `Peak ${i + 1}`,
-    color: `--peak-${i + 1}`,
-    values: peakRates(over.points, regions, i),
+  const over = history(() => run && settled.length ? { id: run.id, growing: live && run.running, peaks: settled } : null)
+  const lines = $derived(over.peaks.map(({ number }, i) => ({
+    label: `Peak ${number}`,
+    color: `--peak-${number}`,
+    values: peakRates(over.points, over.peaks, i),
   })))
 
   async function remove(r: Run) {
@@ -66,7 +69,7 @@
   </Select.Root>
   {#if run}
     <EditRun {run} onsaved={() => { if (!live) load(id) }} />
-    <Calibrate {run} centres={peaks.map(p => p?.centre ?? null)} onsaved={() => { if (!live) load(id) }} />
+    <Calibrate {run} centres={results.map(p => p?.centre ?? null)} onsaved={() => { if (!live) load(id) }} />
     <Button variant="outline" href="/api/runs/{run.id}/csv" download><Download />Export CSV</Button>
     {#if !live}
       <Alert.Root>
@@ -94,26 +97,30 @@
   </div>
   {#if run.notes}<p class="mt-2 max-w-prose text-sm whitespace-pre-wrap">{run.notes}</p>{/if}
 
-  <div class="mt-5"><Spectrum bins={run.bins} regions={app.regions} calibration={run.calibration} class="h-[clamp(280px,42vh,520px)]" /></div>
+  <div class="mt-5"><Spectrum bins={run.bins} bind:adding calibration={run.calibration} class="h-[clamp(280px,42vh,520px)]" /></div>
 
   <section class="mt-6">
-    <h2>Peaks</h2>
-    <div class="-mx-1 overflow-x-auto px-1">
-      <table class="mt-2 w-full text-right text-sm [&_td]:py-2 [&_td]:pl-3 [&_th]:py-2 [&_th]:pl-3 [&_th:first-child]:pl-0 [&_tr]:border-b">
+    <div class="flex items-center justify-between">
+      <h2>Peaks</h2>
+      <Button variant="outline" size="sm" disabled={adding || app.peaks.length >= MAX_PEAKS} onclick={() => (adding = true)}><Plus />Add peak</Button>
+    </div>
+    {#if app.peaks.length}
+    <div class="relative -mx-1 overflow-x-auto px-1">
+      <table class="mt-2 w-full text-right text-sm [&_td]:py-2 [&_td]:pl-1.5 sm:[&_td]:pl-3 [&_th]:py-2 [&_th]:pl-1.5 sm:[&_th]:pl-3 [&_th:first-child]:pl-0 [&_tr]:border-b">
         <thead class="text-muted-foreground"><tr>
-          <th class="text-left font-normal">Peak</th><th class="font-normal">First channel</th><th class="font-normal">Last channel</th>
+          <th class="text-left font-normal">Peak</th><th class="font-normal">First<span class="max-sm:sr-only">{' '}channel</span></th><th class="font-normal">Last<span class="max-sm:sr-only">{' '}channel</span></th>
           <th class="font-normal">Center</th>
-          <th class="font-normal">Gross</th><th class="font-normal">Background</th><th class="font-normal">Net counts</th>
+          <th class="font-normal max-sm:hidden">Gross</th><th class="font-normal max-sm:hidden">Background</th><th class="font-normal">Net<span class="max-sm:sr-only">{' '}counts</span></th><th><span class="sr-only">Remove</span></th>
         </tr></thead>
         <tbody>
-          {#each peaks as peak, i (i)}
+          {#each rows as { number, peak }, i (number)}
             <tr>
               <th scope="row" class="text-left font-medium whitespace-nowrap">
-                <i class="mr-2 inline-block size-3 rounded-sm" style:background="var(--peak-{i + 1})"></i>{i + 1}
+                <i class="mr-1.5 inline-block size-3 sm:mr-2 rounded-sm" style:background="var(--peak-{number})"></i>{number}
               </th>
               {#each ['first', 'last'] as const as edge (edge)}
-                <td><Input class="ml-auto w-20 text-right" type="number" min="16" max="1007" aria-invalid={!peak}
-                  aria-label="Peak {i + 1} {edge} channel" bind:value={app.regions[i]![edge]} /></td>
+                <td><Input class="ml-auto w-20 text-right max-sm:w-14 max-sm:[appearance:textfield] max-sm:px-1.5" type="number" min="16" max="1007" aria-invalid={!peak}
+                  aria-label="Peak {number} {edge} channel" bind:value={app.peaks[i]![edge]} /></td>
               {/each}
               {#if peak}
                 <td class="whitespace-nowrap">
@@ -121,11 +128,13 @@
                   {:else if run.calibration}{mev(energy(run.calibration, peak.centre))} MeV
                   {:else}{peak.centre.toFixed(1)}{/if}
                 </td>
-                <td>{count(peak.gross)}</td><td>{count(peak.background)}</td>
-                <td class="font-semibold whitespace-nowrap">{count(peak.net)} <span class="text-muted-foreground font-normal">± {count(peak.error)}</span></td>
+                <td class="max-sm:hidden">{count(peak.gross)}</td><td class="max-sm:hidden">{count(peak.background)}</td>
+                <td class="font-semibold whitespace-nowrap">{count(peak.net)} <span class="text-muted-foreground font-normal max-sm:block">± {count(peak.error)}</span></td>
               {:else}
                 <td colspan="4" class="text-destructive">Use channels 16 to 1007, first before last</td>
               {/if}
+              <td class="w-9"><Button variant="ghost" size="icon-sm" aria-label="Remove peak {number}"
+                onclick={() => (app.peaks = app.peaks.filter(p => p.number !== number))}><X /></Button></td>
             </tr>
           {/each}
         </tbody>
@@ -134,12 +143,17 @@
     <p class="text-muted-foreground mt-2 text-sm">
       Background is a straight line fitted to 16 channels on each side. The ± is one standard deviation. Results are not calibrated to activity or concentration.
     </p>
+    {:else}
+      <p class="text-muted-foreground mt-2 text-sm">No peaks marked. Add one to count what is above its background.</p>
+    {/if}
   </section>
 
-  <section class="mt-8">
-    <h2 class="mb-2">Net counts per second over time</h2>
-    <TimeChart points={over.points} {lines} class="h-56" />
-  </section>
+  {#if app.peaks.length}
+    <section class="mt-8">
+      <h2 class="mb-2">Net counts per second over time</h2>
+      <TimeChart points={over.points} {lines} class="h-56" />
+    </section>
+  {/if}
   <div class="mt-8"><Readings {run} /></div>
 {:else if missing}
   <p class="text-muted-foreground mt-8">This run no longer exists. Choose another one above.</p>

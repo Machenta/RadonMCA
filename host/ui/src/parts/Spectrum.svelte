@@ -6,17 +6,25 @@
   import uPlot from 'uplot'
   import { Button } from '$lib/components/ui/button'
   import * as ToggleGroup from '$lib/components/ui/toggle-group'
-  import { analyze, CHANNELS, count, energy, energyTicks, mev, validRegion, type Line, type Region } from '$lib/core'
+  import { addPeak, analyze, CHANNELS, count, energy, energyTicks, mev, moveRegion, validRegion, type Line } from '$lib/core'
   import { app, store } from '$lib/state.svelte'
 
-  let { bins, regions, calibration, class: size = '' }:
-    { bins: number[]; regions: Region[]; calibration: Line | null; class?: string } = $props()
+  /** While `adding`, the next drag or click on the spectrum marks a new peak. */
+  let { bins, calibration, adding = $bindable(false), class: size = '' }:
+    { bins: number[]; calibration: Line | null; adding?: boolean; class?: string } = $props()
 
   let box: HTMLDivElement
   let plot = $state.raw<uPlot>()
   let scale = $state('linear')
   let hover = $state<number | null>(null)
   let view = $state({ min: 0, max: CHANNELS })
+  // Where uPlot placed the plotting area, for the controls laid over it.
+  let frame = $state.raw({ left: 0, top: 0, width: 0, height: 0 })
+  const toPixel = (x: number) => (x - view.min) / (view.max - view.min) * frame.width
+  const handles = $derived(app.peaks.filter(validRegion).flatMap(peak => {
+    const a = Math.max(0, toPixel(peak.first)), b = Math.min(frame.width, toPixel(peak.last + 1))
+    return b > a ? [{ peak, a, b, first: peak.first >= view.min, last: peak.last < view.max }] : []
+  }))
   // Plain numbers, because every update from the host brings a new object.
   const offset = $derived(calibration?.offset_kev)
   const slope = $derived(calibration?.kev_per_channel)
@@ -35,21 +43,28 @@
     ctx.save()
     ctx.font = `500 ${12 * px}px "IBM Plex Sans Variable", sans-serif`
     ctx.textAlign = 'center'
-    regions.forEach((r, i) => {
-      if (!validRegion(r)) return
+    let free = -Infinity
+    for (const r of app.peaks.filter(validRegion).sort((p, q) => p.first - q.first)) {
       const clamp = (x: number) => Math.max(bbox.left, Math.min(bbox.left + bbox.width, x))
       const a = clamp(u.valToPos(r.first, 'x', true)), b = clamp(u.valToPos(r.last + 1, 'x', true))
-      if (b - a < 1) return
-      const color = css(`--peak-${i + 1}`)
+      if (b - a < 1) continue
+      const color = css(`--peak-${r.number}`)
       ctx.globalAlpha = .13
       ctx.fillStyle = color
       ctx.fillRect(a, bbox.top, b - a, bbox.height)
       ctx.globalAlpha = 1
       ctx.fillRect(a, bbox.top - 3 * px, b - a, 3 * px)
       ctx.fillStyle = css('--foreground')
-      ctx.fillText(u.width < 560 ? String(i + 1) : `Peak ${i + 1}`, (a + b) / 2, bbox.top - 25 * px)
-      ctx.fillText(u.width < 560 ? compact.format(analyze(bins, r).net) : count(analyze(bins, r).net), (a + b) / 2, bbox.top - 10 * px)
-    })
+      const { net } = analyze(bins, r)
+      const middle = (a + b) / 2, narrow = u.width < 560
+      const label = narrow ? String(r.number) : `Peak ${r.number}`, value = narrow ? compact.format(net) : count(net)
+      const width = (text: string) => ctx.measureText(text).width / 2
+      // Close neighbours lose their counts first, then their names. The table has both.
+      if (middle - width(label) < free) continue
+      ctx.fillText(label, middle, bbox.top - 25 * px)
+      if (middle - width(value) >= free) ctx.fillText(value, middle, bbox.top - 10 * px)
+      free = middle + Math.max(width(label), width(value)) + 4 * px
+    }
     ctx.restore()
   }
 
@@ -86,18 +101,65 @@
     if (max - min >= 8) plot?.setScale('x', { min: Math.max(0, min), max: Math.min(CHANNELS, max) })
   }
   function showPeaks() {
-    const valid = regions.filter(validRegion)
+    const valid = app.peaks.filter(validRegion)
     if (valid.length) show(Math.min(...valid.map(r => r.first)) - 60, Math.max(...valid.map(r => r.last)) + 60)
   }
   function key(e: KeyboardEvent) {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]
-    if (e.key === 'Escape') show(0, CHANNELS)
+    if (e.key === 'Escape') { if (adding) adding = false; else show(0, CHANNELS) }
     if (!step || !plot) return
     e.preventDefault()
     const from = hover ?? Math.floor((view.min + view.max) / 2)
     const next = Math.max(Math.ceil(view.min), Math.min(Math.ceil(view.max) - 1, from + step * (e.shiftKey ? 10 : 1)))
     plot.setCursor({ left: plot.valToPos(next + .5, 'x'), top: 0 })
   }
+
+  /** Follows a pointer until release, reporting its position in channels. */
+  function drag(e: PointerEvent, move: (at: number) => void, done?: (at: number) => void) {
+    if (e.button || !e.isPrimary) return
+    e.preventDefault()
+    const target = e.currentTarget as HTMLElement
+    target.focus({ preventScroll: true })
+    target.setPointerCapture(e.pointerId)
+    const at = (e: PointerEvent) => {
+      const { left } = plot!.over.getBoundingClientRect()
+      return view.min + Math.max(0, Math.min(frame.width, e.clientX - left)) / frame.width * (view.max - view.min)
+    }
+    const listen = new AbortController(), { signal } = listen
+    target.addEventListener('pointermove', e => move(at(e)), { signal })
+    target.addEventListener('pointerup', e => { listen.abort(); done?.(at(e)) }, { signal })
+    target.addEventListener('lostpointercapture', () => listen.abort(), { signal })
+    target.addEventListener('pointercancel', () => { listen.abort(); marked = null }, { signal })
+    move(at(e))
+  }
+
+  type Part = 'first' | 'last' | 'both'
+  function change(number: number, part: Part, from: { first: number; last: number }, by: number) {
+    const peak = app.peaks.find(p => p.number === number)
+    if (peak) Object.assign(peak, moveRegion(from, part, by))
+  }
+  function grab(e: PointerEvent, number: number, part: Part) {
+    const { first, last } = app.peaks.find(p => p.number === number)!
+    let start: number | undefined
+    drag(e, at => { start ??= at; change(number, part, { first, last }, at - start) })
+  }
+  function nudge(e: KeyboardEvent, number: number, part: Part) {
+    const step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]
+    if (!step) return
+    e.preventDefault()
+    e.stopPropagation()
+    change(number, part, app.peaks.find(p => p.number === number)!, step * (e.shiftKey ? 10 : 1))
+  }
+
+  let marked = $state<{ from: number; to: number } | null>(null)
+  function mark(e: PointerEvent) {
+    drag(e, at => (marked = { from: marked?.from ?? at, to: at }), at => {
+      app.peaks = addPeak(app.peaks, marked?.from ?? at, at)
+      marked = null
+      adding = false
+    })
+  }
+  $effect(() => { if (adding) box.parentElement?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) })
 
   $effect(() => {
     void mode.current // colors are read when the chart is built
@@ -157,6 +219,11 @@
       hooks: {
         init: [touch],
         drawAxes: [drawRegions],
+        draw: [u => {
+          const { offsetLeft: left, offsetTop: top, clientWidth: width, clientHeight: height } = u.over
+          if (left !== frame.left || top !== frame.top || width !== frame.width || height !== frame.height)
+            frame = { left, top, width, height }
+        }],
         setCursor: [u => {
           const { left } = u.cursor
           hover = left === undefined || left < 0 ? null : Math.min(CHANNELS - 1, Math.floor(u.posToVal(left, 'x')))
@@ -175,7 +242,7 @@
   })
 
   $effect(() => {
-    void JSON.stringify(regions)
+    void JSON.stringify(app.peaks)
     const next = data
     untrack(() => {
       // Keep the zoom, but fit the height to the new counts.
@@ -187,13 +254,15 @@
 <div>
   <div class="flex flex-wrap items-center gap-2">
     <output class="text-muted-foreground w-full text-sm sm:mr-auto sm:w-auto">
-      {#if hover !== null}<strong class="text-foreground font-semibold">{count(bins[hover] ?? 0)}</strong> counts in channel {hover}{calibration ? `, ${mev(energy(calibration, hover + .5))} MeV` : ''}
+      {#if adding}Drag across a peak, or click its middle
+      {:else if hover !== null}<strong class="text-foreground font-semibold">{count(bins[hover] ?? 0)}</strong> counts in channel {hover}{calibration ? `, ${mev(energy(calibration, hover + .5))} MeV` : ''}
       {:else if zoomed}Double-click the spectrum to reset the zoom
       {:else}Drag across the spectrum to zoom{/if}
     </output>
-    <Button class="max-sm:mr-auto" variant={zoomed ? 'default' : 'outline'} size="sm" onclick={() => (zoomed ? show(0, CHANNELS) : showPeaks())}>
+    {#if adding}<Button class="max-sm:mr-auto" size="sm" onclick={() => (adding = false)}>Cancel</Button>
+    {:else}<Button class="max-sm:mr-auto" variant={zoomed ? 'default' : 'outline'} size="sm" onclick={() => (zoomed ? show(0, CHANNELS) : showPeaks())}>
       {#if zoomed}<ZoomOut />Reset zoom{:else}<ZoomIn /><span>Zoom<span class="max-sm:sr-only">{' '}to peaks</span></span>{/if}
-    </Button>
+    </Button>{/if}
     {#if calibration}
       <ToggleGroup.Root type="single" variant="outline" size="sm" class="overflow-hidden rounded-md" aria-label="Horizontal axis"
         bind:value={() => app.axis, v => { if (v) { app.axis = v; store('axis', v) } }}>
@@ -207,9 +276,10 @@
       <ToggleGroup.Item class="max-sm:px-2" value="log">Log</ToggleGroup.Item>
     </ToggleGroup.Root>
   </div>
+  <div class="relative mt-1">
   <div
     bind:this={box}
-    class={['focus-visible:ring-ring/50 mt-1 w-full overflow-hidden rounded-md outline-none focus-visible:ring-3', size]}
+    class={['focus-visible:ring-ring/50 w-full overflow-hidden rounded-md outline-none focus-visible:ring-3', size]}
     tabindex="0"
     role="slider"
     aria-label="Spectrum channel"
@@ -219,4 +289,43 @@
     aria-valuetext={hover === null ? 'No channel selected' : `Channel ${hover}, ${bins[hover]} counts`}
     onkeydown={key}
   ></div>
+  <div class="pointer-events-none absolute" style:left="{frame.left}px" style:top="{frame.top}px" style:width="{frame.width}px" style:height="{frame.height}px">
+    {#if adding}
+      <div class="pointer-events-auto absolute inset-0 cursor-crosshair touch-none" role="presentation" onpointerdown={mark}></div>
+      {#if marked}
+        <div class="bg-foreground/15 absolute inset-y-0" style:left="{toPixel(Math.min(marked.from, marked.to))}px"
+          style:width="{Math.abs(toPixel(marked.to) - toPixel(marked.from))}px"></div>
+      {/if}
+    {:else}
+      {#each handles as { peak, a, b, first, last } (peak.number)}
+        {@render handle(peak.number, 'both', a, b, `Peak ${peak.number} position`, peak.first)}
+        {#if first}{@render handle(peak.number, 'first', a, a, `Peak ${peak.number} left edge`, peak.first)}{/if}
+        {#if last}{@render handle(peak.number, 'last', b, b, `Peak ${peak.number} right edge`, peak.last)}{/if}
+      {/each}
+    {/if}
+  </div>
+  </div>
 </div>
+
+{#snippet handle(number: number, part: Part, a: number, b: number, label: string, value: number)}
+  <div
+    class={['group pointer-events-auto absolute touch-none outline-none select-none', part === 'both'
+      ? 'hover:bg-foreground/8 focus-visible:ring-ring/50 -top-10 h-10 cursor-grab rounded-t-md focus-visible:ring-3 active:cursor-grabbing'
+      : 'inset-y-0 w-3 -translate-x-1/2 cursor-ew-resize pointer-coarse:w-7']}
+    style:left="{a}px"
+    style:width={part === 'both' ? `${b - a}px` : undefined}
+    role="slider"
+    tabindex="0"
+    aria-label={label}
+    aria-valuemin="16"
+    aria-valuemax="1007"
+    aria-valuenow={value}
+    onpointerdown={e => grab(e, number, part)}
+    onkeydown={e => nudge(e, number, part)}
+  >
+    {#if part !== 'both'}
+      <i class="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 opacity-40 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100" style:background="var(--peak-{number})"></i>
+      <i class="group-focus-visible:ring-ring/50 border-background absolute top-1/2 left-1/2 h-7 w-2 -translate-1/2 rounded-full border group-focus-visible:ring-3" style:background="var(--peak-{number})"></i>
+    {/if}
+  </div>
+{/snippet}

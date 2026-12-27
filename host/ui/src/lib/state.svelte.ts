@@ -1,5 +1,5 @@
 import { toast } from 'svelte-sonner'
-import { defaultRegions, validRegion, type Calibration, type Info, type Live, type Preset, type Region, type Run, type Summary } from './core'
+import { defaultPeaks, restorePeaks, type Calibration, type Info, type Live, type Peak, type Preset, type Run, type Summary } from './core'
 
 export type Page = 'live' | 'runs' | 'analysis' | 'setup'
 const pages: Page[] = ['live', 'runs', 'analysis', 'setup']
@@ -31,11 +31,7 @@ class App {
   online = $state(false)
   runs = $state.raw<Summary[]>([])
   info = $state.raw<Info | null>(null)
-  regions = $state<Region[]>(stored(
-    'regions',
-    (v): v is Region[] => Array.isArray(v) && v.length === 2 && v.every(validRegion),
-    defaultRegions.map(r => ({ ...r })),
-  ))
+  peaks = $state<Peak[]>(restorePeaks(stored('regions', (v): v is unknown => true, null)) ?? defaultPeaks.map(p => ({ ...p })))
   /** What the spectrum shows along its axis once a run is calibrated. */
   axis = $state(stored('axis', (v): v is string => v === 'energy' || v === 'channel', 'energy'))
   /** By gain. New runs receive these. */

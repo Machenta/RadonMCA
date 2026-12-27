@@ -47,6 +47,10 @@ The detector only reports totals. If the host is away, no counts are lost, but t
 
 The detector ends timed runs itself, with or without the host. The host starts the next run of a series once it has the previous totals, so a series pauses while the host is off and then continues, even after a restart. If the detector loses power, what the host had saved is kept and that run is repeated.
 
+## Peaks
+
+Up to six peaks can be marked. In Analysis, choose Add peak and drag across one. On any spectrum, drag an edge to resize a peak or its label to move it, or focus either and use the arrow keys (with Shift for steps of 10). Peaks are remembered by each browser and apply to every run shown there.
+
 ## Energy calibration
 
 In Analysis, choose Calibrate and match one or more peaks to known energies. The fit is a straight line. Each run keeps its own copy, so a later calibration never changes old results. New runs take the calibration saved for their gain.

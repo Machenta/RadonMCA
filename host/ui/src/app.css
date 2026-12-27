@@ -21,6 +21,10 @@
   --spectrum: #2a5bd7;
   --peak-1: #c2570c;
   --peak-2: #a0379b;
+  --peak-3: #0f8a6a;
+  --peak-4: #b8860b;
+  --peak-5: #c42e4e;
+  --peak-6: #0b7f9e;
   --grid: #e6ebef;
   --radius: 0.5rem;
 }
@@ -40,6 +44,10 @@
   --spectrum: #5b8def;
   --peak-1: #d9772b;
   --peak-2: #c45fc0;
+  --peak-3: #22a884;
+  --peak-4: #b8941f;
+  --peak-5: #e0607a;
+  --peak-6: #2f9dbd;
   --grid: #232b34;
 }
 

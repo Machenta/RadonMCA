@@ -35,16 +35,49 @@ export interface Live {
 }
 export interface Info { version: string; data: string; network: string | null }
 export interface Region { first: number; last: number }
+/** The number stays with a peak for life, and also selects its color. */
+export interface Peak extends Region { number: number }
 export interface Point { start_us: number; end_us: number; live_us: number; total: number; ranges: number[] }
 
 export const CHANNELS = 1024
 export const GAINS = [1, 2, 4, 8, 16, 32, 64, 128]
+export const MAX_PEAKS = 6
 const SIDEBAND = 16
-export const defaultRegions: Region[] = [{ first: 451, last: 529 }, { first: 586, last: 676 }]
+/** Regions need room for the background on both sides. */
+export const LOWEST = SIDEBAND, HIGHEST = CHANNELS - SIDEBAND - 1
+export const defaultPeaks: Peak[] = [{ number: 1, first: 451, last: 529 }, { number: 2, first: 586, last: 676 }]
 
 export function validRegion({ first, last }: Region): boolean {
   return Number.isInteger(first) && Number.isInteger(last) &&
-    first >= SIDEBAND && first <= last && last < CHANNELS - SIDEBAND
+    first >= LOWEST && first <= last && last <= HIGHEST
+}
+
+/** Moves one edge, or the whole region, by as much as there is room for. */
+export function moveRegion({ first, last }: Region, part: 'first' | 'last' | 'both', by: number): Region {
+  const limit = (n: number, low: number, high: number) => Math.max(low, Math.min(high, Math.round(n)))
+  if (part === 'first') return { first: limit(first + by, LOWEST, last), last }
+  if (part === 'last') return { first, last: limit(last + by, first, HIGHEST) }
+  const shift = limit(by, LOWEST - first, HIGHEST - last)
+  return { first: first + shift, last: last + shift }
+}
+
+/** Adds a peak under the lowest free number. A click instead of a drag gets a usual width. */
+export function addPeak(peaks: Peak[], from: number, to: number): Peak[] {
+  const number = Array.from({ length: MAX_PEAKS }, (_, i) => i + 1).find(n => !peaks.some(p => p.number === n))
+  if (!number) return peaks
+  const limit = (n: number) => Math.max(LOWEST, Math.min(HIGHEST, Math.floor(n)))
+  const [a, b] = from < to ? [from, to] : [to, from]
+  const region = b - a < 4 ? { first: limit(a - 40), last: limit(b + 40) } : { first: limit(a), last: limit(b) }
+  return [...peaks, { number, ...region }].sort((p, q) => p.number - q.number)
+}
+
+/** Accepts what older versions stored, which had no numbers. */
+export function restorePeaks(value: unknown): Peak[] | null {
+  if (!Array.isArray(value) || value.length > MAX_PEAKS) return null
+  const peaks = value.map((p, i) => ({ number: p?.number ?? i + 1, first: p?.first, last: p?.last }) as Peak)
+  const numbers = new Set(peaks.map(p => p.number))
+  const valid = peaks.every(p => validRegion(p) && Number.isInteger(p.number) && p.number >= 1 && p.number <= MAX_PEAKS)
+  return valid && numbers.size === peaks.length ? peaks : null
 }
 
 /** Gross counts minus a linear baseline estimated from the counts on both sides. */

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import {
-  analyze, centre, clock, energyTicks, fit, defaultRegions, historyRanges, peakRates, progress, search, span, validRegion,
+  analyze, centre, clock, energyTicks, fit, addPeak, defaultPeaks, historyRanges, moveRegion, restorePeaks, peakRates, progress, search, span, validRegion,
   type Point, type Run, type Summary,
 } from './core'
 
@@ -14,7 +14,7 @@ test('linear background is removed from each peak', () => {
   const bins = Array.from({ length: 1024 }, (_, i) => 3 * i + 2)
   bins[490]! += 350
   bins[631]! += 510
-  expect(defaultRegions.map(r => Math.round(analyze(bins, r).net))).toEqual([350, 510])
+  expect(defaultPeaks.map(r => Math.round(analyze(bins, r).net))).toEqual([350, 510])
 })
 
 test('uncertainty includes the background estimate', () => {
@@ -60,6 +60,33 @@ test('regions need room for both sidebands', () => {
   expect(validRegion({ first: 16, last: 1007 })).toBe(true)
   for (const [first, last] of [[15, 100], [100, 1008], [200, 100], [NaN, 100]] as const)
     expect(validRegion({ first, last })).toBe(false)
+})
+
+test('regions move as far as there is room', () => {
+  const r = { first: 100, last: 200 }
+  expect(moveRegion(r, 'first', 10.4)).toEqual({ first: 110, last: 200 })
+  expect(moveRegion(r, 'first', 500)).toEqual({ first: 200, last: 200 })
+  expect(moveRegion(r, 'last', -500)).toEqual({ first: 100, last: 100 })
+  expect(moveRegion(r, 'last', 5000)).toEqual({ first: 100, last: 1007 })
+  expect(moveRegion(r, 'both', -500)).toEqual({ first: 16, last: 116 })
+  expect(moveRegion(r, 'both', 5000)).toEqual({ first: 907, last: 1007 })
+})
+
+test('peaks keep their numbers', () => {
+  const [, second] = defaultPeaks
+  const added = addPeak([second!], 420.7, 330.2)
+  expect(added).toEqual([{ number: 1, first: 330, last: 420 }, second])
+  expect(addPeak([], 5, 5)).toEqual([{ number: 1, first: 16, last: 45 }])
+  let all = added
+  for (let i = 0; i < 9; i++) all = addPeak(all, 100, 200)
+  expect(all.map(p => p.number)).toEqual([1, 2, 3, 4, 5, 6])
+})
+
+test('stored peaks', () => {
+  expect(restorePeaks([{ first: 451, last: 529 }, { first: 586, last: 676 }])).toEqual(defaultPeaks)
+  expect(restorePeaks([])).toEqual([])
+  for (const bad of [null, {}, [null], [{ first: 1, last: 5 }], [{ number: 7, first: 100, last: 200 }],
+    [{ number: 1, first: 100, last: 200 }, { number: 1, first: 300, last: 400 }]]) expect(restorePeaks(bad)).toBeNull()
 })
 
 test('peak rates use the ranges in the order requested', () => {
