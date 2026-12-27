@@ -55,6 +55,13 @@ int main(void) {
     acquisition_check(&a, 12000);
     assert(!a.running && a.complete && a.stopped == 11000);
 
+    acquisition_start(&a, 0, 1, (Preset){ENDLESS, 0});
+    feed(2112, 100);
+    feed(4000, 8);                             // a pulse while settling raises the baseline by 59
+    feed(2112, 148 + 20000);
+    pulse(1000);
+    assert(a.accepted == 1 && a.bins[500] == 1);
+
     acquisition_start(&a, 500, 1, (Preset){REAL, 1});
     acquisition_check(&a, 1000499);
     assert(a.running && !a.complete);

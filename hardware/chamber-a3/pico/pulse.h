@@ -22,8 +22,9 @@ static inline int sample(Detector *d, uint16_t code) {
     int delta = code - (d->baseline_q8 >> 8);
     if (!d->width) {
         if (delta < 32) {
-            if (delta > -12 && delta < 12) d->baseline_q8 += delta;
-
+            // Pulses only go up, so staying far below means that a pulse raised the
+            // average while settling. Creep back slowly, so undershoot hardly counts.
+            if (delta < 12) d->baseline_q8 += delta > -12 ? delta : -1;
             return 0;
         }
     }
