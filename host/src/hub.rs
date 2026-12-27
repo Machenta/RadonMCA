@@ -1,0 +1,439 @@
+use crate::history::{self, Point, Tracker};
+use crate::protocol::{Preset, Snapshot};
+use crate::series::{Series, Step};
+use crate::store::{Part, Run, Store};
+use serde::{Deserialize, Serialize};
+use std::io::{self, Write};
+use std::ops::RangeInclusive;
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+use tokio::sync::watch;
+
+const SAVE_EVERY: Duration = Duration::from_secs(10);
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Link {
+    #[default]
+    Disconnected,
+    /// The port is open but no snapshot has arrived recently.
+    Waiting,
+    /// Data arrives, but it is not this protocol.
+    Incompatible,
+    Receiving,
+}
+
+/// Everything a browser needs to draw the live view.
+#[derive(Clone, Default, Serialize)]
+pub struct Live {
+    pub link: Link,
+    pub storage_error: Option<String>,
+    pub run: Option<Arc<Run>>,
+    pub series: Option<Series>,
+}
+
+/// Changes to a run's labels. Missing fields stay as they are.
+#[derive(Default, Deserialize)]
+pub struct Labels {
+    name: Option<String>,
+    notes: Option<String>,
+    tags: Option<Vec<String>>,
+}
+
+impl Labels {
+    fn apply(self, run: &mut Run) {
+        let clean = |s: String, n: usize| s.trim().chars().take(n).collect::<String>();
+        if let Some(name) = self.name {
+            run.name = clean(name, 100);
+        }
+        if let Some(notes) = self.notes {
+            run.notes = clean(notes, 10_000);
+        }
+        if let Some(tags) = self.tags {
+            run.tags.clear();
+            for tag in tags.into_iter().map(|t| clean(t, 30)).take(20) {
+                if !tag.is_empty() && !run.tags.contains(&tag) {
+                    run.tags.push(tag);
+                }
+            }
+        }
+    }
+}
+
+#[derive(Default)]
+struct Recording {
+    saved: Option<Instant>,
+    tracker: Tracker,
+    series: Option<Series>,
+}
+
+/// Joins the device thread, storage and web clients.
+pub struct Hub {
+    pub store: Store,
+    pub live: watch::Sender<Live>,
+    pub writer: Mutex<Option<Box<dyn Write + Send>>>,
+    recording: Mutex<Recording>, // also serializes changes to the current run
+}
+
+impl Hub {
+    pub fn new(store: Store) -> Self {
+        let series: Option<Series> = store.load_state().flatten();
+        Self {
+            store,
+            live: watch::Sender::new(Live { series: series.clone(), ..Live::default() }),
+            writer: Mutex::new(None),
+            recording: Mutex::new(Recording { series, ..Recording::default() }),
+        }
+    }
+
+    pub fn set_link(&self, link: Link) {
+        self.live.send_if_modified(|l| std::mem::replace(&mut l.link, link) != link);
+    }
+
+    pub fn current(&self) -> Option<Arc<Run>> {
+        self.live.borrow().run.clone()
+    }
+
+    fn report(&self, result: io::Result<()>) {
+        let error = result.err().map(|e| e.to_string());
+        if let Some(e) = &error {
+            eprintln!("Could not save: {e}");
+        }
+        self.live.send_if_modified(|l| {
+            let changed = l.storage_error != error;
+            l.storage_error = error;
+            changed
+        });
+    }
+
+    fn save(&self, run: &Run) {
+        if run.data.accepted > 0 {
+            self.report(self.store.save(run)); // an empty run is not worth keeping
+        }
+    }
+
+    pub fn snapshot(&self, data: Snapshot, source: &str) {
+        let mut recording = self.recording.lock().unwrap();
+        // Boot and run numbers come from the device, so a run keeps its identity
+        // when this program or the connection restarts.
+        let id = format!("{:08x}-{}", data.boot, data.run);
+        let previous = self.current();
+        let same = previous.as_ref().filter(|p| p.id == id);
+        if same.is_some_and(|p| data.seq <= p.data.seq) {
+            return;
+        }
+        let stopped = same.is_none_or(|p| p.data.running) && !data.running;
+        let step = recording.series.as_mut().map_or(Step::Nothing, |s| s.advance(&id, &data));
+        let mut run = match same {
+            Some(p) => Run { data, ..(**p).clone() },
+            None => {
+                if let Some(p) = &previous {
+                    self.save(p);
+                }
+                recording.saved = None;
+                recording.tracker = Tracker::after(&self.store.resume_history(&id).unwrap_or_default());
+                match self.store.load(&id) {
+                    Ok(stored) => Run { data, ..stored },
+                    Err(_) => Run {
+                        name: String::new(),
+                        notes: String::new(),
+                        tags: Vec::new(),
+                        series: None,
+                        source: String::new(),
+                        started_ms: now_ms() - (data.elapsed_us / 1000) as i64,
+                        id,
+                        data,
+                    },
+                }
+            }
+        };
+        run.source = source.into();
+        if let (Step::Begun, Some(s)) = (&step, &recording.series) {
+            run.name = s.name.clone();
+            run.series =
+                (s.total != Some(1)).then(|| Part { id: s.id.clone(), index: s.index, total: s.total });
+            // Later runs of a series keep the tags given to earlier ones.
+            let sibling = |p: &&Arc<Run>| p.series.as_ref().is_some_and(|q| q.id == s.id);
+            if let Some(p) = previous.as_ref().filter(sibling) {
+                run.tags = p.tags.clone();
+            }
+        }
+        let run = Arc::new(run);
+        self.live.send_modify(|l| {
+            l.link = Link::Receiving;
+            l.run = Some(run.clone());
+        });
+
+        let slice = recording.tracker.due(&run.data).filter(|_| run.data.accepted > 0);
+        let due = recording.saved.is_none_or(|t| run.data.running && t.elapsed() >= SAVE_EVERY);
+        if run.data.accepted > 0 && (due || stopped || slice.is_some() || step == Step::Begun) {
+            self.save(&run);
+            recording.saved = Some(Instant::now());
+        }
+        // Totals first: a history must never be ahead of them.
+        if let Some(slice) = slice {
+            let result = self.store.append_history(&run.id, &slice);
+            if result.is_ok() {
+                recording.tracker.advance(&slice);
+            }
+            self.report(result);
+        }
+
+        match step {
+            Step::Nothing => return,
+            Step::Send => {
+                if let Some(s) = &mut recording.series {
+                    // A failure means the device is gone. The series waits for it.
+                    let _ = self.command(&s.command());
+                    s.sent();
+                }
+            }
+            Step::Begun if run.data.preset != Preset::None => {}
+            Step::Begun | Step::Finished => recording.series = None,
+        }
+        self.share_series(&recording);
+    }
+
+    fn share_series(&self, recording: &Recording) {
+        self.report(self.store.save_state(&recording.series));
+        self.live.send_modify(|l| l.series = recording.series.clone());
+    }
+
+    pub fn start(
+        &self,
+        name: &str,
+        gain: u32,
+        preset: Preset,
+        target: u32,
+        total: Option<u32>,
+    ) -> io::Result<()> {
+        let mut recording = self.recording.lock().unwrap();
+        let previous = self.current().map(|r| r.id.clone());
+        let name = name.trim().chars().take(100).collect();
+        let mut series = Series::new(format!("{:x}", now_ms()), name, gain, preset, target, total, previous);
+        self.command(&series.command())?;
+        series.sent();
+        recording.series = Some(series);
+        self.share_series(&recording);
+        Ok(())
+    }
+
+    /// Also ends a series that is waiting for a disconnected detector.
+    pub fn stop(&self) -> io::Result<()> {
+        let mut recording = self.recording.lock().unwrap();
+        let waiting = recording.series.take().is_some();
+        self.share_series(&recording);
+        self.command("stop").or_else(|e| if waiting { Ok(()) } else { Err(e) })
+    }
+
+    /// Prefers memory, which can be a few seconds ahead of the disk.
+    pub fn find(&self, id: &str) -> io::Result<Arc<Run>> {
+        match self.current().filter(|r| r.id == id) {
+            Some(run) => Ok(run),
+            None => self.store.load(id).map(Arc::new),
+        }
+    }
+
+    pub fn history(&self, id: &str, ranges: &[RangeInclusive<u16>], limit: usize) -> io::Result<Vec<Point>> {
+        // Slices first, so the totals read next always include them.
+        let slices = self.store.history(id)?;
+        Ok(history::points(slices, &*self.find(id)?, ranges, limit))
+    }
+
+    pub fn save_current(&self) {
+        let _guard = self.recording.lock().unwrap();
+        if let Some(run) = self.current() {
+            self.save(&run);
+        }
+    }
+
+    pub fn label(&self, id: &str, labels: Labels) -> io::Result<()> {
+        let _guard = self.recording.lock().unwrap();
+        let mut run = (*self.find(id)?).clone();
+        labels.apply(&mut run);
+        self.store.save(&run)?;
+        if self.current().is_some_and(|r| r.id == id) {
+            self.live.send_modify(|l| l.run = Some(Arc::new(run)));
+        }
+        Ok(())
+    }
+
+    /// The current run would be written again within seconds, so it cannot be deleted.
+    pub fn delete(&self, id: &str) -> io::Result<()> {
+        let _guard = self.recording.lock().unwrap();
+        if self.current().is_some_and(|r| r.id == id) {
+            return Err(io::ErrorKind::ResourceBusy.into());
+        }
+        self.store.delete(id)
+    }
+
+    fn command(&self, text: &str) -> io::Result<()> {
+        let mut writer = self.writer.lock().unwrap();
+        let w = writer.as_mut().ok_or(io::ErrorKind::NotConnected)?;
+        w.write_all(format!("{text}\n").as_bytes())?;
+        w.flush()
+    }
+}
+
+fn now_ms() -> i64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_millis() as i64)
+}
+
+#[cfg(test)]
+pub mod tests {
+    use super::*;
+    use crate::protocol::tests::snapshot;
+    use std::sync::atomic::{AtomicU32, Ordering};
+
+    /// A hub in a fresh directory that is removed afterwards.
+    pub struct Fixture(pub Arc<Hub>, std::path::PathBuf);
+    impl Fixture {
+        pub fn new() -> Self {
+            static NEXT: AtomicU32 = AtomicU32::new(0);
+            let n = NEXT.fetch_add(1, Ordering::Relaxed);
+            let dir = std::env::temp_dir().join(format!("radon-host-{}-{n}", std::process::id()));
+            Self(Arc::new(Hub::new(Store::open(dir.clone()).unwrap())), dir)
+        }
+    }
+    impl Drop for Fixture {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.1);
+        }
+    }
+
+    fn name(name: &str) -> Labels {
+        Labels { name: Some(name.into()), ..Labels::default() }
+    }
+
+    #[test]
+    fn history_adds_up_to_the_run() {
+        let f = Fixture::new();
+        for minute in 0..=5 {
+            // Two counts every ten seconds, plus a final partial minute.
+            for seq in [minute * 60 + 10, minute * 60 + 30] {
+                f.0.snapshot(snapshot(9, 1, seq, seq / 5), "Pico");
+            }
+        }
+        let id = "00000009-1";
+        assert_eq!(f.0.store.history(id).unwrap().len(), 5);
+        let check = |hub: &Hub, limit, expected| {
+            let points = hub.history(id, &[480..=500, 501..=600], limit).unwrap();
+            assert_eq!(points.len(), expected);
+            assert_eq!(points.iter().map(|p| p.total).sum::<u64>(), 66);
+            assert_eq!(points.iter().map(|p| p.ranges[0]).sum::<u64>(), 66);
+            assert!(points.iter().all(|p| p.ranges[1] == 0));
+            assert_eq!(points.iter().map(|p| p.live_us).sum::<u64>(), 330 * 999_000);
+            assert!(points.windows(2).all(|w| w[0].end_us == w[1].start_us));
+        };
+        check(&f.0, 100, 5);
+        check(&f.0, 2, 2);
+
+        // A torn line from a power cut is dropped, and its counts move to the next slice.
+        let path = f.1.join(format!("{id}.history"));
+        let bytes = std::fs::read(&path).unwrap();
+        std::fs::write(&path, &bytes[..bytes.len() - 7]).unwrap();
+        let again = Hub::new(Store::open(f.1.clone()).unwrap());
+        again.snapshot(snapshot(9, 1, 330, 66), "Pico");
+        check(&again, 100, 5);
+        assert_eq!(again.store.history(id).unwrap().len(), 5);
+
+        again.snapshot(snapshot(9, 2, 331, 1), "Pico");
+        again.delete(id).unwrap();
+        assert!(!path.exists());
+    }
+
+    #[test]
+    fn a_short_end_joins_the_last_point() {
+        let f = Fixture::new();
+        for seq in [60, 120, 125] {
+            f.0.snapshot(snapshot(9, 1, seq, seq), "Pico");
+        }
+        let points = f.0.history("00000009-1", &[], 100).unwrap();
+        assert_eq!(points.iter().map(|p| p.total).collect::<Vec<_>>(), [60, 65]);
+        assert_eq!((points[1].end_us, points[1].live_us), (125_000_000, 65 * 999_000));
+    }
+
+    #[test]
+    fn a_series_shares_its_name_and_tags() {
+        let f = Fixture::new();
+        *f.0.writer.lock().unwrap() = Some(Box::new(io::sink()));
+        let timed = |run, seq, complete| Snapshot {
+            preset: Preset::Live,
+            target: 60,
+            complete,
+            running: !complete,
+            ..snapshot(1, run, seq, 5)
+        };
+        f.0.snapshot(snapshot(1, 1, 1, 5), "Pico");
+        f.0.start("Rock", 1, Preset::Live, 60, Some(2)).unwrap();
+        f.0.snapshot(timed(2, 2, false), "Pico");
+        f.0.label("00000001-2", Labels { tags: Some(vec!["wet".into()]), ..Labels::default() }).unwrap();
+        f.0.snapshot(timed(2, 3, true), "Pico");
+        f.0.snapshot(timed(3, 4, false), "Pico");
+        let run = f.0.store.load("00000001-3").unwrap();
+        assert_eq!(
+            (run.name.as_str(), run.tags, run.series.unwrap().index),
+            ("Rock", vec!["wet".to_string()], 2)
+        );
+        f.0.snapshot(timed(3, 5, true), "Pico");
+        assert!(f.0.live.borrow().series.is_none());
+    }
+
+    #[test]
+    fn labels_are_cleaned_and_partial() {
+        let f = Fixture::new();
+        f.0.snapshot(snapshot(1, 1, 1, 1), "Pico");
+        let tags = ["rock", " rock ", "", "blank"].map(String::from).to_vec();
+        f.0.label("00000001-1", Labels { tags: Some(tags), ..Labels::default() }).unwrap();
+        f.0.label("00000001-1", name(" A ")).unwrap();
+        let run = f.0.store.load("00000001-1").unwrap();
+        assert_eq!((run.name.as_str(), run.tags), ("A", vec!["rock".to_string(), "blank".into()]));
+    }
+
+    #[test]
+    fn records_runs() {
+        let f = Fixture::new();
+        let hub = &f.0;
+        hub.snapshot(snapshot(0xab, 1, 1, 0), "Pico");
+        assert!(hub.store.list().unwrap().is_empty(), "empty runs are not kept");
+        hub.snapshot(snapshot(0xab, 1, 2, 5), "Pico");
+        assert_eq!(hub.store.load("000000ab-1").unwrap().data.accepted, 5);
+
+        // Within the save interval only memory changes, and stale data is ignored.
+        hub.snapshot(snapshot(0xab, 1, 4, 9), "Pico");
+        hub.snapshot(snapshot(0xab, 1, 3, 7), "Pico");
+        assert_eq!(hub.store.load("000000ab-1").unwrap().data.accepted, 5);
+        assert_eq!(hub.current().unwrap().data.accepted, 9);
+
+        // The previous run is completed when a new one begins.
+        hub.label("000000ab-1", name("Granite")).unwrap();
+        hub.snapshot(snapshot(0xab, 1, 5, 11), "Pico");
+        hub.snapshot(snapshot(0xab, 2, 6, 1), "Pico");
+        let first = hub.store.load("000000ab-1").unwrap();
+        assert_eq!((first.name.as_str(), first.data.accepted), ("Granite", 11));
+
+        // Stopping saves at once.
+        let mut s = snapshot(0xab, 2, 7, 3);
+        s.running = false;
+        hub.snapshot(s, "Pico");
+        assert_eq!(hub.store.load("000000ab-2").unwrap().data.accepted, 3);
+
+        assert!(hub.delete("000000ab-2").is_err());
+        hub.delete("000000ab-1").unwrap();
+        assert_eq!(hub.store.list().unwrap().len(), 1);
+        assert!(hub.store.load("../secret").is_err());
+    }
+
+    #[test]
+    fn host_restart_continues_the_same_run() {
+        let f = Fixture::new();
+        f.0.snapshot(snapshot(7, 1, 100, 50), "Pico");
+        f.0.label("00000007-1", name("Overnight")).unwrap();
+        let started = f.0.current().unwrap().started_ms;
+        let again = Hub::new(Store::open(f.1.clone()).unwrap());
+        again.snapshot(snapshot(7, 1, 900, 400), "Pico");
+        let run = again.store.list().unwrap().remove(0);
+        assert_eq!((run.name.as_str(), run.started_ms), ("Overnight", started));
+        assert_eq!(run.data.accepted, 400);
+    }
+}

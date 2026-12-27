@@ -1,0 +1,65 @@
+import { expect, test } from 'vitest'
+import {
+  analyze, clock, defaultRegions, historyRanges, peakRates, progress, search, span, validRegion,
+  type Point, type Run, type Summary,
+} from './core'
+
+const run = (r: Partial<Run>): Run => ({
+  id: 'a-1', name: '', notes: '', tags: [], series: null, source: 'Pico', started_ms: 0, gain: 1,
+  elapsed_us: 0, live_us: 0, accepted: 0, running: true, complete: false, preset: 'none', target: 0,
+  rejected: 0, restarts: 0, bins: [], ...r,
+})
+
+test('linear background is removed from each peak', () => {
+  const bins = Array.from({ length: 1024 }, (_, i) => 3 * i + 2)
+  bins[490]! += 350
+  bins[631]! += 510
+  expect(defaultRegions.map(r => Math.round(analyze(bins, r).net))).toEqual([350, 510])
+})
+
+test('uncertainty includes the background estimate', () => {
+  const bins = Array.from({ length: 1024 }, () => 4)
+  // 32 channels and 32 sideband channels: 128 gross, 128 background.
+  const { net, error } = analyze(bins, { first: 100, last: 131 })
+  expect([net, error]).toEqual([0, 16])
+})
+
+test('regions need room for both sidebands', () => {
+  expect(validRegion({ first: 16, last: 1007 })).toBe(true)
+  for (const [first, last] of [[15, 100], [100, 1008], [200, 100], [NaN, 100]] as const)
+    expect(validRegion({ first, last })).toBe(false)
+})
+
+test('peak rates use the ranges in the order requested', () => {
+  const regions = [{ first: 100, last: 131 }, { first: 200, last: 231 }]
+  expect(historyRanges(regions)).toBe('100-131,84-99,132-147,200-231,184-199,232-247')
+  const point: Point = { start_us: 0, end_us: 2e6, live_us: 2e6, total: 0, ranges: [50, 5, 5, 90, 10, 0] }
+  expect(peakRates([point], regions, 0)).toEqual([20])
+  expect(peakRates([point], regions, 1)).toEqual([40])
+  expect(peakRates([{ ...point, live_us: 0 }], regions, 0)).toEqual([null])
+})
+
+test('durations', () => {
+  expect(clock(90_061_900_000)).toBe('25:01:01')
+  expect([0, 59, 60, 3600, 7500, 90000].map(span)).toEqual(['0 s', '59 s', '1 min', '1 h', '2 h 5 min', '1 d 1 h'])
+})
+
+test('progress towards each kind of preset', () => {
+  expect(progress(run({}))).toBeNull()
+  expect(progress(run({ preset: 'live', target: 3600, live_us: 900e6, elapsed_us: 1000e6 })))
+    .toEqual({ fraction: .25, text: '25% of 1 h of live time, about 50 min left' })
+  expect(progress(run({ preset: 'counts', target: 1000, accepted: 500, elapsed_us: 60e6 }))!.text)
+    .toBe('50% of 1,000 counts, about 1 min left')
+  expect(progress(run({ preset: 'real', target: 60, running: false, complete: true }))!.fraction).toBe(1)
+})
+
+test('search matches every word across labels', () => {
+  const runs: Summary[] = [
+    run({ id: '1', name: 'Granite slab', tags: ['rock'], notes: 'kitchen' }),
+    run({ id: '2', name: 'Blank', tags: ['background'] }),
+  ]
+  const ids = (text: string, tag = '') => search(runs, text, tag).map(r => r.id)
+  expect(ids('')).toEqual(['1', '2'])
+  expect(ids('KITCHEN gran')).toEqual(['1'])
+  expect(ids('granite', 'background')).toEqual([])
+})

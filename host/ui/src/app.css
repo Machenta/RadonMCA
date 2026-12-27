@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "uplot/dist/uPlot.min.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #161d24;
+  --sidebar: #f0f3f5;
+  --muted: #edf1f4;
+  --muted-foreground: #56626e;
+  --border: #dae0e6;
+  --input: #c3ccd5;
+  --primary: #2a5bd7;
+  --primary-foreground: #ffffff;
+  --destructive: #b3261e;
+  --good: #14784f;
+  --warning: #94520a;
+  --spectrum: #2a5bd7;
+  --peak-1: #c2570c;
+  --peak-2: #a0379b;
+  --grid: #e6ebef;
+  --radius: 0.5rem;
+}
+.dark {
+  --background: #14191f;
+  --foreground: #e9eef3;
+  --sidebar: #0e1217;
+  --muted: #212932;
+  --muted-foreground: #9aa7b4;
+  --border: #2a333d;
+  --input: #3c4855;
+  --primary: #7ba4f7;
+  --primary-foreground: #0d1626;
+  --destructive: #ff8a80;
+  --good: #4fc793;
+  --warning: #f0ad55;
+  --spectrum: #5b8def;
+  --peak-1: #d9772b;
+  --peak-2: #c45fc0;
+  --grid: #232b34;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar: var(--sidebar);
+  --color-card: var(--background);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--primary);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-good: var(--good);
+  --color-warning: var(--warning);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50 }
+  html { @apply bg-sidebar }
+  body { @apply bg-background text-foreground font-sans antialiased; font-variant-numeric: tabular-nums }
+  h1 { @apply text-xl font-semibold tracking-tight }
+  h2 { @apply text-base font-semibold }
+  button, select { cursor: pointer }
+}
+
+/* Larger touch targets, and no zoom when iOS focuses a field. */
+@media (pointer: coarse) {
+  [data-slot="input"], [data-slot="native-select"], [data-slot="toggle-group-item"] { min-height: 2.75rem }
+  input, select, textarea { font-size: 16px !important }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0s !important; transition-duration: 0s !important }
+}
+
+.uplot, .uplot * { font-family: inherit }
+.u-select { background: color-mix(in srgb, var(--foreground) 12%, transparent) }
+.u-cursor-x { border-color: var(--foreground) !important }

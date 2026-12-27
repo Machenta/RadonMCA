@@ -1,0 +1,53 @@
+<script lang="ts">
+  import { setMode, userPrefersMode } from 'mode-watcher'
+  import * as ToggleGroup from '$lib/components/ui/toggle-group'
+  import { app } from '$lib/state.svelte'
+  const advice = $derived.by(() => {
+    if (!app.online) return 'Start the RadonMCA program on the host. This page reconnects by itself.'
+    switch (app.live?.link) {
+      case 'incompatible': return 'The device sends data this program can’t read. Flash the firmware from the acquisition folder.'
+      case 'waiting': return 'The port is open but nothing arrives. Unplug the Pico and plug it in again.'
+      case 'disconnected': return 'Plug the Pico into the host by USB. On Linux, the user running RadonMCA must be in the dialout group.'
+    }
+  })
+</script>
+
+<h1>Setup</h1>
+<div class="mt-6 grid max-w-2xl gap-8">
+  <section>
+    <h2>Detector</h2>
+    <dl class="mt-2 grid grid-cols-[8rem_minmax(0,1fr)] gap-y-1.5 [&_dt]:text-muted-foreground">
+      <dt>Status</dt><dd>{app.status.text}</dd>
+      {#if app.current}
+        <dt>Connected to</dt><dd class="break-words">{app.current.source}</dd>
+        <dt>Gain</dt><dd>×{app.current.gain}. Choose another when starting a run.</dd>
+      {/if}
+    </dl>
+    {#if advice}<p class="mt-3">{advice}</p>{/if}
+  </section>
+  <section>
+    <h2>Phones and other computers</h2>
+    {#if app.info?.network}
+      <p class="mt-2">Open <a class="text-primary font-medium underline-offset-4 hover:underline" href={app.info.network}>{app.info.network}</a> on a device in the same network.</p>
+      <p class="text-muted-foreground mt-1">There is no login, so anyone on that network can control the detector and delete runs.</p>
+    {:else}
+      <p class="mt-2">Only this computer can connect. To allow others, restart the program with <code class="bg-muted rounded px-1.5 py-0.5 text-sm">--listen 0.0.0.0:8472</code>.</p>
+    {/if}
+  </section>
+  <section>
+    <h2 class="mb-3">Appearance</h2>
+    <ToggleGroup.Root type="single" variant="outline" class="overflow-hidden rounded-md" aria-label="Appearance"
+      bind:value={() => userPrefersMode.current, v => { if (v) setMode(v as 'system') }}>
+      <ToggleGroup.Item value="system">Match device</ToggleGroup.Item>
+      <ToggleGroup.Item value="light">Light</ToggleGroup.Item>
+      <ToggleGroup.Item value="dark">Dark</ToggleGroup.Item>
+    </ToggleGroup.Root>
+  </section>
+  {#if app.info}
+    <section>
+      <h2>Storage</h2>
+      <p class="mt-2">Runs are saved on the host in <code class="bg-muted rounded px-1.5 py-0.5 text-sm break-all">{app.info.data}</code>.</p>
+      <p class="text-muted-foreground mt-3 text-sm">RadonMCA {app.info.version}</p>
+    </section>
+  {/if}
+</div>

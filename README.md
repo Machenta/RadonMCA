@@ -9,6 +9,10 @@ The software provides essential functionalities, such as:
 - Range selection
 - Basic peak analysis with two selection regions and linear background removal
 
+## New host and acquisition software
+
+The replacement for the Qt application is in development. The [acquisition firmware](acquisition/README.md) builds the histogram on the detector, and the [host](host/README.md) records runs and shows them in a browser on a computer or phone. The two need each other: the Qt application works only with the older A3 firmware.
+
 ## Prerequisites
 
 To build this project, you need to have the following installed:

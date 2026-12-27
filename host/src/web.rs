@@ -1,0 +1,385 @@
+use crate::history::Point;
+use crate::hub::{Hub, Labels};
+use crate::protocol::{CHANNELS, Preset};
+use crate::store::{Part, Run};
+use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
+use axum::extract::{Path, Query, Request, State};
+use axum::http::{HeaderMap, StatusCode, Uri, header};
+use axum::middleware::{self, Next};
+use axum::response::{IntoResponse, Response};
+use axum::routing::{get, post};
+use axum::{Json, Router};
+use serde::{Deserialize, Serialize};
+use std::io;
+use std::net::{IpAddr, SocketAddr, UdpSocket};
+use std::ops::RangeInclusive;
+use std::sync::Arc;
+
+#[derive(rust_embed::RustEmbed)]
+#[folder = "ui/dist"]
+struct Assets;
+
+type Shared = State<Arc<Hub>>;
+
+struct Failure(StatusCode, String);
+impl From<io::Error> for Failure {
+    fn from(e: io::Error) -> Self {
+        let status = match e.kind() {
+            io::ErrorKind::NotFound => StatusCode::NOT_FOUND,
+            io::ErrorKind::ResourceBusy => StatusCode::CONFLICT,
+            io::ErrorKind::NotConnected => StatusCode::SERVICE_UNAVAILABLE,
+            _ => StatusCode::INTERNAL_SERVER_ERROR,
+        };
+        Self(status, e.to_string())
+    }
+}
+impl IntoResponse for Failure {
+    fn into_response(self) -> Response {
+        (self.0, self.1).into_response()
+    }
+}
+
+/// Disk and serial access must not hold up the async threads.
+async fn blocking<T: Send + 'static>(
+    hub: Arc<Hub>,
+    f: impl FnOnce(&Hub) -> io::Result<T> + Send + 'static,
+) -> Result<T, Failure> {
+    let result = tokio::task::spawn_blocking(move || f(&hub)).await;
+    Ok(result.map_err(io::Error::other)??)
+}
+
+pub fn router(hub: Arc<Hub>, listen: SocketAddr) -> Router {
+    Router::new()
+        .route("/ws", get(socket))
+        .route("/api/start", post(start))
+        .route("/api/stop", post(stop))
+        .route("/api/info", get(info))
+        .route("/api/runs", get(runs))
+        .route("/api/runs/{id}", get(run).patch(label).delete(delete))
+        .route("/api/runs/{id}/history", get(history))
+        .route("/api/runs/{id}/csv", get(csv))
+        .fallback(asset)
+        .layer(middleware::from_fn(same_site))
+        .layer(axum::Extension(listen))
+        .with_state(hub)
+}
+
+/// Stops other websites open in the same browser from reading or controlling the
+/// detector, including through DNS names that point at this machine.
+async fn same_site(headers: HeaderMap, request: Request, next: Next) -> Response {
+    let text = |name| headers.get(name).and_then(|v: &header::HeaderValue| v.to_str().ok());
+    let host = text(header::HOST).unwrap_or_default();
+    let name = match host.strip_prefix('[').and_then(|h| h.split_once(']')) {
+        Some((v6, _)) => v6,
+        None => host.split(':').next().unwrap_or_default(),
+    };
+    let local = name.parse::<IpAddr>().is_ok()
+        || (!name.is_empty() && !name.contains('.'))
+        || name.ends_with(".local");
+    let same = match headers.get(header::ORIGIN) {
+        Some(origin) => origin.to_str().is_ok_and(|o| o == format!("http://{host}")),
+        None => true,
+    };
+    if local && same {
+        next.run(request).await
+    } else {
+        (StatusCode::FORBIDDEN, "Open this page by IP address, localhost or a .local name").into_response()
+    }
+}
+
+async fn socket(upgrade: WebSocketUpgrade, State(hub): Shared) -> Response {
+    upgrade.on_upgrade(move |socket| stream(socket, hub))
+}
+
+async fn stream(mut socket: WebSocket, hub: Arc<Hub>) {
+    let mut live = hub.live.subscribe();
+    live.mark_changed();
+    loop {
+        tokio::select! {
+            changed = live.changed() => {
+                if changed.is_err() { return }
+                let state = live.borrow_and_update().clone();
+                let Ok(text) = serde_json::to_string(&state) else { return };
+                if socket.send(Message::Text(text.into())).await.is_err() { return }
+            }
+            // Browsers send nothing, so this only notices them leaving.
+            message = socket.recv() => if !matches!(message, Some(Ok(_))) { return },
+        }
+    }
+}
+
+#[derive(Deserialize)]
+struct Start {
+    #[serde(default)]
+    name: String,
+    gain: u32,
+    #[serde(default)]
+    preset: Preset,
+    #[serde(default)]
+    target: u32,
+    /// How many runs. None repeats until stopped.
+    repeats: Option<u32>,
+}
+
+async fn start(State(hub): Shared, Json(s): Json<Start>) -> Result<StatusCode, Failure> {
+    let problem = if !s.gain.is_power_of_two() || s.gain > 128 {
+        Some("Gain must be 1, 2, 4 … 128")
+    } else if (s.preset == Preset::None) != (s.target == 0) {
+        Some("Enter how long the run should last")
+    } else if s.repeats == Some(0) || (s.preset == Preset::None && s.repeats != Some(1)) {
+        Some("Only runs that end by themselves can repeat")
+    } else {
+        None
+    };
+    if let Some(text) = problem {
+        return Err(Failure(StatusCode::BAD_REQUEST, text.into()));
+    }
+    blocking(hub, move |h| h.start(&s.name, s.gain, s.preset, s.target, s.repeats)).await?;
+    Ok(StatusCode::ACCEPTED) // the next snapshots confirm it
+}
+
+async fn stop(State(hub): Shared) -> Result<StatusCode, Failure> {
+    blocking(hub, |h| h.stop()).await?;
+    Ok(StatusCode::ACCEPTED)
+}
+
+#[derive(Serialize)]
+struct Info {
+    version: &'static str,
+    data: String,
+    /// Address for other devices, or None when only this computer can connect.
+    network: Option<String>,
+}
+
+async fn info(State(hub): Shared, axum::Extension(listen): axum::Extension<SocketAddr>) -> Json<Info> {
+    let network = if listen.ip().is_loopback() {
+        None
+    } else if listen.ip().is_unspecified() {
+        // Connecting a UDP socket sends nothing. It only selects the local address.
+        UdpSocket::bind("0.0.0.0:0")
+            .and_then(|s| s.connect("192.0.2.1:9").and_then(|()| s.local_addr()))
+            .ok()
+            .map(|a| SocketAddr::new(a.ip(), listen.port()))
+    } else {
+        Some(listen)
+    };
+    Json(Info {
+        version: env!("CARGO_PKG_VERSION"),
+        data: hub.store.dir.display().to_string(),
+        network: network.map(|a| format!("http://{a}")),
+    })
+}
+
+#[derive(Serialize)]
+struct Summary {
+    id: String,
+    name: String,
+    source: String,
+    started_ms: i64,
+    notes: String,
+    tags: Vec<String>,
+    series: Option<Part>,
+    gain: u32,
+    elapsed_us: u64,
+    live_us: u64,
+    accepted: u32,
+}
+
+async fn runs(State(hub): Shared) -> Result<Json<Vec<Summary>>, Failure> {
+    let runs = blocking(hub, |h| h.store.list()).await?;
+    let summary = |r: Run| Summary {
+        id: r.id,
+        name: r.name,
+        source: r.source,
+        started_ms: r.started_ms,
+        notes: r.notes,
+        tags: r.tags,
+        series: r.series,
+        gain: r.data.gain,
+        elapsed_us: r.data.elapsed_us,
+        live_us: r.data.live_us,
+        accepted: r.data.accepted,
+    };
+    Ok(Json(runs.into_iter().map(summary).collect()))
+}
+
+async fn run(State(hub): Shared, Path(id): Path<String>) -> Result<Json<Arc<Run>>, Failure> {
+    Ok(Json(blocking(hub, move |h| h.find(&id)).await?))
+}
+
+async fn csv(State(hub): Shared, Path(id): Path<String>) -> Result<Response, Failure> {
+    let run = blocking(hub, move |h| h.find(&id)).await?;
+    let disposition = format!("attachment; filename=\"RadonMCA-{}.csv\"", run.id);
+    let headers = [
+        (header::CONTENT_TYPE, "text/csv; charset=utf-8".to_owned()),
+        (header::CONTENT_DISPOSITION, disposition),
+    ];
+    Ok((headers, run.csv()).into_response())
+}
+
+#[derive(Deserialize)]
+struct HistoryQuery {
+    /// Inclusive channel ranges, such as `451-529,586-676`.
+    #[serde(default)]
+    ranges: String,
+    #[serde(default = "default_points")]
+    points: usize,
+}
+fn default_points() -> usize {
+    300
+}
+
+fn parse_ranges(text: &str) -> Option<Vec<RangeInclusive<u16>>> {
+    let parse = |part: &str| {
+        let (a, b) = part.split_once('-')?;
+        let range = a.parse().ok()?..=b.parse().ok()?;
+        (!range.is_empty() && usize::from(*range.end()) < CHANNELS).then_some(range)
+    };
+    let ranges: Vec<_> = text.split(',').filter(|p| !p.is_empty()).map(parse).collect::<Option<_>>()?;
+    (ranges.len() <= 100).then_some(ranges)
+}
+
+async fn history(
+    State(hub): Shared,
+    Path(id): Path<String>,
+    Query(q): Query<HistoryQuery>,
+) -> Result<Json<Vec<Point>>, Failure> {
+    let Some(ranges) = parse_ranges(&q.ranges) else {
+        return Err(Failure(StatusCode::BAD_REQUEST, "Ranges look like 451-529,586-676".into()));
+    };
+    let limit = q.points.clamp(1, 2000);
+    Ok(Json(blocking(hub, move |h| h.history(&id, &ranges, limit)).await?))
+}
+
+async fn label(
+    State(hub): Shared,
+    Path(id): Path<String>,
+    Json(labels): Json<Labels>,
+) -> Result<StatusCode, Failure> {
+    blocking(hub, move |h| h.label(&id, labels)).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+async fn delete(State(hub): Shared, Path(id): Path<String>) -> Result<StatusCode, Failure> {
+    blocking(hub, move |h| h.delete(&id)).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+async fn asset(uri: Uri) -> Response {
+    let path = match uri.path().trim_start_matches('/') {
+        "" => "index.html",
+        p => p,
+    };
+    let Some(file) = Assets::get(path) else {
+        return StatusCode::NOT_FOUND.into_response();
+    };
+    // Vite puts a content hash in every name under assets/.
+    let cache = if path.starts_with("assets/") { "max-age=31536000, immutable" } else { "no-cache" };
+    let mime = mime_guess::from_path(path).first_or_octet_stream().to_string();
+    let headers = [(header::CONTENT_TYPE, mime), (header::CACHE_CONTROL, cache.to_owned())];
+    (headers, file.data).into_response()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::hub::tests::Fixture;
+    use crate::protocol::tests::snapshot;
+    use axum::body::{Body, to_bytes};
+    use std::sync::Mutex;
+    use tower::ServiceExt;
+
+    async fn send(
+        hub: &Arc<Hub>,
+        method: &str,
+        path: &str,
+        host: &str,
+        origin: &str,
+        body: &str,
+    ) -> (u16, String) {
+        let mut request = Request::builder()
+            .method(method)
+            .uri(path)
+            .header("host", host)
+            .header("content-type", "application/json");
+        if !origin.is_empty() {
+            request = request.header("origin", origin);
+        }
+        let request = request.body(Body::from(body.to_owned())).unwrap();
+        let response = router(hub.clone(), ([127, 0, 0, 1], 80).into()).oneshot(request).await.unwrap();
+        let status = response.status().as_u16();
+        let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+        (status, String::from_utf8(body.to_vec()).unwrap())
+    }
+
+    #[derive(Clone, Default)]
+    struct Port(Arc<Mutex<Vec<u8>>>);
+    impl io::Write for Port {
+        fn write(&mut self, b: &[u8]) -> io::Result<usize> {
+            self.0.lock().unwrap().write(b)
+        }
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+
+    #[tokio::test]
+    async fn commands_reach_the_device() {
+        let f = Fixture::new();
+        let start = r#"{"gain":64,"repeats":1}"#;
+        assert_eq!(send(&f.0, "POST", "/api/start", "localhost", "", start).await.0, 503);
+        let port = Port::default();
+        *f.0.writer.lock().unwrap() = Some(Box::new(port.clone()));
+        for (body, status) in [
+            (start, 202),
+            (r#"{"gain":2,"preset":"live","target":3600,"repeats":null}"#, 202),
+            (r#"{"gain":3,"repeats":1}"#, 400),
+            (r#"{"gain":0,"repeats":1}"#, 400),
+            (r#"{"gain":256,"repeats":1}"#, 400),
+            (r#"{"gain":1,"repeats":2}"#, 400),
+            (r#"{"gain":1,"preset":"counts","repeats":1}"#, 400),
+            (r#"{"gain":1,"preset":"counts","target":9,"repeats":0}"#, 400),
+        ] {
+            assert_eq!(send(&f.0, "POST", "/api/start", "localhost", "", body).await.0, status, "{body}");
+        }
+        assert_eq!(send(&f.0, "POST", "/api/stop", "localhost", "", "").await.0, 202);
+        assert_eq!(*port.0.lock().unwrap(), b"start 64\nstart 2 live 3600\nstop\n");
+        assert!(f.0.live.borrow().series.is_none());
+    }
+
+    #[tokio::test]
+    async fn only_local_pages_are_served() {
+        let f = Fixture::new();
+        for (host, origin, status) in [
+            ("localhost:8080", "", 200),
+            ("192.168.1.20:8080", "http://192.168.1.20:8080", 200),
+            ("[::1]:8080", "", 200),
+            ("radon.local:8080", "http://radon.local:8080", 200),
+            ("localhost:8080", "https://example.com", 403),
+            ("example.com:8080", "http://example.com:8080", 403),
+            ("", "", 403),
+        ] {
+            assert_eq!(send(&f.0, "GET", "/api/runs", host, origin, "").await.0, status, "{host} {origin}");
+        }
+    }
+
+    #[tokio::test]
+    async fn runs_can_be_managed() {
+        let f = Fixture::new();
+        f.0.snapshot(snapshot(1, 1, 1, 4), "Pico");
+        f.0.snapshot(snapshot(1, 2, 2, 6), "Pico");
+        let (_, list) = send(&f.0, "GET", "/api/runs", "localhost", "", "").await;
+        assert!(list.contains("00000001-1") && list.contains("00000001-2") && !list.contains("bins"));
+        let path = "/api/runs/00000001-1";
+        let rename = r#"{"name":" Basement "}"#;
+        assert_eq!(send(&f.0, "PATCH", path, "localhost", "", rename).await.0, 204);
+        assert!(send(&f.0, "GET", path, "localhost", "", "").await.1.contains(r#""name":"Basement""#));
+        let (_, csv) = send(&f.0, "GET", "/api/runs/00000001-1/csv", "localhost", "", "").await;
+        let counts: Vec<u32> =
+            csv.split_once("\n\n").unwrap().1.lines().map(|l| l.parse().unwrap()).collect();
+        assert_eq!((counts.len(), counts[490]), (1024, 4));
+        assert_eq!(send(&f.0, "DELETE", "/api/runs/00000001-2", "localhost", "", "").await.0, 409);
+        assert_eq!(send(&f.0, "DELETE", path, "localhost", "", "").await.0, 204);
+        assert_eq!(send(&f.0, "GET", path, "localhost", "", "").await.0, 404);
+    }
+}

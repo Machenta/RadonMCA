@@ -1,0 +1,58 @@
+# Host
+
+Reads the detector, saves every run and serves the live spectrum to any browser. It is a single program with the interface built in, and it works without internet.
+
+**Status:** tested with the simulator and a virtual serial port. Not yet tested with a real Pico or on a Raspberry Pi.
+
+## Build and run
+
+Needs Rust and Node.js to build, neither to run.
+
+    (cd ui && npm ci && npm run build)
+    cargo build --release
+    target/release/radon-host
+
+Open http://localhost:8472. The first Pico on USB is used automatically, or name one with `--port`. On Linux your user must be in the `dialout` group.
+
+Without a detector, build the [simulator](../acquisition/README.md) and add `--simulator ../build/acquisition/simulator --speed 60`.
+
+To install it for your user, run `cargo install --path .`.
+
+## Phones and other computers
+
+Start with `--listen 0.0.0.0:8472`, then open `http://<this computer's IP address>:8472` on the same network. There is no login: anyone on that network can view, control and delete runs. Do not expose it to the internet. Addresses other than IPs, `localhost`, single-word names and `.local` names are refused.
+
+## Raspberry Pi
+
+For a 64-bit Raspberry Pi OS, build on your computer:
+
+    rustup target add aarch64-unknown-linux-musl
+    cargo build --release --target aarch64-unknown-linux-musl
+
+Copy `target/aarch64-unknown-linux-musl/release/radon-host` and `radon-host.service` to the Pi. Then, on the Pi:
+
+    sudo install radon-host /usr/local/bin/
+    sudo install -m 644 radon-host.service /etc/systemd/system/
+    sudo systemctl enable --now radon-host
+
+Run start times use the Pi's clock, which needs a network connection to be correct after a power cut.
+
+## Saved runs
+
+Each run has a `.json` file with its totals and labels, and a `.history` file with the counts gained in each minute. They are in `~/.local/share/radonmca` on Linux unless `--data` says otherwise. Totals are replaced atomically every 10 seconds, and when a run stops or is replaced. A power cut to the host and detector together loses at most about the last 10 seconds. If only the host stops, the detector keeps counting and the run catches up. Runs without counts are not saved.
+
+The detector only reports totals. If the host is away, no counts are lost, but that period becomes one long step in the graphs over time. Runs recorded before histories were added have no detail over time.
+
+## Timed and repeated runs
+
+The detector ends timed runs itself, with or without the host. The host starts the next run of a series once it has the previous totals, so a series pauses while the host is off and then continues, even after a restart. If the detector loses power, what the host had saved is kept and that run is repeated.
+
+CSV exports open in the Qt application's Analysis window.
+
+## Checks
+
+    cargo test
+    cargo clippy --all-targets -- -D warnings
+    (cd ui && npm run check && npm test)
+
+The interface uses Svelte, Tailwind CSS, shadcn-svelte components (in `ui/src/lib/components/ui`) and uPlot charts. For interface work, keep the host running and use `npm run dev` in `ui`.

@@ -1,0 +1,110 @@
+import { toast } from 'svelte-sonner'
+import { defaultRegions, validRegion, type Info, type Live, type Preset, type Region, type Run, type Summary } from './core'
+
+export type Page = 'live' | 'runs' | 'analysis' | 'setup'
+const pages: Page[] = ['live', 'runs', 'analysis', 'setup']
+
+export function stored<T>(key: string, valid: (value: any) => value is T, fallback: T): T {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) ?? '')
+    if (valid(value)) return value
+  } catch { /* missing, blocked or damaged */ }
+  return fallback
+}
+export function store(key: string, value: unknown) {
+  try { localStorage.setItem(key, JSON.stringify(value)) } catch { /* only a convenience */ }
+}
+
+async function request(path: string, method = 'GET', body?: unknown): Promise<Response> {
+  const response = await fetch('/api' + path, {
+    method,
+    headers: body ? { 'content-type': 'application/json' } : {},
+    body: body ? JSON.stringify(body) : undefined,
+  })
+  if (!response.ok) throw new Error((await response.text()) || response.statusText)
+  return response
+}
+export const read = async <T>(path: string): Promise<T> => (await request(path)).json()
+
+class App {
+  live = $state.raw<Live | null>(null)
+  online = $state(false)
+  runs = $state.raw<Summary[]>([])
+  info = $state.raw<Info | null>(null)
+  regions = $state<Region[]>(stored(
+    'regions',
+    (v): v is Region[] => Array.isArray(v) && v.length === 2 && v.every(validRegion),
+    defaultRegions.map(r => ({ ...r })),
+  ))
+  page = $state<Page>('live')
+  /** The run chosen for analysis. Empty means the one on the detector. */
+  chosen = $state('')
+
+  current = $derived(this.live?.run ?? null)
+  ready = $derived(this.online && this.live?.link === 'receiving')
+  status = $derived.by((): { text: string; tone: 'good' | 'idle' | 'bad' } => {
+    if (!this.online) return { text: 'Host offline', tone: 'bad' }
+    switch (this.live?.link) {
+      case 'receiving': return this.current?.running ? { text: 'Acquiring', tone: 'good' } : { text: 'Stopped', tone: 'idle' }
+      case 'waiting': return { text: 'Waiting for data', tone: 'bad' }
+      case 'incompatible': return { text: 'Wrong firmware', tone: 'bad' }
+      default: return { text: 'No detector', tone: 'bad' }
+    }
+  })
+
+  route = () => {
+    const [page, id = ''] = location.hash.replace(/^#\/?/, '').split('/')
+    this.page = pages.find(p => p === page) ?? 'live'
+    if (this.page === 'analysis') this.chosen = id
+    scrollTo({ top: 0 })
+  }
+
+  refresh = async () => {
+    try { this.runs = await read('/runs') } catch { /* shown as offline, and retried on reconnect */ }
+  }
+
+  /** Performs a change and reports failure. Resolves to whether it worked. */
+  async change(path: string, method: string, body?: unknown, done?: string): Promise<boolean> {
+    try {
+      await request(path, method, body)
+      if (done) toast.success(done)
+      return true
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : String(e))
+      return false
+    }
+  }
+
+  start = (body: { name: string; gain: number; preset: Preset; target: number; repeats: number | null }) =>
+    this.change('/start', 'POST', body)
+  stop = () => this.change('/stop', 'POST')
+
+  /** Keeps the live state flowing, reconnecting after network drops. */
+  connect(): () => void {
+    let socket: WebSocket
+    let retry: ReturnType<typeof setTimeout>
+    let closed = false
+    const open = () => {
+      const scheme = location.protocol === 'https:' ? 'wss' : 'ws'
+      socket = new WebSocket(`${scheme}://${location.host}/ws`)
+      socket.onmessage = async e => {
+        const live: Live = JSON.parse(e.data)
+        const stale = !this.online || live.run?.id !== this.current?.id || live.run?.running !== this.current?.running
+        const first = !this.online
+        this.live = live
+        this.online = true
+        if (stale) this.refresh()
+        if (first) try { this.info = await read('/info') } catch { /* next connection */ }
+      }
+      socket.onclose = () => {
+        if (closed) return
+        this.online = false
+        retry = setTimeout(open, 1000)
+      }
+    }
+    open()
+    return () => { closed = true; clearTimeout(retry); socket.close() }
+  }
+}
+export const app = new App()
+export const runLink = (r: Pick<Run, 'id'>) => `#/analysis/${r.id}`
