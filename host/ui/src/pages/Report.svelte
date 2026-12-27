@@ -38,11 +38,11 @@
     if (!run) return []
     const rates = runRates(rangeSums(run.bins, peaks), run.live_us, peaks)
     return peaks.map((peak, i) => {
-      const at = centre(run.bins, peak)
+      const at = centre(run.bins, peak, peaks)
       return {
-        ...peak, ...analyze(run.bins, peak), at, rate: rates[i],
+        ...peak, ...analyze(run.bins, peak, peaks), at, rate: rates[i],
         kev: at !== null && run.calibration ? energy(run.calibration, at) : null,
-        compared: other ? compare(run.bins, other.bins, factor, peak) : null,
+        compared: other ? compare(run.bins, other.bins, factor, peak, peaks) : null,
       }
     })
   })
@@ -132,7 +132,7 @@
       {/if}
 
       <p class="text-muted-foreground mt-6 text-xs">
-        Net counts are what is above a straight baseline through 16 channels on each side of a peak. The ± is one standard deviation from counting statistics.
+        Net counts are what is above a straight baseline through 16 channels on each side of a peak. Peaks less than 16 channels apart share one baseline, taken outside the whole group. The ± is one standard deviation from counting statistics.
         Nearby isotopes are a hint from energy alone. Results are not calibrated to activity or concentration.
         Made with RadonMCA{app.info ? ` ${app.info.version}` : ''} on {when(loaded!.at)}.
       </p>

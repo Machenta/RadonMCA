@@ -55,10 +55,11 @@
   const scaled = $derived(other && factor ? { name: title(other), bins: other.bins.map(n => n * factor) } : null)
   const subtracting = $derived(scaled !== null && app.comparison === 'subtract')
   const shownBins = $derived(run && scaled && subtracting ? run.bins.map((n, i) => n - scaled.bins[i]!) : run?.bins ?? [])
+  const valid = $derived(app.peaks.filter(validRegion))
   const compared = $derived(run && other && factor
-    ? app.peaks.filter(validRegion).map(r => ({ number: r.number, ...compare(run.bins, other.bins, factor, r) })) : [])
+    ? valid.map(r => ({ number: r.number, ...compare(run.bins, other.bins, factor, r, valid) })) : [])
 
-  const results = $derived(app.peaks.map(r => run && validRegion(r) ? { ...analyze(run.bins, r), centre: centre(run.bins, r) } : null))
+  const results = $derived(app.peaks.map(r => run && validRegion(r) ? { ...analyze(run.bins, r, valid), centre: centre(run.bins, r, valid) } : null))
   const rows = $derived(app.peaks.map(({ number }, i) => ({ number, peak: results[i] })))
   // The graph waits for a pause in dragging or typing.
   let settled = $state.raw<Peak[]>([])
@@ -191,7 +192,7 @@
       </table>
     </div>
     <p class="text-muted-foreground mt-2 text-sm">
-      The baseline is a straight line through 16 channels on each side. The ± is one standard deviation. Results are not calibrated to activity or concentration.
+      The baseline is a straight line through 16 channels on each side. Peaks less than 16 channels apart share one baseline, taken outside the whole group. The ± is one standard deviation. Results are not calibrated to activity or concentration.
     </p>
     {:else}
       <p class="text-muted-foreground mt-2 text-sm">No peaks marked. Add one to count what is above its baseline.</p>

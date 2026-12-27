@@ -51,7 +51,7 @@ The detector ends timed runs itself, with or without the host. The host starts t
 
 Up to six peaks can be marked. In Analysis, choose Add peak and drag across one. On any spectrum, drag an edge to resize a peak or its label to move it, or focus either and use the arrow keys (with Shift for steps of 10). Peaks are remembered by each browser and apply to every run shown there.
 
-Net counts are what is above the baseline, a straight line through the 16 channels on each side.
+Net counts are what is above the baseline, a straight line through the 16 channels on each side. Peaks less than 16 channels apart share one baseline, taken outside the whole group, so marking or moving a peak can change the net counts of its neighbors. Overlap between the peaks themselves is not separated: the low-energy tail of a peak counts towards the peak below it.
 
 ## Comparing runs
 

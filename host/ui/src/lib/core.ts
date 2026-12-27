@@ -80,23 +80,49 @@ export function restorePeaks(value: unknown): Peak[] | null {
   return valid && numbers.size === peaks.length ? peaks : null
 }
 
-/** Gross counts minus a linear baseline estimated from the counts on both sides. */
-function subtract(gross: number, sides: number, { first, last }: Region) {
-  const scale = (last - first + 1) / (2 * SIDEBAND)
-  const background = sides * scale
-  // One standard deviation, from counting statistics only.
-  return { gross, background, net: gross - background, error: Math.sqrt(gross + background * scale) }
+/**
+ * The clear channels that give a peak its background. Peaks closer together than a
+ * sideband share the ones outside the whole group, because a sideband that falls on
+ * a neighboring peak would take its counts for background.
+ */
+function sidebands(region: Region, peaks: Region[]): { left: Region; right: Region } {
+  let { first, last } = region
+  for (let grown = true; grown;) {
+    grown = false
+    for (const p of peaks) if (p.first <= last + SIDEBAND && p.last >= first - SIDEBAND && (p.first < first || p.last > last)) {
+      first = Math.min(first, p.first)
+      last = Math.max(last, p.last)
+      grown = true
+    }
+  }
+  return { left: { first: first - SIDEBAND, last: first - 1 }, right: { first: last + 1, last: last + SIDEBAND } }
 }
 
-export function analyze(bins: number[], region: Region) {
-  const { first, last } = region
-  const sum = (from: number, to: number) => bins.slice(from, to + 1).reduce((a, b) => a + b, 0)
-  return subtract(sum(first, last), sum(first - SIDEBAND, first - 1) + sum(last + 1, last + SIDEBAND), region)
+/** Gross counts minus a straight baseline through the middle of both sidebands. */
+function subtract([gross = 0, left = 0, right = 0]: number[], region: Region, peaks: Region[]) {
+  const sides = sidebands(region, peaks)
+  // How far the middle of the peak is from the left sideband towards the right one.
+  const across = ((region.first + region.last) / 2 - (sides.left.first + sides.left.last) / 2) / (sides.right.first - sides.left.first)
+  const scale = (region.last - region.first + 1) / SIDEBAND
+  const a = scale * (1 - across), b = scale * across
+  const background = a * left + b * right
+  // One standard deviation, from counting statistics only.
+  return { gross, background, net: gross - background, error: Math.sqrt(gross + a * a * left + b * b * right) }
 }
+
+const total = (bins: number[], { first, last }: Region) => bins.slice(first, last + 1).reduce((a, b) => a + b, 0)
+const parts = (region: Region, peaks: Region[]) => {
+  const { left, right } = sidebands(region, peaks)
+  return [region, left, right]
+}
+
+/** `peaks` are all the marked peaks, which decide where the background is taken. */
+export const analyze = (bins: number[], region: Region, peaks: Region[]) =>
+  subtract(parts(region, peaks).map(r => total(bins, r)), region, peaks)
 
 /** Net counts of two runs in one region, with the other run scaled by `factor` to the same live time. */
-export function compare(bins: number[], other: number[], factor: number, region: Region) {
-  const a = analyze(bins, region), b = analyze(other, region)
+export function compare(bins: number[], other: number[], factor: number, region: Region, peaks: Region[]) {
+  const a = analyze(bins, region, peaks), b = analyze(other, region, peaks)
   return {
     own: { net: a.net, error: a.error },
     other: { net: factor * b.net, error: factor * b.error },
@@ -110,17 +136,20 @@ export function compare(bins: number[], other: number[], factor: number, region:
  * alphas have towards low energies from pulling the position down.
  * Null when the peak does not stand out clearly from its background.
  */
-export function centre(bins: number[], region: Region): number | null {
-  const { net, error } = analyze(bins, region)
+export function centre(bins: number[], region: Region, peaks: Region[]): number | null {
+  const { net, error } = analyze(bins, region, peaks)
   if (net <= 3 * error) return null
-  const { first, last } = region
-  const mean = (from: number, to: number) => bins.slice(from, to + 1).reduce((a, b) => a + b, 0) / (to - from + 1)
-  const left = mean(first - SIDEBAND, first - 1), right = mean(last + 1, last + SIDEBAND)
-  // The sidebands are centred half their width outside the region.
-  const slope = (right - left) / (last - first + 1 + SIDEBAND)
-  const background = (i: number) => left + slope * (i - first + .5 + SIDEBAND / 2)
+  const { left, right } = sidebands(region, peaks)
+  const mean = (from: number, to: number) => total(bins, { first: from, last: to }) / (to - from + 1)
+  const base = mean(left.first, left.last)
+  const slope = (mean(right.first, right.last) - base) / (right.first - left.first)
+  const background = (i: number) => base + slope * (i - (left.first + left.last) / 2)
   // Smoothed, so that single noisy channels decide neither the top nor the width.
   const height = (i: number) => mean(i - 4, i + 4) - background(i)
+  // Where a neighboring peak slopes down into this one, start at the foot of that slope.
+  let { first, last } = region
+  if (left.last + 1 < region.first) while (first < last && height(first + 4) < height(first)) first++
+  if (right.first - 1 > region.last) while (last > first && height(last - 4) < height(last)) last--
   let top = first
   for (let i = first; i <= last; i++) if (height(i) > height(top)) top = i
   const half = height(top) / 2
@@ -193,20 +222,16 @@ export function energyTicks(line: Line, from: number, to: number, limit: number)
 }
 
 /** The channel ranges a history needs so that `peakRates` can subtract the background. */
-export const historyRanges = (regions: Region[]) => regions.flatMap(({ first, last }) => [
-  `${first}-${last}`, `${first - SIDEBAND}-${first - 1}`, `${last + 1}-${last + SIDEBAND}`,
-]).join(',')
+export const historyRanges = (regions: Region[]) => regions
+  .flatMap(r => parts(r, regions)).map(({ first, last }) => `${first}-${last}`).join(',')
 
 /** What the host returns for `historyRanges`, from a complete spectrum. */
-export const rangeSums = (bins: number[], regions: Region[]) => regions.flatMap(({ first, last }) =>
-  [[first, last], [first - SIDEBAND, first - 1], [last + 1, last + SIDEBAND]]
-    .map(([from, to]) => bins.slice(from, to! + 1).reduce((a, b) => a + b, 0)))
+export const rangeSums = (bins: number[], regions: Region[]) => regions.flatMap(r => parts(r, regions)).map(r => total(bins, r))
 
 export interface Measured { value: number; error: number }
 /** Net counts per second of live time in each region of a whole run. */
 export const runRates = (sums: number[], live_us: number, regions: Region[]): (Measured | null)[] => regions.map((r, i) => {
-  const [gross = 0, left = 0, right = 0] = sums.slice(3 * i)
-  const { net, error } = subtract(gross, left + right, r)
+  const { net, error } = subtract(sums.slice(3 * i), r, regions)
   const seconds = live_us / 1e6
   return seconds ? { value: net / seconds, error: error / seconds } : null
 })
@@ -218,10 +243,8 @@ export function measured({ value, error }: Measured): string {
 }
 
 /** Net counts per second of live time in one region, for each point. */
-export const peakRates = (points: Point[], regions: Region[], i: number) => points.map(p => {
-  const [gross = 0, left = 0, right = 0] = p.ranges.slice(3 * i)
-  return p.live_us ? subtract(gross, left + right, regions[i]!).net / p.live_us * 1e6 : null
-})
+export const peakRates = (points: Point[], regions: Region[], i: number) => points.map(p =>
+  p.live_us ? subtract(p.ranges.slice(3 * i), regions[i]!, regions).net / p.live_us * 1e6 : null)
 
 export function clock(us: number): string {
   const s = Math.floor(us / 1e6)

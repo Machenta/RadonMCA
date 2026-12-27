@@ -14,30 +14,61 @@ test('linear background is removed from each peak', () => {
   const bins = Array.from({ length: 1024 }, (_, i) => 3 * i + 2)
   bins[490]! += 350
   bins[631]! += 510
-  expect(defaultPeaks.map(r => Math.round(analyze(bins, r).net))).toEqual([350, 510])
+  expect(defaultPeaks.map(r => Math.round(analyze(bins, r, defaultPeaks).net))).toEqual([350, 510])
 })
 
 test('uncertainty includes the background estimate', () => {
   const bins = Array.from({ length: 1024 }, () => 4)
   // 32 channels and 32 sideband channels: 128 gross, 128 background.
-  const { net, error } = analyze(bins, { first: 100, last: 131 })
+  const { net, error } = analyze(bins, { first: 100, last: 131 }, [])
   expect([net, error]).toEqual([0, 16])
+})
+
+test('close peaks share a baseline from outside the group', () => {
+  const peaks = [{ first: 454, last: 543 }, { first: 395, last: 453 }, { first: 559, last: 600 }, { first: 640, last: 700 }]
+  const bins = Array.from({ length: 1024 }, (_, i) => 3000 - 2 * i)
+  const add = (at: number, height: number) => { for (let i = -20; i <= 20; i++) bins[at + i]! += height * (21 - Math.abs(i)) }
+  add(500, 1000); add(425, 50); add(580, 200); add(670, 300)
+  const nets = [441000, 22050, 88200, 132300]
+  peaks.forEach((p, i) => expect(analyze(bins, p, peaks).net).toBeCloseTo(nets[i]!, 6))
+  // The gap of 15 channels joins the first three. The fourth is 39 away and stands alone.
+  expect(historyRanges(peaks)).toBe('454-543,379-394,601-616,395-453,379-394,601-616,559-600,379-394,601-616,640-700,624-639,701-716')
+  runRates(rangeSums(bins, peaks), 1e6, peaks).forEach((r, i) => expect(r!.value).toBeCloseTo(nets[i]!, 6))
+  // Exactly one sideband of room is enough for each to stand alone.
+  expect(historyRanges([{ first: 100, last: 131 }, { first: 148, last: 180 }])).toBe('100-131,84-99,132-147,148-180,132-147,181-196')
+})
+
+test('the shared baseline has its own uncertainty', () => {
+  const bins = Array.from({ length: 1024 }, () => 4)
+  // The middle of the first region is a quarter of the way between the sidebands.
+  const peaks = [{ first: 100, last: 115 }, { first: 116, last: 147 }]
+  const { background, net, error } = analyze(bins, peaks[0]!, peaks)
+  expect([background, net]).toEqual([64, 0])
+  expect(error).toBeCloseTo(Math.sqrt(64 + 64 * .75 ** 2 + 64 * .25 ** 2), 9)
+})
+
+test('centre of a small peak on the slope of a large one', () => {
+  const bins = Array.from({ length: 1024 }, (_, i) =>
+    5 + 10000 * Math.exp(-(((i - 490) / 10) ** 2) / 2) + 300 * Math.exp(-(((i - 425) / 8) ** 2) / 2))
+  const peaks = [{ first: 395, last: 460 }, { first: 461, last: 530 }]
+  expect(centre(bins, peaks[0]!, peaks)).toBeCloseTo(425.5, 1)
+  expect(centre(bins, peaks[1]!, peaks)).toBeCloseTo(490.5, 1)
 })
 
 test('centre ignores a sloping background', () => {
   const bins = Array.from({ length: 1024 }, (_, i) => 1024 - i)
   const region = { first: 451, last: 529 }
-  expect(centre(bins, region)).toBeNull()
+  expect(centre(bins, region, [])).toBeNull()
   for (let i = -20; i <= 20; i++) bins[500 + i]! += 100 * (21 - Math.abs(i))
-  expect(centre(bins, region)).toBeCloseTo(500.5, 6)
+  expect(centre(bins, region, [])).toBeCloseTo(500.5, 6)
 })
 
 test('centre ignores a tail towards low energies', () => {
   const peak = (tail: number) => Array.from({ length: 1024 }, (_, i) =>
     1000 * Math.exp(-(((i - 500) / 8) ** 2) / 2) + (i < 500 ? tail * Math.exp((i - 500) / 45) : 0))
   const region = { first: 420, last: 530 }
-  expect(centre(peak(0), region)).toBeCloseTo(500.5, 3)
-  expect(Math.abs(centre(peak(80), region)! - 500.5)).toBeLessThan(1)
+  expect(centre(peak(0), region, [])).toBeCloseTo(500.5, 3)
+  expect(Math.abs(centre(peak(80), region, [])! - 500.5)).toBeLessThan(1)
 })
 
 test('isotopes near an energy', () => {
@@ -56,7 +87,7 @@ test('labels that would overlap move to another row', () => {
 test('another run is scaled before it is compared', () => {
   const flat = (level: number, net: number) => Array.from({ length: 1024 }, (_, i) => level + (i === 110 ? net : 0))
   // 32 channels and 32 sideband channels, so the errors are sqrt(gross + background).
-  const r = compare(flat(4, 144), flat(8, 64), .5, { first: 100, last: 131 })
+  const r = compare(flat(4, 144), flat(8, 64), .5, { first: 100, last: 131 }, [])
   expect(r.own).toEqual({ net: 144, error: 20 })
   expect(r.other.net).toBe(32)
   expect(r.other.error).toBeCloseTo(.5 * Math.sqrt(576), 9)

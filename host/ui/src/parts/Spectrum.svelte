@@ -58,7 +58,8 @@
     ctx.font = `500 ${12 * px}px "IBM Plex Sans Variable", sans-serif`
     ctx.textAlign = 'center'
     const narrow = u.width < 560, labels: { middle: number; name: string; net: number }[] = []
-    for (const r of app.peaks.filter(validRegion).sort((p, q) => p.first - q.first)) {
+    const peaks = app.peaks.filter(validRegion).sort((p, q) => p.first - q.first)
+    for (const r of peaks) {
       const clamp = (x: number) => Math.max(bbox.left, Math.min(bbox.left + bbox.width, x))
       const a = clamp(u.valToPos(r.first, 'x', true)), b = clamp(u.valToPos(r.last + 1, 'x', true))
       if (b - a < 1) continue
@@ -68,7 +69,7 @@
       ctx.fillRect(a, bbox.top, b - a, bbox.height)
       ctx.globalAlpha = 1
       ctx.fillRect(a, bbox.top - 3 * px, b - a, 3 * px)
-      labels.push({ middle: (a + b) / 2, name: narrow ? String(r.number) : `Peak ${r.number}`, net: analyze(bins, r).net })
+      labels.push({ middle: (a + b) / 2, name: narrow ? String(r.number) : `Peak ${r.number}`, net: analyze(bins, r, peaks).net })
     }
     // Leaves out a text that would touch the one before it. The table has them all.
     const place = (texts: string[]) => {
