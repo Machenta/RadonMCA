@@ -1,8 +1,8 @@
 import { toast } from 'svelte-sonner'
 import { CHAINS, defaultPeaks, restorePeaks, type Calibration, type Chain, type Info, type Live, type Peak, type Preset, type Run, type Summary } from './core'
 
-export type Page = 'live' | 'runs' | 'analysis' | 'setup'
-const pages: Page[] = ['live', 'runs', 'analysis', 'setup']
+export type Page = 'live' | 'runs' | 'analysis' | 'setup' | 'report'
+const pages: Page[] = ['live', 'runs', 'analysis', 'setup', 'report']
 
 export function stored<T>(key: string, valid: (value: any) => value is T, fallback: T): T {
   try {
@@ -67,7 +67,7 @@ class App {
   route = () => {
     const [page, id = ''] = location.hash.replace(/^#\/?/, '').split('/')
     this.page = pages.find(p => p === page) ?? 'live'
-    if (this.page === 'analysis') this.chosen = id
+    if (this.page === 'analysis' || this.page === 'report') this.chosen = id
     scrollTo({ top: 0 })
   }
 

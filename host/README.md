@@ -71,7 +71,17 @@ Calibrated spectra can mark where the main alphas of the radon chain, the thoron
 
 The isotope energies come from the IAEA LiveChart of Nuclides and are those emitted by the source. Alphas lose energy in air and in the detector window, so calibrate with peaks measured in the same geometry as your samples.
 
-CSV exports open in the Qt application's Analysis window.
+## Reports and exports
+
+In Analysis, Report makes a page to print or save as PDF, with the spectrum, the peaks and the comparison as they are set in that browser.
+
+Export saves the spectrum for other programs:
+
+- CSV lists the counts per channel. It opens in the Qt application's Analysis window.
+- SPE is the ASCII format of Ortec and the IAEA, which most spectrum software opens. Its start time is in UTC.
+- N42 is the ANSI/IEEE N42.42 standard, in the 2011 XML schema. It requires an energy calibration.
+
+Exports always hold the original counts, without scaling or subtraction. Energies refer to the lower edge of each channel, so programs that place them at the middle show peaks half a channel lower.
 
 ## Checks
 

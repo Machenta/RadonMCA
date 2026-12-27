@@ -5,7 +5,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-:root {
+/* Reports look like paper, in dark mode too. */
+:root, .paper {
   --background: #ffffff;
   --foreground: #161d24;
   --sidebar: #f0f3f5;
@@ -96,6 +97,10 @@
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0s !important; transition-duration: 0s !important }
 }
+
+.paper { color-scheme: light; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+@page { margin: 14mm }
+@media print { html, body { background: #fff !important } }
 
 .uplot, .uplot * { font-family: inherit }
 .u-select { background: color-mix(in srgb, var(--foreground) 12%, transparent) }

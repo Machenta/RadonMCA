@@ -47,7 +47,8 @@
 
   const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
-  const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 })
+  const short = (digits: number) => new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: digits }).format
+  const formats = [count, short(1), short(0)]
   /** The power of ten that a value fits under, for the ends of the log scale. */
   const decade = (n: number) => 10 ** Math.ceil(Math.log10(Math.max(10, n)))
   function drawRegions(u: uPlot) {
@@ -56,7 +57,7 @@
     ctx.save()
     ctx.font = `500 ${12 * px}px "IBM Plex Sans Variable", sans-serif`
     ctx.textAlign = 'center'
-    let free = -Infinity
+    const narrow = u.width < 560, labels: { middle: number; name: string; net: number }[] = []
     for (const r of app.peaks.filter(validRegion).sort((p, q) => p.first - q.first)) {
       const clamp = (x: number) => Math.max(bbox.left, Math.min(bbox.left + bbox.width, x))
       const a = clamp(u.valToPos(r.first, 'x', true)), b = clamp(u.valToPos(r.last + 1, 'x', true))
@@ -67,17 +68,27 @@
       ctx.fillRect(a, bbox.top, b - a, bbox.height)
       ctx.globalAlpha = 1
       ctx.fillRect(a, bbox.top - 3 * px, b - a, 3 * px)
-      ctx.fillStyle = css('--foreground')
-      const { net } = analyze(bins, r)
-      const middle = (a + b) / 2, narrow = u.width < 560
-      const label = narrow ? String(r.number) : `Peak ${r.number}`, value = narrow ? compact.format(net) : count(net)
-      const width = (text: string) => ctx.measureText(text).width / 2
-      // Close neighbours lose their counts first, then their names. The table has both.
-      if (middle - width(label) < free) continue
-      ctx.fillText(label, middle, bbox.top - 25 * px)
-      if (middle - width(value) >= free) ctx.fillText(value, middle, bbox.top - 10 * px)
-      free = middle + Math.max(width(label), width(value)) + 4 * px
+      labels.push({ middle: (a + b) / 2, name: narrow ? String(r.number) : `Peak ${r.number}`, net: analyze(bins, r).net })
     }
+    // Leaves out a text that would touch the one before it. The table has them all.
+    const place = (texts: string[]) => {
+      let free = -Infinity
+      return texts.map((text, i) => {
+        const half = ctx.measureText(text).width / 2, { middle } = labels[i]!
+        if (middle - half < free) return ''
+        free = middle + half + 4 * px
+        return text
+      })
+    }
+    // Counts take the longest form in which all of them fit.
+    const options = formats.slice(narrow ? 1 : 0).map(format => place(labels.map(l => format(l.net))))
+    const values = options.find(o => o.every(Boolean)) ?? options.at(-1)!
+    const names = place(labels.map(l => l.name))
+    ctx.fillStyle = css('--foreground')
+    labels.forEach(({ middle }, i) => {
+      ctx.fillText(names[i]!, middle, bbox.top - 25 * px)
+      ctx.fillText(values[i]!, middle, bbox.top - 10 * px)
+    })
     ctx.restore()
   }
 

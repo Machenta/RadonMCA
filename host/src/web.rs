@@ -1,4 +1,5 @@
 use crate::calibration::Reference;
+use crate::export;
 use crate::history::Point;
 use crate::hub::{Calibrations, Hub, Labels};
 use crate::protocol::{CHANNELS, Preset};
@@ -63,6 +64,8 @@ pub fn router(hub: Arc<Hub>, listen: SocketAddr) -> Router {
         .route("/api/runs/{id}", get(run).patch(label).delete(delete))
         .route("/api/runs/{id}/history", get(history))
         .route("/api/runs/{id}/csv", get(csv))
+        .route("/api/runs/{id}/spe", get(spe))
+        .route("/api/runs/{id}/n42", get(n42))
         .fallback(asset)
         .layer(middleware::from_fn(same_site))
         .layer(axum::Extension(listen))
@@ -230,13 +233,26 @@ async fn run(State(hub): Shared, Path(id): Path<String>) -> Result<Json<Arc<Run>
 }
 
 async fn csv(State(hub): Shared, Path(id): Path<String>) -> Result<Response, Failure> {
+    download(hub, id, "csv", "text/csv; charset=utf-8", |r| Ok(r.csv())).await
+}
+async fn spe(State(hub): Shared, Path(id): Path<String>) -> Result<Response, Failure> {
+    download(hub, id, "spe", "text/plain; charset=utf-8", |r| Ok(export::spe(r))).await
+}
+async fn n42(State(hub): Shared, Path(id): Path<String>) -> Result<Response, Failure> {
+    download(hub, id, "n42", "application/xml", export::n42).await
+}
+
+async fn download(
+    hub: Arc<Hub>,
+    id: String,
+    extension: &str,
+    mime: &'static str,
+    write: impl FnOnce(&Run) -> io::Result<String>,
+) -> Result<Response, Failure> {
     let run = blocking(hub, move |h| h.find(&id)).await?;
-    let disposition = format!("attachment; filename=\"RadonMCA-{}.csv\"", run.id);
-    let headers = [
-        (header::CONTENT_TYPE, "text/csv; charset=utf-8".to_owned()),
-        (header::CONTENT_DISPOSITION, disposition),
-    ];
-    Ok((headers, run.csv()).into_response())
+    let disposition = format!("attachment; filename=\"RadonMCA-{}.{extension}\"", run.id);
+    let headers = [(header::CONTENT_TYPE, mime.to_owned()), (header::CONTENT_DISPOSITION, disposition)];
+    Ok((headers, write(&run)?).into_response())
 }
 
 #[derive(Deserialize)]
@@ -431,11 +447,22 @@ mod tests {
         let counts: Vec<u32> =
             csv.split_once("\n\n").unwrap().1.lines().map(|l| l.parse().unwrap()).collect();
         assert_eq!((counts.len(), counts[490]), (1024, 4));
+        assert_eq!(send(&f.0, "GET", &format!("{path}/n42"), "localhost", "", "").await.0, 400);
         let put = async |body| send(&f.0, "PUT", &format!("{path}/calibration"), "localhost", "", body).await;
         assert_eq!(put(r#"{"points":[{"channel":490,"energy_kev":-1}]}"#).await.0, 400);
         assert_eq!(put(r#"{"points":[{"channel":500,"energy_kev":6000}],"keep":true}"#).await.0, 204);
         let (_, csv) = send(&f.0, "GET", &format!("{path}/csv"), "localhost", "", "").await;
         assert!(csv.contains("\nEnergy per channel (keV): 12.000000\n\n0\n"), "{csv}");
+        let tricky = r#"{"name":"$DATA: <A&B>","notes":"$DATA:\nsecond\u0001 line"}"#;
+        assert_eq!(send(&f.0, "PATCH", path, "localhost", "", tricky).await.0, 204);
+        let (_, spe) = send(&f.0, "GET", &format!("{path}/spe"), "localhost", "", "").await;
+        assert_eq!(spe.matches("\r\n$DATA:\r\n0 1023\r\n       0\r\n").count(), 1, "{spe}");
+        assert_eq!(spe.lines().filter(|l| l.starts_with("$DATA")).count(), 1);
+        assert!(spe.contains("\r\n$ENER_FIT:\r\n0.000000 12.000000\r\n"), "{spe}");
+        let (_, n42) = send(&f.0, "GET", &format!("{path}/n42"), "localhost", "", "").await;
+        assert!(n42.contains("<Remark>$DATA: &lt;A&amp;B&gt;</Remark>"), "{n42}");
+        assert!(n42.contains("<Remark>Notes: second line</Remark>"), "{n42}");
+        assert!(n42.contains("<CoefficientValues>0.000000 12.000000 0</CoefficientValues>"));
         let (_, list) = send(&f.0, "GET", "/api/calibrations", "localhost", "", "").await;
         assert!(list.starts_with(r#"{"1":{"#), "{list}");
         assert_eq!(send(&f.0, "DELETE", "/api/calibrations/1", "localhost", "", "").await.0, 204);

@@ -1,11 +1,14 @@
 <script lang="ts">
+  import ChevronDown from '@lucide/svelte/icons/chevron-down'
   import Download from '@lucide/svelte/icons/download'
+  import FileText from '@lucide/svelte/icons/file-text'
   import Plus from '@lucide/svelte/icons/plus'
   import Trash from '@lucide/svelte/icons/trash-2'
   import X from '@lucide/svelte/icons/x'
   import * as Alert from '$lib/components/ui/alert-dialog'
   import { Badge } from '$lib/components/ui/badge'
   import { Button, buttonVariants } from '$lib/components/ui/button'
+  import * as Menu from '$lib/components/ui/dropdown-menu'
   import { Input } from '$lib/components/ui/input'
   import { Label } from '$lib/components/ui/label'
   import * as Select from '$lib/components/ui/native-select'
@@ -91,7 +94,15 @@
   {#if run}
     <EditRun {run} onsaved={() => { if (!live) load(id) }} />
     <Calibrate {run} centres={results.map(p => p?.centre ?? null)} onsaved={() => { if (!live) load(id) }} />
-    <Button variant="outline" href="/api/runs/{run.id}/csv" download><Download />Export CSV</Button>
+    <Button variant="outline" href="#/report/{run.id}"><FileText />Report</Button>
+    <Menu.Root>
+      <Menu.Trigger class={buttonVariants({ variant: 'outline' })}><Download />Export<ChevronDown /></Menu.Trigger>
+      <Menu.Content align="end" collisionPadding={16} class="w-72">
+        {@render file('csv', 'CSV', 'Counts per channel, for spreadsheets')}
+        {@render file('spe', 'SPE', 'For most spectrum software')}
+        {@render file('n42', 'N42', run.calibration ? 'The ANSI/IEEE standard, as XML' : 'Needs an energy calibration first', !run.calibration)}
+      </Menu.Content>
+    </Menu.Root>
     {#if !live}
       <Alert.Root>
         <Alert.Trigger class={buttonVariants({ variant: 'outline', size: 'icon' })} aria-label="Delete run"><Trash /></Alert.Trigger>
@@ -229,4 +240,14 @@
 {#snippet position(kev: number)}
   {mev(kev)} MeV
   {#each near(kev, app.marks) as name, i (name)}<span class="text-muted-foreground max-sm:block">{' '}{i ? 'or' : 'near'} {name}</span>{/each}
+{/snippet}
+
+{#snippet file(kind: string, name: string, description: string, disabled = false)}
+  <Menu.Item {disabled}>
+    {#snippet child({ props })}
+      <a {...props} href={disabled ? undefined : `/api/runs/${run!.id}/${kind}`} download>
+        <span><span class="font-medium">{name}</span><span class="text-muted-foreground block">{description}</span></span>
+      </a>
+    {/snippet}
+  </Menu.Item>
 {/snippet}
