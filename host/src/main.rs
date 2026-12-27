@@ -14,6 +14,12 @@ use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+/// `eprintln!` panics when the log cannot be written, such as on a full disk. That must not end a recording.
+fn log(message: std::fmt::Arguments) {
+    use std::io::Write;
+    let _ = writeln!(std::io::stderr(), "{message}");
+}
+
 /// Records radon detector runs and serves the live spectrum to a browser.
 #[derive(Parser)]
 #[command(version)]
@@ -69,10 +75,10 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let listener =
         tokio::net::TcpListener::bind(args.listen).await.map_err(|e| format!("{}: {e}", args.listen))?;
     let address = listener.local_addr()?;
-    println!("Runs are saved in {}", data.display());
-    println!("Open http://localhost:{}", address.port());
+    log(format_args!("Runs are saved in {}", data.display()));
+    log(format_args!("Open http://localhost:{}", address.port()));
     if !args.listen.ip().is_loopback() {
-        println!("Anyone on this network can view and control the detector.");
+        log(format_args!("Anyone on this network can view and control the detector."));
     }
     let source = match args.simulator {
         Some(path) => device::Source::Simulator { path, speed: args.speed },

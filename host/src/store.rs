@@ -178,7 +178,7 @@ impl Store {
             let run = fs::read(&path).and_then(|b| Ok(serde_json::from_slice::<Run>(&b)?));
             match run {
                 Ok(run) => runs.push(run),
-                Err(e) => eprintln!("Skipping {}: {e}", path.display()),
+                Err(e) => crate::log(format_args!("Skipping {}: {e}", path.display())),
             }
         }
         runs.sort_by_key(|r| std::cmp::Reverse(r.started_ms));

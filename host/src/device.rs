@@ -119,7 +119,7 @@ pub fn run(hub: Arc<Hub>, source: Source) {
     loop {
         let error = match open(&source) {
             Ok(mut connection) => {
-                println!("Connected to {}", connection.name);
+                crate::log(format_args!("Connected to {}", connection.name));
                 let idle: Box<dyn Write + Send> = Box::new(io::sink());
                 *hub.writer.lock().unwrap() = Some(std::mem::replace(&mut connection.writer, idle));
                 hub.set_link(Link::Waiting);
@@ -133,7 +133,7 @@ pub fn run(hub: Arc<Hub>, source: Source) {
         };
         hub.set_link(Link::Disconnected);
         if error != reported {
-            eprintln!("{error}");
+            crate::log(format_args!("{error}"));
             reported = error;
         }
         std::thread::sleep(Duration::from_secs(1));

@@ -104,7 +104,7 @@ impl Hub {
     fn report(&self, result: io::Result<()>) {
         let error = result.err().map(|e| e.to_string());
         if let Some(e) = &error {
-            eprintln!("Could not save: {e}");
+            crate::log(format_args!("Could not save: {e}"));
         }
         self.live.send_if_modified(|l| {
             let changed = l.storage_error != error;
