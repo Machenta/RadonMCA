@@ -1,5 +1,8 @@
 export type Preset = 'none' | 'live' | 'real' | 'counts'
 export interface Part { id: string; index: number; total: number | null }
+export interface Reference { channel: number; energy_kev: number }
+export interface Line { offset_kev: number; kev_per_channel: number }
+export interface Calibration extends Line { points: Reference[]; created_ms: number }
 export interface Summary {
   id: string
   name: string
@@ -21,6 +24,7 @@ export interface Run extends Summary {
   rejected: number
   restarts: number
   bins: number[]
+  calibration: Calibration | null
 }
 export interface Series extends Part { name: string; run: string | null }
 export interface Live {
@@ -55,6 +59,63 @@ export function analyze(bins: number[], region: Region) {
   const { first, last } = region
   const sum = (from: number, to: number) => bins.slice(from, to + 1).reduce((a, b) => a + b, 0)
   return subtract(sum(first, last), sum(first - SIDEBAND, first - 1) + sum(last + 1, last + SIDEBAND), region)
+}
+
+/**
+ * Mean position of the net counts, on an axis where channel n covers n to n + 1.
+ * Null when the peak does not stand out clearly from its background.
+ */
+export function centre(bins: number[], region: Region): number | null {
+  const { net, error } = analyze(bins, region)
+  if (net <= 3 * error) return null
+  const { first, last } = region
+  const mean = (from: number) => bins.slice(from, from + SIDEBAND).reduce((a, b) => a + b, 0) / SIDEBAND
+  const left = mean(first - SIDEBAND), right = mean(last + 1)
+  // The sidebands are centred half their width outside the region.
+  const slope = (right - left) / (last - first + 1 + SIDEBAND)
+  let weight = 0, moment = 0
+  for (let i = first; i <= last; i++) {
+    const n = bins[i]! - left - slope * (i - first + .5 + SIDEBAND / 2)
+    weight += n
+    moment += n * (i + .5)
+  }
+  const position = moment / weight
+  return position >= first && position <= last + 1 ? position : null
+}
+
+/** Main alpha energies in keV, as emitted by the source. */
+export const ISOTOPES = [
+  { name: 'Po-210', kev: 5304 }, { name: 'Am-241', kev: 5486 }, { name: 'Rn-222', kev: 5489 },
+  { name: 'Po-218', kev: 6002 }, { name: 'Rn-220', kev: 6288 }, { name: 'Po-216', kev: 6778 },
+  { name: 'Po-214', kev: 7687 }, { name: 'Po-212', kev: 8785 },
+]
+
+/** Preview of the fit that the host makes and stores. Returns a problem as text. */
+export function fit(points: Reference[]): Line | string {
+  if (!points.length) return 'Add at least one point'
+  if (points.some(p => !(p.channel > 0 && p.channel < CHANNELS))) return 'Channels must be between 0 and 1024'
+  if (points.some(p => !(p.energy_kev > 0 && p.energy_kev <= 20000))) return 'Choose an isotope or enter an energy for each point'
+  if (points.some((p, i) => points.slice(0, i).some(q => Math.abs(p.channel - q.channel) < 1))) return 'Each point needs its own channel'
+  const n = points.length
+  if (n === 1) return { offset_kev: 0, kev_per_channel: points[0]!.energy_kev / points[0]!.channel }
+  const x = points.reduce((a, p) => a + p.channel, 0) / n
+  const y = points.reduce((a, p) => a + p.energy_kev, 0) / n
+  const slope = points.reduce((a, p) => a + (p.channel - x) * (p.energy_kev - y), 0) /
+    points.reduce((a, p) => a + (p.channel - x) ** 2, 0)
+  return slope > 0 ? { offset_kev: y - slope * x, kev_per_channel: slope } : 'Energy must increase with channel'
+}
+export const energy = (line: Line, position: number) => line.offset_kev + line.kev_per_channel * position
+export const mev = (kev: number, digits = 2) => (kev / 1000).toFixed(digits)
+
+/** Round energies in keV that fall between two positions, at most `limit` of them. */
+export function energyTicks(line: Line, from: number, to: number, limit: number) {
+  const a = energy(line, from), b = energy(line, to)
+  const rough = (b - a) / Math.max(1, limit)
+  const unit = 10 ** Math.floor(Math.log10(rough))
+  const step = [1, 2, 5, 10].map(m => m * unit).find(s => s >= rough * .999)!
+  const ticks: number[] = []
+  for (let i = Math.ceil(a / step); i * step <= b; i++) ticks.push(i * step)
+  return { ticks, digits: Math.max(0, 3 - Math.floor(Math.log10(step) + 1e-9)) }
 }
 
 /** The channel ranges a history needs so that `peakRates` can subtract the background. */

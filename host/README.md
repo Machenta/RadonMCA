@@ -47,6 +47,12 @@ The detector only reports totals. If the host is away, no counts are lost, but t
 
 The detector ends timed runs itself, with or without the host. The host starts the next run of a series once it has the previous totals, so a series pauses while the host is off and then continues, even after a restart. If the detector loses power, what the host had saved is kept and that run is repeated.
 
+## Energy calibration
+
+In Analysis, choose Calibrate and match one or more peaks to known energies. The fit is a straight line. Each run keeps its own copy, so a later calibration never changes old results. New runs take the calibration saved for their gain.
+
+The listed isotope energies are those emitted by the source. Alphas lose energy in air and in the detector window, so calibrate with peaks measured in the same geometry as your samples.
+
 CSV exports open in the Qt application's Analysis window.
 
 ## Checks

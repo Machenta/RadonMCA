@@ -1,5 +1,6 @@
+use crate::calibration::Reference;
 use crate::history::Point;
-use crate::hub::{Hub, Labels};
+use crate::hub::{Calibrations, Hub, Labels};
 use crate::protocol::{CHANNELS, Preset};
 use crate::store::{Part, Run};
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
@@ -7,7 +8,7 @@ use axum::extract::{Path, Query, Request, State};
 use axum::http::{HeaderMap, StatusCode, Uri, header};
 use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Response};
-use axum::routing::{get, post};
+use axum::routing::{delete as remove, get, post, put};
 use axum::{Json, Router};
 use serde::{Deserialize, Serialize};
 use std::io;
@@ -26,6 +27,7 @@ impl From<io::Error> for Failure {
     fn from(e: io::Error) -> Self {
         let status = match e.kind() {
             io::ErrorKind::NotFound => StatusCode::NOT_FOUND,
+            io::ErrorKind::InvalidInput => StatusCode::BAD_REQUEST,
             io::ErrorKind::ResourceBusy => StatusCode::CONFLICT,
             io::ErrorKind::NotConnected => StatusCode::SERVICE_UNAVAILABLE,
             _ => StatusCode::INTERNAL_SERVER_ERROR,
@@ -54,6 +56,9 @@ pub fn router(hub: Arc<Hub>, listen: SocketAddr) -> Router {
         .route("/api/start", post(start))
         .route("/api/stop", post(stop))
         .route("/api/info", get(info))
+        .route("/api/calibrations", get(calibrations))
+        .route("/api/calibrations/{gain}", remove(forget_calibration))
+        .route("/api/runs/{id}/calibration", put(calibrate))
         .route("/api/runs", get(runs))
         .route("/api/runs/{id}", get(run).patch(label).delete(delete))
         .route("/api/runs/{id}/history", get(history))
@@ -260,6 +265,32 @@ async fn label(
     Ok(StatusCode::NO_CONTENT)
 }
 
+async fn calibrations(State(hub): Shared) -> Result<Json<Calibrations>, Failure> {
+    Ok(Json(blocking(hub, |h| Ok(h.calibrations())).await?))
+}
+
+async fn forget_calibration(State(hub): Shared, Path(gain): Path<u32>) -> Result<StatusCode, Failure> {
+    blocking(hub, move |h| h.forget_calibration(gain)).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize)]
+struct Calibrate {
+    points: Vec<Reference>,
+    /// Also calibrate new runs at this gain.
+    #[serde(default)]
+    keep: bool,
+}
+
+async fn calibrate(
+    State(hub): Shared,
+    Path(id): Path<String>,
+    Json(c): Json<Calibrate>,
+) -> Result<StatusCode, Failure> {
+    blocking(hub, move |h| h.calibrate(&id, c.points, c.keep)).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
 async fn delete(State(hub): Shared, Path(id): Path<String>) -> Result<StatusCode, Failure> {
     blocking(hub, move |h| h.delete(&id)).await?;
     Ok(StatusCode::NO_CONTENT)
@@ -378,6 +409,14 @@ mod tests {
         let counts: Vec<u32> =
             csv.split_once("\n\n").unwrap().1.lines().map(|l| l.parse().unwrap()).collect();
         assert_eq!((counts.len(), counts[490]), (1024, 4));
+        let put = async |body| send(&f.0, "PUT", &format!("{path}/calibration"), "localhost", "", body).await;
+        assert_eq!(put(r#"{"points":[{"channel":490,"energy_kev":-1}]}"#).await.0, 400);
+        assert_eq!(put(r#"{"points":[{"channel":500,"energy_kev":6000}],"keep":true}"#).await.0, 204);
+        let (_, csv) = send(&f.0, "GET", &format!("{path}/csv"), "localhost", "", "").await;
+        assert!(csv.contains("\nEnergy per channel (keV): 12.000000\n\n0\n"), "{csv}");
+        let (_, list) = send(&f.0, "GET", "/api/calibrations", "localhost", "", "").await;
+        assert!(list.starts_with(r#"{"1":{"#), "{list}");
+        assert_eq!(send(&f.0, "DELETE", "/api/calibrations/1", "localhost", "", "").await.0, 204);
         assert_eq!(send(&f.0, "DELETE", "/api/runs/00000001-2", "localhost", "", "").await.0, 409);
         assert_eq!(send(&f.0, "DELETE", path, "localhost", "", "").await.0, 204);
         assert_eq!(send(&f.0, "GET", path, "localhost", "", "").await.0, 404);

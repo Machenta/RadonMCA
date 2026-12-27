@@ -45,7 +45,7 @@
     </div>
   {/if}
 
-  <div class="mt-5"><Spectrum bins={run.bins} regions={app.regions} class="h-[clamp(300px,52vh,620px)]" /></div>
+  <div class="mt-5"><Spectrum bins={run.bins} regions={app.regions} calibration={run.calibration} class="h-[clamp(300px,52vh,620px)]" /></div>
   <div class="mt-5"><Readings {run} /></div>
 
   <section class="mt-8">

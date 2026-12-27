@@ -6,8 +6,9 @@
   import { Button, buttonVariants } from '$lib/components/ui/button'
   import { Input } from '$lib/components/ui/input'
   import * as Select from '$lib/components/ui/native-select'
-  import { analyze, count, historyRanges, peakRates, title, validRegion, when, type Region, type Run } from '$lib/core'
+  import { analyze, centre, count, energy, mev, historyRanges, peakRates, title, validRegion, when, type Region, type Run } from '$lib/core'
   import { app, read, runLink, store } from '$lib/state.svelte'
+  import Calibrate from '../parts/Calibrate.svelte'
   import EditRun from '../parts/EditRun.svelte'
   import { history } from '../parts/history.svelte'
   import Readings from '../parts/Readings.svelte'
@@ -30,7 +31,7 @@
   }
   $effect(() => { if (id && !live) load(id) })
 
-  const peaks = $derived(app.regions.map(r => run && validRegion(r) ? analyze(run.bins, r) : null))
+  const peaks = $derived(app.regions.map(r => run && validRegion(r) ? { ...analyze(run.bins, r), centre: centre(run.bins, r) } : null))
   // The graph follows the last valid regions while a number is being typed.
   let regions = $state.raw<Region[]>([])
   $effect(() => {
@@ -65,6 +66,7 @@
   </Select.Root>
   {#if run}
     <EditRun {run} onsaved={() => { if (!live) load(id) }} />
+    <Calibrate {run} centres={peaks.map(p => p?.centre ?? null)} onsaved={() => { if (!live) load(id) }} />
     <Button variant="outline" href="/api/runs/{run.id}/csv" download><Download />Export CSV</Button>
     {#if !live}
       <Alert.Root>
@@ -86,12 +88,13 @@
 
 {#if run}
   <div class="text-muted-foreground mt-3 flex flex-wrap items-center gap-2 text-sm">
-    <span>Started {when(run.started_ms)} on {run.source} at gain ×{run.gain}</span>
+    <span>Started {when(run.started_ms)} on {run.source} at gain ×{run.gain}.
+      {#if run.calibration}Calibrated at {run.calibration.kev_per_channel.toFixed(2)} keV per channel.{:else}Not energy calibrated.{/if}</span>
     {#each run.tags as t (t)}<Badge variant="secondary">{t}</Badge>{/each}
   </div>
   {#if run.notes}<p class="mt-2 max-w-prose text-sm whitespace-pre-wrap">{run.notes}</p>{/if}
 
-  <div class="mt-5"><Spectrum bins={run.bins} regions={app.regions} class="h-[clamp(280px,42vh,520px)]" /></div>
+  <div class="mt-5"><Spectrum bins={run.bins} regions={app.regions} calibration={run.calibration} class="h-[clamp(280px,42vh,520px)]" /></div>
 
   <section class="mt-6">
     <h2>Peaks</h2>
@@ -99,6 +102,7 @@
       <table class="mt-2 w-full text-right text-sm [&_td]:py-2 [&_td]:pl-3 [&_th]:py-2 [&_th]:pl-3 [&_th:first-child]:pl-0 [&_tr]:border-b">
         <thead class="text-muted-foreground"><tr>
           <th class="text-left font-normal">Peak</th><th class="font-normal">First channel</th><th class="font-normal">Last channel</th>
+          <th class="font-normal">Center</th>
           <th class="font-normal">Gross</th><th class="font-normal">Background</th><th class="font-normal">Net counts</th>
         </tr></thead>
         <tbody>
@@ -112,10 +116,15 @@
                   aria-label="Peak {i + 1} {edge} channel" bind:value={app.regions[i]![edge]} /></td>
               {/each}
               {#if peak}
+                <td class="whitespace-nowrap">
+                  {#if peak.centre === null}<span class="text-muted-foreground">No clear peak</span>
+                  {:else if run.calibration}{mev(energy(run.calibration, peak.centre))} MeV
+                  {:else}{peak.centre.toFixed(1)}{/if}
+                </td>
                 <td>{count(peak.gross)}</td><td>{count(peak.background)}</td>
                 <td class="font-semibold whitespace-nowrap">{count(peak.net)} <span class="text-muted-foreground font-normal">± {count(peak.error)}</span></td>
               {:else}
-                <td colspan="3" class="text-destructive">Use channels 16 to 1007, first before last</td>
+                <td colspan="4" class="text-destructive">Use channels 16 to 1007, first before last</td>
               {/if}
             </tr>
           {/each}

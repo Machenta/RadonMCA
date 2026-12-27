@@ -1,13 +1,13 @@
 import { expect, test } from 'vitest'
 import {
-  analyze, clock, defaultRegions, historyRanges, peakRates, progress, search, span, validRegion,
+  analyze, centre, clock, energyTicks, fit, defaultRegions, historyRanges, peakRates, progress, search, span, validRegion,
   type Point, type Run, type Summary,
 } from './core'
 
 const run = (r: Partial<Run>): Run => ({
   id: 'a-1', name: '', notes: '', tags: [], series: null, source: 'Pico', started_ms: 0, gain: 1,
   elapsed_us: 0, live_us: 0, accepted: 0, running: true, complete: false, preset: 'none', target: 0,
-  rejected: 0, restarts: 0, bins: [], ...r,
+  rejected: 0, restarts: 0, bins: [], calibration: null, ...r,
 })
 
 test('linear background is removed from each peak', () => {
@@ -22,6 +22,38 @@ test('uncertainty includes the background estimate', () => {
   // 32 channels and 32 sideband channels: 128 gross, 128 background.
   const { net, error } = analyze(bins, { first: 100, last: 131 })
   expect([net, error]).toEqual([0, 16])
+})
+
+test('centre ignores a sloping background', () => {
+  const bins = Array.from({ length: 1024 }, (_, i) => 1024 - i)
+  const region = { first: 451, last: 529 }
+  expect(centre(bins, region)).toBeNull()
+  for (let i = -20; i <= 20; i++) bins[500 + i]! += 100 * (21 - Math.abs(i))
+  expect(centre(bins, region)).toBeCloseTo(500.5, 6)
+})
+
+// The same numbers are used in src/calibration.rs.
+test('energy fit', () => {
+  const line = (...points: [number, number][]) => fit(points.map(([channel, energy_kev]) => ({ channel, energy_kev })))
+  const check = (result: ReturnType<typeof fit>, offset: number, slope: number) => {
+    if (typeof result === 'string') throw new Error(result)
+    expect(result.offset_kev).toBeCloseTo(offset, 6)
+    expect(result.kev_per_channel).toBeCloseTo(slope, 9)
+  }
+  check(line([500, 6000]), 0, 12)
+  check(line([490, 6000], [630, 7680]), 120, 12)
+  check(line([100, 1000], [200, 2060], [300, 3000]), 20, 10)
+  expect(line()).toMatch('at least one')
+  expect(line([490, NaN])).toMatch('energy')
+  expect(line([490, 6000], [490.5, 7000])).toMatch('own channel')
+  expect(line([490, 6000], [630, 5000])).toMatch('increase')
+})
+
+test('energy ticks are round and fit the view', () => {
+  const line = { offset_kev: 100, kev_per_channel: 12 }
+  expect(energyTicks(line, 0, 1024, 13)).toEqual({ ticks: Array.from({ length: 12 }, (_, i) => 1000 * (i + 1)), digits: 0 })
+  const { ticks, digits } = energyTicks(line, 480, 500, 8)
+  expect([ticks[0], ticks.at(-1), digits]).toEqual([5900, 6100, 2])
 })
 
 test('regions need room for both sidebands', () => {

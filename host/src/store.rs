@@ -1,3 +1,4 @@
+use crate::calibration::Calibration;
 use crate::history::Slice;
 use crate::protocol::Snapshot;
 use serde::de::DeserializeOwned;
@@ -26,6 +27,9 @@ pub struct Run {
     pub tags: Vec<String>,
     #[serde(default)]
     pub series: Option<Part>,
+    /// Kept with the run, so a later calibration does not change old results.
+    #[serde(default)]
+    pub calibration: Option<Calibration>,
     pub source: String,
     pub started_ms: i64,
     #[serde(flatten)]
@@ -45,7 +49,7 @@ impl Run {
         let seconds = |us: u64| us as f64 / 1e6;
         let mut out = format!(
             "Preset time (s): 0\nNumber of channels: {}\nTotal counts of samples: {}\n\
-             Start time: {}\nSource: {}\nElapsed time: {:.3}\nLive time: {:.3}\nGain: {}\n\n",
+             Start time: {}\nSource: {}\nElapsed time: {:.3}\nLive time: {:.3}\nGain: {}\n",
             self.data.bins.len(),
             self.data.accepted,
             self.started(),
@@ -54,6 +58,11 @@ impl Run {
             seconds(self.data.live_us),
             self.data.gain
         );
+        if let Some(c) = &self.calibration {
+            let _ = writeln!(out, "Energy at channel 0 (keV): {:.4}", c.offset_kev);
+            let _ = writeln!(out, "Energy per channel (keV): {:.6}", c.kev_per_channel);
+        }
+        out.push('\n');
         for n in &self.data.bins {
             let _ = writeln!(out, "{n}");
         }
@@ -101,12 +110,12 @@ impl Store {
     }
 
     /// Small program state that must outlive a restart.
-    pub fn load_state<T: DeserializeOwned>(&self) -> Option<T> {
-        serde_json::from_slice(&fs::read(self.dir.join("series.state")).ok()?).ok()
+    pub fn load_state<T: DeserializeOwned>(&self, name: &str) -> Option<T> {
+        serde_json::from_slice(&fs::read(self.dir.join(name).with_extension("state")).ok()?).ok()
     }
 
-    pub fn save_state<T: Serialize>(&self, state: &T) -> io::Result<()> {
-        self.replace(&self.dir.join("series.state"), &serde_json::to_vec(state)?)
+    pub fn save_state<T: Serialize>(&self, name: &str, state: &T) -> io::Result<()> {
+        self.replace(&self.dir.join(name).with_extension("state"), &serde_json::to_vec(state)?)
     }
 
     pub fn history(&self, id: &str) -> io::Result<Vec<Slice>> {

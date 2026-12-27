@@ -1,7 +1,13 @@
 <script lang="ts">
   import { setMode, userPrefersMode } from 'mode-watcher'
   import * as ToggleGroup from '$lib/components/ui/toggle-group'
+  import { Button } from '$lib/components/ui/button'
+  import { when } from '$lib/core'
   import { app } from '$lib/state.svelte'
+  const saved = $derived(Object.entries(app.calibrations))
+  const forget = async (gain: string) => {
+    if (await app.change('/calibrations/' + gain, 'DELETE', undefined, 'Calibration removed')) app.loadCalibrations()
+  }
   const advice = $derived.by(() => {
     if (!app.online) return 'Start the RadonMCA program on the host. This page reconnects by itself.'
     switch (app.live?.link) {
@@ -24,6 +30,23 @@
       {/if}
     </dl>
     {#if advice}<p class="mt-3">{advice}</p>{/if}
+  </section>
+  <section>
+    <h2>Energy calibration</h2>
+    {#if saved.length}
+      <p class="text-muted-foreground mt-1 text-sm">New runs use the calibration saved for their gain. Removing one here leaves existing runs as they are.</p>
+      <ul class="mt-2 border-t">
+        {#each saved as [gain, c] (gain)}
+          <li class="flex items-center gap-4 border-b py-2">
+            <span class="w-24 font-medium">Gain ×{gain}</span>
+            <span class="mr-auto">{c.kev_per_channel.toFixed(2)} keV per channel <span class="text-muted-foreground block text-sm">Saved {when(c.created_ms)}</span></span>
+            <Button variant="outline" size="sm" aria-label="Remove calibration for gain {gain}" onclick={() => forget(gain)}>Remove</Button>
+          </li>
+        {/each}
+      </ul>
+    {:else}
+      <p class="mt-2">None saved. Open a run with known peaks in <a class="text-primary underline-offset-4 hover:underline" href="#/analysis">Analysis</a> and choose Calibrate.</p>
+    {/if}
   </section>
   <section>
     <h2>Phones and other computers</h2>

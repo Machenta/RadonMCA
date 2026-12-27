@@ -1,8 +1,10 @@
+use crate::calibration::{Calibration, Reference};
 use crate::history::{self, Point, Tracker};
 use crate::protocol::{Preset, Snapshot};
 use crate::series::{Series, Step};
 use crate::store::{Part, Run, Store};
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::io::{self, Write};
 use std::ops::RangeInclusive;
 use std::sync::{Arc, Mutex};
@@ -65,7 +67,11 @@ struct Recording {
     saved: Option<Instant>,
     tracker: Tracker,
     series: Option<Series>,
+    calibrations: Calibrations,
 }
+
+/// The calibration that new runs receive, by gain.
+pub type Calibrations = BTreeMap<u32, Calibration>;
 
 /// Joins the device thread, storage and web clients.
 pub struct Hub {
@@ -77,12 +83,13 @@ pub struct Hub {
 
 impl Hub {
     pub fn new(store: Store) -> Self {
-        let series: Option<Series> = store.load_state().flatten();
+        let series: Option<Series> = store.load_state("series").flatten();
+        let calibrations = store.load_state("calibrations").unwrap_or_default();
         Self {
             store,
             live: watch::Sender::new(Live { series: series.clone(), ..Live::default() }),
             writer: Mutex::new(None),
-            recording: Mutex::new(Recording { series, ..Recording::default() }),
+            recording: Mutex::new(Recording { series, calibrations, ..Recording::default() }),
         }
     }
 
@@ -139,6 +146,7 @@ impl Hub {
                         notes: String::new(),
                         tags: Vec::new(),
                         series: None,
+                        calibration: recording.calibrations.get(&data.gain).cloned(),
                         source: String::new(),
                         started_ms: now_ms() - (data.elapsed_us / 1000) as i64,
                         id,
@@ -195,7 +203,7 @@ impl Hub {
     }
 
     fn share_series(&self, recording: &Recording) {
-        self.report(self.store.save_state(&recording.series));
+        self.report(self.store.save_state("series", &recording.series));
         self.live.send_modify(|l| l.series = recording.series.clone());
     }
 
@@ -249,8 +257,48 @@ impl Hub {
 
     pub fn label(&self, id: &str, labels: Labels) -> io::Result<()> {
         let _guard = self.recording.lock().unwrap();
+        self.change(id, |run| labels.apply(run))
+    }
+
+    pub fn calibrations(&self) -> Calibrations {
+        self.recording.lock().unwrap().calibrations.clone()
+    }
+
+    /// Calibrates one run, or removes its calibration when there are no points.
+    /// With `keep`, new runs at the same gain are calibrated the same way.
+    pub fn calibrate(&self, id: &str, points: Vec<Reference>, keep: bool) -> io::Result<()> {
+        let mut recording = self.recording.lock().unwrap();
+        let invalid =
+            |e: crate::calibration::Invalid| io::Error::new(io::ErrorKind::InvalidInput, e.to_string());
+        let calibration = match points.is_empty() {
+            true => None,
+            false => Some(Calibration::fit(points, now_ms()).map_err(invalid)?),
+        };
+        let gain = self.find(id)?.data.gain;
+        self.change(id, |run| run.calibration = calibration.clone())?;
+        if let Some(c) = calibration.filter(|_| keep) {
+            let mut next = recording.calibrations.clone();
+            next.insert(gain, c);
+            self.store.save_state("calibrations", &next)?;
+            recording.calibrations = next;
+        }
+        Ok(())
+    }
+
+    /// Runs that already have this calibration keep it.
+    pub fn forget_calibration(&self, gain: u32) -> io::Result<()> {
+        let mut recording = self.recording.lock().unwrap();
+        let mut next = recording.calibrations.clone();
+        next.remove(&gain).ok_or(io::ErrorKind::NotFound)?;
+        self.store.save_state("calibrations", &next)?;
+        recording.calibrations = next;
+        Ok(())
+    }
+
+    /// The caller holds the recording lock.
+    fn change(&self, id: &str, f: impl FnOnce(&mut Run)) -> io::Result<()> {
         let mut run = (*self.find(id)?).clone();
-        labels.apply(&mut run);
+        f(&mut run);
         self.store.save(&run)?;
         if self.current().is_some_and(|r| r.id == id) {
             self.live.send_modify(|l| l.run = Some(Arc::new(run)));
@@ -377,6 +425,35 @@ pub mod tests {
         );
         f.0.snapshot(timed(3, 5, true), "Pico");
         assert!(f.0.live.borrow().series.is_none());
+    }
+
+    #[test]
+    fn calibrations_follow_the_gain() {
+        let f = Fixture::new();
+        let at = |run, seq, gain| Snapshot { gain, ..snapshot(1, run, seq, 5) };
+        let points = |kev| vec![Reference { channel: 500.0, energy_kev: kev }];
+        let slope = |id: &str| f.0.find(id).unwrap().calibration.as_ref().map(|c| c.kev_per_channel);
+        f.0.snapshot(at(1, 1, 2), "Pico");
+        f.0.calibrate("00000001-1", points(6000.0), true).unwrap();
+        f.0.snapshot(at(1, 2, 2), "Pico");
+        assert_eq!(slope("00000001-1"), Some(12.0), "survives new data");
+        f.0.snapshot(at(2, 3, 4), "Pico");
+        assert_eq!(slope("00000001-2"), None, "another gain");
+        f.0.snapshot(at(3, 4, 2), "Pico");
+        assert_eq!(slope("00000001-3"), Some(12.0));
+
+        // Changing one run affects neither others nor later runs.
+        f.0.calibrate("00000001-3", points(5000.0), false).unwrap();
+        assert_eq!((slope("00000001-1"), slope("00000001-3")), (Some(12.0), Some(10.0)));
+        assert!(f.0.calibrate("00000001-1", points(0.0), true).is_err());
+        f.0.calibrate("00000001-3", vec![], true).unwrap();
+        assert_eq!(slope("00000001-3"), None);
+
+        let again = Hub::new(Store::open(f.1.clone()).unwrap());
+        assert_eq!(again.calibrations()[&2].kev_per_channel, 12.0);
+        again.forget_calibration(2).unwrap();
+        assert!(again.forget_calibration(2).is_err());
+        assert!(again.store.list().unwrap().iter().any(|r| r.calibration.is_some()));
     }
 
     #[test]

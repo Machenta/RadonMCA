@@ -1,5 +1,5 @@
 import { toast } from 'svelte-sonner'
-import { defaultRegions, validRegion, type Info, type Live, type Preset, type Region, type Run, type Summary } from './core'
+import { defaultRegions, validRegion, type Calibration, type Info, type Live, type Preset, type Region, type Run, type Summary } from './core'
 
 export type Page = 'live' | 'runs' | 'analysis' | 'setup'
 const pages: Page[] = ['live', 'runs', 'analysis', 'setup']
@@ -36,6 +36,10 @@ class App {
     (v): v is Region[] => Array.isArray(v) && v.length === 2 && v.every(validRegion),
     defaultRegions.map(r => ({ ...r })),
   ))
+  /** What the spectrum shows along its axis once a run is calibrated. */
+  axis = $state(stored('axis', (v): v is string => v === 'energy' || v === 'channel', 'energy'))
+  /** By gain. New runs receive these. */
+  calibrations = $state.raw<Record<string, Calibration>>({})
   page = $state<Page>('live')
   /** The run chosen for analysis. Empty means the one on the detector. */
   chosen = $state('')
@@ -61,6 +65,10 @@ class App {
 
   refresh = async () => {
     try { this.runs = await read('/runs') } catch { /* shown as offline, and retried on reconnect */ }
+  }
+
+  loadCalibrations = async () => {
+    try { this.calibrations = await read('/calibrations') } catch { /* next connection */ }
   }
 
   /** Performs a change and reports failure. Resolves to whether it worked. */
@@ -94,6 +102,7 @@ class App {
         this.live = live
         this.online = true
         if (stale) this.refresh()
+        if (first) this.loadCalibrations()
         if (first) try { this.info = await read('/info') } catch { /* next connection */ }
       }
       socket.onclose = () => {
