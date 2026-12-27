@@ -188,9 +188,19 @@ struct Summary {
     elapsed_us: u64,
     live_us: u64,
     accepted: u32,
+    /// Counts in each requested channel range.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    ranges: Vec<u64>,
 }
 
-async fn runs(State(hub): Shared) -> Result<Json<Vec<Summary>>, Failure> {
+#[derive(Deserialize)]
+struct RunsQuery {
+    #[serde(default)]
+    ranges: String,
+}
+
+async fn runs(State(hub): Shared, Query(q): Query<RunsQuery>) -> Result<Json<Vec<Summary>>, Failure> {
+    let ranges = parse_ranges(&q.ranges).ok_or_else(bad_ranges)?;
     let runs = blocking(hub, |h| h.store.list()).await?;
     let summary = |r: Run| Summary {
         id: r.id,
@@ -204,6 +214,13 @@ async fn runs(State(hub): Shared) -> Result<Json<Vec<Summary>>, Failure> {
         elapsed_us: r.data.elapsed_us,
         live_us: r.data.live_us,
         accepted: r.data.accepted,
+        ranges: ranges
+            .iter()
+            .map(|c| {
+                let (first, last) = (usize::from(*c.start()), usize::from(*c.end()));
+                r.data.bins.iter().take(last + 1).skip(first).map(|&n| u64::from(n)).sum()
+            })
+            .collect(),
     };
     Ok(Json(runs.into_iter().map(summary).collect()))
 }
@@ -244,14 +261,16 @@ fn parse_ranges(text: &str) -> Option<Vec<RangeInclusive<u16>>> {
     (ranges.len() <= 100).then_some(ranges)
 }
 
+fn bad_ranges() -> Failure {
+    Failure(StatusCode::BAD_REQUEST, "Ranges look like 451-529,586-676".into())
+}
+
 async fn history(
     State(hub): Shared,
     Path(id): Path<String>,
     Query(q): Query<HistoryQuery>,
 ) -> Result<Json<Vec<Point>>, Failure> {
-    let Some(ranges) = parse_ranges(&q.ranges) else {
-        return Err(Failure(StatusCode::BAD_REQUEST, "Ranges look like 451-529,586-676".into()));
-    };
+    let ranges = parse_ranges(&q.ranges).ok_or_else(bad_ranges)?;
     let limit = q.points.clamp(1, 2000);
     Ok(Json(blocking(hub, move |h| h.history(&id, &ranges, limit)).await?))
 }
@@ -401,6 +420,9 @@ mod tests {
         f.0.snapshot(snapshot(1, 2, 2, 6), "Pico");
         let (_, list) = send(&f.0, "GET", "/api/runs", "localhost", "", "").await;
         assert!(list.contains("00000001-1") && list.contains("00000001-2") && !list.contains("bins"));
+        let (_, list) = send(&f.0, "GET", "/api/runs?ranges=490-490,0-489", "localhost", "", "").await;
+        assert!(list.contains(r#""ranges":[6,0]"#) && list.contains(r#""ranges":[4,0]"#), "{list}");
+        assert_eq!(send(&f.0, "GET", "/api/runs?ranges=5-1024", "localhost", "", "").await.0, 400);
         let path = "/api/runs/00000001-1";
         let rename = r#"{"name":" Basement "}"#;
         assert_eq!(send(&f.0, "PATCH", path, "localhost", "", rename).await.0, 204);

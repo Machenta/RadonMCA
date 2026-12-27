@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import {
-  analyze, centre, clock, compare, count, near, stack, energyTicks, fit, addPeak, defaultPeaks, historyRanges, moveRegion, restorePeaks, peakRates, progress, search, span, validRegion,
+  measured, rangeSums, runRates, analyze, centre, clock, compare, count, near, stack, energyTicks, fit, addPeak, defaultPeaks, historyRanges, moveRegion, restorePeaks, peakRates, progress, search, span, validRegion,
   type Point, type Run, type Summary,
 } from './core'
 
@@ -63,6 +63,18 @@ test('another run is scaled before it is compared', () => {
   expect(r.difference.net).toBe(112)
   expect(r.difference.error).toBeCloseTo(Math.hypot(20, 12), 9)
   expect(count(-.3)).toBe('0')
+})
+
+test('rates of whole runs', () => {
+  const bins = Array.from({ length: 1024 }, (_, i) => 4 + (i === 110 ? 144 : 0))
+  const regions = [{ first: 200, last: 231 }, { first: 100, last: 131 }]
+  const sums = rangeSums(bins, regions)
+  expect(sums).toEqual([128, 64, 64, 272, 64, 64])
+  expect(runRates(sums, 10e6, regions)).toEqual([{ value: 0, error: 1.6 }, { value: 14.4, error: 2 }])
+  expect(runRates(sums, 0, regions)).toEqual([null, null])
+  expect(measured({ value: 14.4, error: 2 })).toBe('14.4 ± 2.0')
+  expect(measured({ value: .003123, error: .00042 })).toBe('0.00312 ± 0.00042')
+  expect(measured({ value: 1234.5, error: 35 })).toBe('1235 ± 35')
 })
 
 // The same numbers are used in src/calibration.rs.

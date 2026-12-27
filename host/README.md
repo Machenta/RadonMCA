@@ -59,6 +59,10 @@ In Analysis, choose another run under Compare with, such as a blank measured wit
 
 The browser keeps the chosen run while you look at others, so one blank can serve them all.
 
+## Trends
+
+In Runs, choose Trend to follow the net counts per second of each peak from run to run, for example across a repeated series. Search and tags select which runs are included. Runs at different gains are shown separately.
+
 ## Energy calibration
 
 In Analysis, choose Calibrate and match one or more peaks to known energies. The fit is a straight line. Each run keeps its own copy, so a later calibration never changes old results. New runs take the calibration saved for their gain.

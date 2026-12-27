@@ -3,15 +3,27 @@
   import { Button } from '$lib/components/ui/button'
   import { Input } from '$lib/components/ui/input'
   import { count, rate, search, span, title, when } from '$lib/core'
-  import { app, runLink } from '$lib/state.svelte'
+  import * as ToggleGroup from '$lib/components/ui/toggle-group'
+  import { app, runLink, store, stored } from '$lib/state.svelte'
+  import Trend from '../parts/Trend.svelte'
 
   let text = $state(''), tag = $state('')
+  let view = $state(stored('runs', (v): v is string => v === 'list' || v === 'trend', 'list'))
   const tags = $derived([...new Set(app.runs.flatMap(r => r.tags))].sort())
   const found = $derived(search(app.runs, text, tags.includes(tag) ? tag : ''))
   $effect(() => { app.refresh() })
 </script>
 
-<h1>Runs</h1>
+<div class="flex min-h-8 items-center justify-between">
+  <h1>Runs</h1>
+  {#if app.runs.length}
+    <ToggleGroup.Root type="single" variant="outline" size="sm" class="overflow-hidden rounded-md" aria-label="Show runs as"
+      bind:value={() => view, v => { if (v) { view = v; store('runs', v) } }}>
+      <ToggleGroup.Item value="list">List</ToggleGroup.Item>
+      <ToggleGroup.Item value="trend">Trend</ToggleGroup.Item>
+    </ToggleGroup.Root>
+  {/if}
+</div>
 {#if app.runs.length}
   <div class="mt-4 flex flex-wrap items-center gap-2">
     <Input type="search" class="w-full sm:w-72" aria-label="Search runs" placeholder="Search names, tags and notes" bind:value={text} />
@@ -19,6 +31,9 @@
       <Button size="sm" variant={tag === t ? 'default' : 'outline'} aria-pressed={tag === t} onclick={() => (tag = tag === t ? '' : t)}>{t}</Button>
     {/each}
   </div>
+  {#if view === 'trend' && found.length}
+    <Trend runs={found} />
+  {:else}
   <ul class="mt-4 border-t">
     {#each found as r (r.id)}
       <li class="border-b">
@@ -42,6 +57,7 @@
       <li class="text-muted-foreground py-10 text-center">No runs match. Try fewer words or another tag.</li>
     {/each}
   </ul>
+  {/if}
 {:else}
   <p class="text-muted-foreground mt-3">Every run is saved here as soon as it has counts.</p>
 {/if}

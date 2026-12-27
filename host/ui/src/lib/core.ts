@@ -197,6 +197,26 @@ export const historyRanges = (regions: Region[]) => regions.flatMap(({ first, la
   `${first}-${last}`, `${first - SIDEBAND}-${first - 1}`, `${last + 1}-${last + SIDEBAND}`,
 ]).join(',')
 
+/** What the host returns for `historyRanges`, from a complete spectrum. */
+export const rangeSums = (bins: number[], regions: Region[]) => regions.flatMap(({ first, last }) =>
+  [[first, last], [first - SIDEBAND, first - 1], [last + 1, last + SIDEBAND]]
+    .map(([from, to]) => bins.slice(from, to! + 1).reduce((a, b) => a + b, 0)))
+
+export interface Measured { value: number; error: number }
+/** Net counts per second of live time in each region of a whole run. */
+export const runRates = (sums: number[], live_us: number, regions: Region[]): (Measured | null)[] => regions.map((r, i) => {
+  const [gross = 0, left = 0, right = 0] = sums.slice(3 * i)
+  const { net, error } = subtract(gross, left + right, r)
+  const seconds = live_us / 1e6
+  return seconds ? { value: net / seconds, error: error / seconds } : null
+})
+
+/** Shows the error with two significant digits, and the value to match. */
+export function measured({ value, error }: Measured): string {
+  const digits = error > 0 ? Math.max(0, Math.min(6, 1 - Math.floor(Math.log10(error)))) : 2
+  return `${value.toFixed(digits)} ± ${error.toFixed(digits)}`
+}
+
 /** Net counts per second of live time in one region, for each point. */
 export const peakRates = (points: Point[], regions: Region[], i: number) => points.map(p => {
   const [gross = 0, left = 0, right = 0] = p.ranges.slice(3 * i)
