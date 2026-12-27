@@ -1,0 +1,70 @@
+Ref,Value,KiCad footprint,Physical pins,Specification
+J1,PULSE IN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,1=IN 2=0,
+C1,220n,Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,1=IN 2=AC,"Film 63 V, 5 mm pitch"
+R1,220,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=AC 2=SIG,1% pulse-rated
+U1,MCP6S21-I/SN,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1=P1 2=CH 3=MID 4=0 5=CS1 6=MOSI 7=SCK 8=VDD,
+R11,1.5k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=SIG 2=CH,1% 0.125 W or higher
+U3,OPA2316IDR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1=REFBUF 2=FB 3=DIV 4=0 5=SKIN 6=BUF 7=BUF 8=VDD,
+R4,220,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=BUF 2=ADC,1% 0.125 W or higher
+J2,ADC OUT,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,1=ADC 2=0,
+R2,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=SIG 2=MID,1% 0.125 W or higher
+R3,1meg,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=IN 2=0,1% 0.125 W or higher
+D1,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,1=DUMP 2=SIG,
+D2,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,1=SIG 2=0,
+C2,470p,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=ADC 2=0,C0G 5% 50 V
+J3,SPI 3V3,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,1=0 2=CLK_IN 3=DATA_IN 4=SEL1 5=SEL2,F2 pinout. Pin 1 ground. Do not reuse F1 cable.
+R5,15k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=VDD 2=CS1,1% 0.125 W or higher
+R7,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=SCK 2=0,1% 0.125 W or higher
+R8,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=MOSI 2=0,1% 0.125 W or higher
+R9,5.11k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=VREF 2=DIV,0.1%
+R10,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=DIV 2=0,0.1%
+C3,10u,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,1=DIV 2=0,"X7R 10 V, check DC derating"
+J4,5V IN,Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical,1=PWR 2=0,"JST B2P-VH 3.96mm, pin 1 +5V"
+C4,10u,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,1=VDD 2=0,"X7R 10 V, check DC derating"
+C5,100n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=VDD 2=0,"X7R 10 V, check DC derating"
+C6,100n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=VDD 2=0,"X7R 10 V, check DC derating"
+C7,100n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=VDD 2=0,"X7R 10 V, check DC derating"
+R14,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=MID 2=FB,1% 0.125 W or higher
+C13,220n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=FB 2=REFBUF,X7R 10 V
+R12,1,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=REFBUF 2=MID,1% 0.125 W or higher
+C8,22u,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,1=MID 2=0,"X7R 10 V, check DC derating"
+C9,22u,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,1=MID 2=0,"X7R 10 V, check DC derating"
+C10,100n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=MID 2=0,"X7R 10 V, check DC derating"
+R13,1,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=VREF 2=CL,1% 0.25 W
+C11,10u,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,1=CL 2=0,"X7R 10 V, check DC derating"
+U5,MCP1702-3302E/TO,Package_TO_SOT_THT:TO-92_Inline_Wide,1=0 2=RAW 3=VDD,
+C16,4.7u,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,1=RAW 2=0,"X7R 25 V, verify effective capacitance"
+C17,100n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=VDD 2=0,"X7R 10 V, check DC derating"
+D3,1N5817,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,1=PROT 2=PWR,
+R20,10,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=PROT 2=RAW,1% 0.125 W or higher
+R23,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=RAW 2=0,1% 0.125 W or higher
+R24,470,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=RAW 2=DUMP,1% 0.125 W or higher
+U8,TL431BCLP,Local:TL431_LP_Wide,1=KSH 2=0 3=SENSE,
+R21,1k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=KSH 2=SENSE,0.1%
+R22,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=SENSE 2=0,0.1%
+U9,LM4040C25ILP,Package_TO_SOT_THT:TO-92_Inline_Wide,1=0 2=VREF 3=0,
+R26,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=RAW 2=VREF,1% 0.125 W or higher
+R25,0,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=P1 2=P2,"0 ohm link, Lite only"
+C23,100n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=VDD 2=0,"X7R 10 V, check DC derating"
+R27,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=CLK_IN 2=SCK,"SPI series damping, 1%"
+R28,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=DATA_IN 2=MOSI,"SPI series damping, 1%"
+R29,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=SEL1 2=CS1,"SPI series damping, 1%"
+R30,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=SEL2 2=CS2,"SPI series damping, 1%"
+J7,BNC IN,Connector_Coaxial:BNC_TEConnectivity_1478204_Vertical,1=IN 2=0,"Vertical BNC, 6.35 mm square shield pattern. Check mechanical fit."
+TP1,PWR,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,1=PWR,Through-hole test loop
+TP2,VDD,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,1=VDD,Through-hole test loop
+TP3,VREF,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,1=VREF,Through-hole test loop
+TP4,MID,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,1=MID,Through-hole test loop
+TP5,P1,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,1=P1,Through-hole test loop
+TP6,P2,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,1=P2,Through-hole test loop
+TP7,ADC,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,1=ADC,Through-hole test loop
+TP8,GND,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,1=0,Through-hole test loop
+TP9,BUF,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,1=BUF,Through-hole test loop
+TP10,GND,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,1=0,Through-hole test loop
+R31,10,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=DUMP 2=KSH,1%
+C24,1u,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,1=DUMP 2=0,X7R 25V verify at 3V
+R32,1.5k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=P2 2=SKJ,1% filter pair
+R33,1.5k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=SKJ 2=SKIN,1% filter pair
+C25,680p,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=SKJ 2=BUF,C0G 5% 50 V experimental
+C26,270p,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=SKIN 2=0,C0G 5% 50 V
+C27,200p,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=SKIN 2=0,C0G 5% 50 V

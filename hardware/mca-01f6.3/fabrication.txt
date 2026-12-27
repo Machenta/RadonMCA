@@ -1,0 +1,17 @@
+MCA-01 F6.3    /    Hand-assembled prototype    /    Bare PCB only
+98 x 76 mm rectangular profile measured on the routed outline centreline.
+FR-4, nominal 1.60 mm excluding mask. Green mask both sides, white top
+legend, lead-free HASL. No paste stencil, blind vias or impedance control.
+From component side
+ L1   F.Cu       35 um finished copper, signals
+      0.200 mm prepreg
+ L2   In1.Cu     18 um copper, ground
+      1.094 mm core
+ L3   In2.Cu     18 um copper, regulated 3.3 V
+      0.200 mm prepreg
+ L4   B.Cu       35 um finished copper, signals
+Proposed stack. Confirm supplier standard equivalent before ordering.
+Keep L2 and L3 in this order. Positive inner artwork. Use absolute metric
+PTH and NPTH drill files together. Four 3.2 mm NPTH mounting holes.
+Via drill 0.35 mm, land 0.70 mm. Minimum design spacing 0.20 mm.
+No assembly service requested. Both variants use this same bare board.
