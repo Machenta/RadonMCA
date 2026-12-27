@@ -95,25 +95,36 @@ export function analyze(bins: number[], region: Region) {
 }
 
 /**
- * Mean position of the net counts, on an axis where channel n covers n to n + 1.
+ * Mean position of the net counts in the upper half of the peak, on an axis where
+ * channel n covers n to n + 1. Leaving out the lower half keeps the long tail that
+ * alphas have towards low energies from pulling the position down.
  * Null when the peak does not stand out clearly from its background.
  */
 export function centre(bins: number[], region: Region): number | null {
   const { net, error } = analyze(bins, region)
   if (net <= 3 * error) return null
   const { first, last } = region
-  const mean = (from: number) => bins.slice(from, from + SIDEBAND).reduce((a, b) => a + b, 0) / SIDEBAND
-  const left = mean(first - SIDEBAND), right = mean(last + 1)
+  const mean = (from: number, to: number) => bins.slice(from, to + 1).reduce((a, b) => a + b, 0) / (to - from + 1)
+  const left = mean(first - SIDEBAND, first - 1), right = mean(last + 1, last + SIDEBAND)
   // The sidebands are centred half their width outside the region.
   const slope = (right - left) / (last - first + 1 + SIDEBAND)
+  const background = (i: number) => left + slope * (i - first + .5 + SIDEBAND / 2)
+  // Smoothed, so that single noisy channels decide neither the top nor the width.
+  const height = (i: number) => mean(i - 4, i + 4) - background(i)
+  let top = first
+  for (let i = first; i <= last; i++) if (height(i) > height(top)) top = i
+  const half = height(top) / 2
+  let from = top, to = top
+  while (from > first && height(from - 1) > half) from--
+  while (to < last && height(to + 1) > half) to++
   let weight = 0, moment = 0
-  for (let i = first; i <= last; i++) {
-    const n = bins[i]! - left - slope * (i - first + .5 + SIDEBAND / 2)
+  for (let i = from; i <= to; i++) {
+    const n = bins[i]! - background(i)
     weight += n
     moment += n * (i + .5)
   }
   const position = moment / weight
-  return position >= first && position <= last + 1 ? position : null
+  return position >= from && position <= to + 1 ? position : null
 }
 
 /** Main alpha energies in keV, as emitted by the source. */

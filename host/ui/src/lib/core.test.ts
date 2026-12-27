@@ -32,6 +32,14 @@ test('centre ignores a sloping background', () => {
   expect(centre(bins, region)).toBeCloseTo(500.5, 6)
 })
 
+test('centre ignores a tail towards low energies', () => {
+  const peak = (tail: number) => Array.from({ length: 1024 }, (_, i) =>
+    1000 * Math.exp(-(((i - 500) / 8) ** 2) / 2) + (i < 500 ? tail * Math.exp((i - 500) / 45) : 0))
+  const region = { first: 420, last: 530 }
+  expect(centre(peak(0), region)).toBeCloseTo(500.5, 3)
+  expect(Math.abs(centre(peak(80), region)! - 500.5)).toBeLessThan(1)
+})
+
 // The same numbers are used in src/calibration.rs.
 test('energy fit', () => {
   const line = (...points: [number, number][]) => fit(points.map(([channel, energy_kev]) => ({ channel, energy_kev })))

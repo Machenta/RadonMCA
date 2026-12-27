@@ -1,5 +1,6 @@
 // Synthesizes ADC samples and runs them through the same core as the firmware.
-// Peak positions and rates are illustrative, copied from the Qt mock detector.
+// The spectrum imitates radon progeny collected on the sensor. Rates, widths and
+// tails are plausible rather than measured, and far more active than most samples.
 #define _DEFAULT_SOURCE
 #include "acquisition.h"
 #include <fcntl.h>
@@ -11,9 +12,17 @@
 enum { RATE = 1000000 / SAMPLE_US };
 static double cumulative[CHANNELS];
 
-static double bell(double x, double center, double sigma) {
-    double z = (x - center) / sigma;
-    return exp(-0.5 * z * z);
+// Alphas lose a varying amount of energy on the way to the sensor, so each peak is
+// a Gaussian smeared towards lower channels: mostly slightly, sometimes a lot.
+static double alpha(double x, double center) {
+    const double sigma = 8, tails[] = {5, 45}, shares[] = {.85, .15};
+    double sum = 0;
+    for (int i = 0; i < 2; i++)
+        for (int loss = 0; loss < 8 * tails[i]; loss++) {
+            double z = (x + loss - center) / sigma;
+            sum += shares[i] / tails[i] * exp(-loss / tails[i] - 0.5 * z * z);
+        }
+    return sum / (sigma * sqrt(2 * M_PI));
 }
 
 static int draw_channel(void) {
@@ -42,9 +51,10 @@ int main(int argc, char **argv) {
         return 2;
     }
     srand48(seed);
+    // About 12 keV per channel: Po-210 at 5.30, Po-218 at 6.00 and Po-214 at 7.69 MeV.
     for (int i = 1; i < CHANNELS; i++)
-        cumulative[i] = cumulative[i - 1] + 0.11 + 5 * exp(-i / 56.) + 3 * bell(i, 375, 19)
-            + 18 * bell(i, 490, 13) + 21 * bell(i, 631, 15) + 0.6 * bell(i, 435, 130);
+        cumulative[i] = cumulative[i - 1] + 0.11 + 5 * exp(-i / 56.)
+            + 60 * alpha(i, 432) + 590 * alpha(i, 490) + 790 * alpha(i, 631);
 
     static const double shape[] = {.25, .7, 1, .75, .35, .1};
     static Acquisition a;
