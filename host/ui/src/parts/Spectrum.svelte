@@ -6,7 +6,7 @@
   import uPlot from 'uplot'
   import { Button } from '$lib/components/ui/button'
   import * as ToggleGroup from '$lib/components/ui/toggle-group'
-  import { addPeak, analyze, CHANNELS, count, energy, energyTicks, mev, moveRegion, validRegion, type Line } from '$lib/core'
+  import { addPeak, analyze, CHAINS, CHANNELS, count, energy, energyTicks, ISOTOPES, mev, moveRegion, stack, validRegion, type Line } from '$lib/core'
   import { app, store } from '$lib/state.svelte'
 
   /** While `adding`, the next drag or click on the spectrum marks a new peak. */
@@ -30,6 +30,12 @@
   const slope = $derived(calibration?.kev_per_channel)
   const inEnergy = $derived(slope !== undefined && app.axis === 'energy')
   const zoomed = $derived(view.min > 0 || view.max < CHANNELS)
+  const markers = $derived(offset === undefined || slope === undefined ? [] : ISOTOPES
+    .filter(i => app.marks.includes(i.chain))
+    // Names are placed in this order, and those left without room are skipped.
+    .sort((a, b) => CHAINS.indexOf(a.chain) - CHAINS.indexOf(b.chain))
+    .map(({ name, kev }) => ({ name, at: (kev - offset) / slope }))
+    .filter(({ at }) => at >= 0 && at <= CHANNELS))
   const channels = Array.from({ length: CHANNELS + 1 }, (_, i) => i)
   // Each step covers [channel, channel + 1), so the last needs a right edge.
   const data = $derived([channels, [...bins, bins.at(-1) ?? 0]] as uPlot.AlignedData)
@@ -65,6 +71,43 @@
       if (middle - width(value) >= free) ctx.fillText(value, middle, bbox.top - 10 * px)
       free = middle + Math.max(width(label), width(value)) + 4 * px
     }
+    ctx.restore()
+  }
+
+  /** Lines go under the spectrum and names over it, so both stay readable. */
+  function drawMarkers(u: uPlot, names: boolean) {
+    const { ctx, bbox } = u
+    const px = uPlot.pxRatio
+    ctx.save()
+    ctx.font = `500 ${11 * px}px "IBM Plex Sans Variable", sans-serif`
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    const shown = markers.filter(({ at }) => at >= u.scales.x!.min! && at <= u.scales.x!.max!).map(({ name, at }) => {
+      const line = u.valToPos(at, 'x', true), width = ctx.measureText(name).width
+      return { name, line, width, at: Math.max(bbox.left + width / 2, Math.min(bbox.left + bbox.width - width / 2, line)) }
+    })
+    const rows = stack(shown, 6 * px, 3)
+    shown.forEach(({ name, line, at }, i) => {
+      const row = rows[i] ?? null
+      const y = bbox.top + (row === null ? 0 : 10 + 15 * row) * px
+      if (names) {
+        if (row === null) return
+        ctx.lineJoin = 'round'
+        ctx.lineWidth = 4 * px
+        ctx.strokeStyle = css('--background')
+        ctx.strokeText(name, at, y)
+        ctx.fillStyle = css('--foreground')
+        ctx.fillText(name, at, y)
+      } else {
+        ctx.lineWidth = px
+        ctx.strokeStyle = css('--muted-foreground')
+        ctx.setLineDash([4 * px, 3 * px])
+        ctx.beginPath()
+        ctx.moveTo(line, row === null ? y : y + 8 * px)
+        ctx.lineTo(line, bbox.top + bbox.height)
+        ctx.stroke()
+      }
+    })
     ctx.restore()
   }
 
@@ -182,7 +225,7 @@
         x: { time: false, min: view.min, max: view.max, auto: false },
         y: log
           ? { distr: 4, asinh: 1, range: (_, __, max) => [0, 10 ** Math.ceil(Math.log10(Math.max(10, max)))] }
-          : { range: (_, __, max) => [0, Math.max(4, max * 1.05)] },
+          : { range: (_, __, max) => [0, Math.max(4, max * (markers.length ? 1.18 : 1.05))] },
       },
       series: [{}, {
         stroke: color, width: 1.5, fill: color + '30', points: { show: false },
@@ -218,8 +261,8 @@
       ],
       hooks: {
         init: [touch],
-        drawAxes: [drawRegions],
-        draw: [u => {
+        drawAxes: [drawRegions, u => drawMarkers(u, false)],
+        draw: [u => drawMarkers(u, true), u => {
           const { offsetLeft: left, offsetTop: top, clientWidth: width, clientHeight: height } = u.over
           if (left !== frame.left || top !== frame.top || width !== frame.width || height !== frame.height)
             frame = { left, top, width, height }
@@ -243,6 +286,7 @@
 
   $effect(() => {
     void JSON.stringify(app.peaks)
+    void markers
     const next = data
     untrack(() => {
       // Keep the zoom, but fit the height to the new counts.
@@ -305,6 +349,15 @@
     {/if}
   </div>
   </div>
+  {#if calibration}
+    <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      <span id="marks" class="text-muted-foreground text-sm">Mark isotopes</span>
+      <ToggleGroup.Root type="multiple" variant="outline" size="sm" class="overflow-hidden rounded-md" aria-labelledby="marks"
+        bind:value={() => [...app.marks], v => { app.marks = CHAINS.filter(c => v.includes(c)); store('marks', app.marks) }}>
+        {#each CHAINS as chain (chain)}<ToggleGroup.Item value={chain}>{chain}</ToggleGroup.Item>{/each}
+      </ToggleGroup.Root>
+    </div>
+  {/if}
 </div>
 
 {#snippet handle(number: number, part: Part, a: number, b: number, label: string, value: number)}

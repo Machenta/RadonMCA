@@ -1,5 +1,5 @@
 import { toast } from 'svelte-sonner'
-import { defaultPeaks, restorePeaks, type Calibration, type Info, type Live, type Peak, type Preset, type Run, type Summary } from './core'
+import { CHAINS, defaultPeaks, restorePeaks, type Calibration, type Chain, type Info, type Live, type Peak, type Preset, type Run, type Summary } from './core'
 
 export type Page = 'live' | 'runs' | 'analysis' | 'setup'
 const pages: Page[] = ['live', 'runs', 'analysis', 'setup']
@@ -34,6 +34,8 @@ class App {
   peaks = $state<Peak[]>(restorePeaks(stored('regions', (v): v is unknown => true, null)) ?? defaultPeaks.map(p => ({ ...p })))
   /** What the spectrum shows along its axis once a run is calibrated. */
   axis = $state(stored('axis', (v): v is string => v === 'energy' || v === 'channel', 'energy'))
+  /** The decay chains marked on calibrated spectra. */
+  marks = $state.raw<Chain[]>(stored('marks', (v): v is Chain[] => Array.isArray(v) && v.every(c => CHAINS.includes(c)), ['Radon']))
   /** By gain. New runs receive these. */
   calibrations = $state.raw<Record<string, Calibration>>({})
   page = $state<Page>('live')

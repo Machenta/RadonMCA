@@ -127,12 +127,32 @@ export function centre(bins: number[], region: Region): number | null {
   return position >= from && position <= to + 1 ? position : null
 }
 
-/** Main alpha energies in keV, as emitted by the source. */
-export const ISOTOPES = [
-  { name: 'Po-210', kev: 5304 }, { name: 'Am-241', kev: 5486 }, { name: 'Rn-222', kev: 5489 },
-  { name: 'Po-218', kev: 6002 }, { name: 'Rn-220', kev: 6288 }, { name: 'Po-216', kev: 6778 },
-  { name: 'Po-214', kev: 7687 }, { name: 'Po-212', kev: 8785 },
+export const CHAINS = ['Radon', 'Thoron', 'Am-241'] as const
+export type Chain = typeof CHAINS[number]
+/** Main alpha energies in keV, as emitted by the source. From the IAEA LiveChart of Nuclides. */
+export const ISOTOPES: { name: string; kev: number; chain: Chain }[] = [
+  { name: 'Po-210', kev: 5304, chain: 'Radon' }, { name: 'Am-241', kev: 5486, chain: 'Am-241' },
+  { name: 'Rn-222', kev: 5489, chain: 'Radon' }, { name: 'Po-218', kev: 6002, chain: 'Radon' },
+  { name: 'Bi-212', kev: 6051, chain: 'Thoron' }, { name: 'Rn-220', kev: 6288, chain: 'Thoron' },
+  { name: 'Po-216', kev: 6778, chain: 'Thoron' }, { name: 'Po-214', kev: 7687, chain: 'Radon' },
+  { name: 'Po-212', kev: 8785, chain: 'Thoron' },
 ]
+
+/** Isotopes of the given chains too close to an energy to tell apart, nearest first. */
+export const near = (kev: number, chains: Chain[]) => ISOTOPES
+  .filter(i => chains.includes(i.chain) && Math.abs(i.kev - kev) <= 100)
+  .sort((a, b) => Math.abs(a.kev - kev) - Math.abs(b.kev - kev))
+  .map(i => i.name)
+
+/** The first row where each label fits beside the earlier ones, or null when all `limit` rows are taken. */
+export function stack(labels: { at: number; width: number }[], gap: number, limit: number): (number | null)[] {
+  const rows: { at: number; width: number }[][] = Array.from({ length: limit }, () => [])
+  return labels.map(label => {
+    const row = rows.findIndex(r => r.every(l => Math.abs(l.at - label.at) >= (l.width + label.width) / 2 + gap))
+    rows[row]?.push(label)
+    return row < 0 ? null : row
+  })
+}
 
 /** Preview of the fit that the host makes and stores. Returns a problem as text. */
 export function fit(points: Reference[]): Line | string {

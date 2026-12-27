@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import {
-  analyze, centre, clock, energyTicks, fit, addPeak, defaultPeaks, historyRanges, moveRegion, restorePeaks, peakRates, progress, search, span, validRegion,
+  analyze, centre, clock, near, stack, energyTicks, fit, addPeak, defaultPeaks, historyRanges, moveRegion, restorePeaks, peakRates, progress, search, span, validRegion,
   type Point, type Run, type Summary,
 } from './core'
 
@@ -38,6 +38,19 @@ test('centre ignores a tail towards low energies', () => {
   const region = { first: 420, last: 530 }
   expect(centre(peak(0), region)).toBeCloseTo(500.5, 3)
   expect(Math.abs(centre(peak(80), region)! - 500.5)).toBeLessThan(1)
+})
+
+test('isotopes near an energy', () => {
+  expect(near(6010, ['Radon'])).toEqual(['Po-218'])
+  expect(near(6040, ['Radon', 'Thoron'])).toEqual(['Bi-212', 'Po-218'])
+  expect(near(6010, ['Am-241'])).toEqual([])
+  expect(near(7000, ['Radon', 'Thoron', 'Am-241'])).toEqual([])
+})
+
+test('labels that would overlap move to another row', () => {
+  const at = (...xs: number[]) => xs.map(at => ({ at, width: 40 }))
+  expect(stack(at(200, 100, 144), 4, 3)).toEqual([0, 0, 0])
+  expect(stack(at(100, 110, 120, 130, 150, 300), 4, 3)).toEqual([0, 1, 2, null, 0, 0])
 })
 
 // The same numbers are used in src/calibration.rs.

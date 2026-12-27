@@ -8,7 +8,7 @@
   import { Button, buttonVariants } from '$lib/components/ui/button'
   import { Input } from '$lib/components/ui/input'
   import * as Select from '$lib/components/ui/native-select'
-  import { analyze, centre, count, energy, MAX_PEAKS, mev, peakRates, title, validRegion, when, type Peak, type Run } from '$lib/core'
+  import { analyze, centre, count, energy, MAX_PEAKS, mev, near, peakRates, title, validRegion, when, type Peak, type Run } from '$lib/core'
   import { app, read, runLink } from '$lib/state.svelte'
   import Calibrate from '../parts/Calibrate.svelte'
   import EditRun from '../parts/EditRun.svelte'
@@ -125,7 +125,7 @@
               {#if peak}
                 <td class="whitespace-nowrap">
                   {#if peak.centre === null}<span class="text-muted-foreground">No clear peak</span>
-                  {:else if run.calibration}{mev(energy(run.calibration, peak.centre))} MeV
+                  {:else if run.calibration}{@render position(energy(run.calibration, peak.centre))}
                   {:else}{peak.centre.toFixed(1)}{/if}
                 </td>
                 <td class="max-sm:hidden">{count(peak.gross)}</td><td class="max-sm:hidden">{count(peak.background)}</td>
@@ -160,3 +160,8 @@
 {:else if !id}
   <p class="text-muted-foreground mt-8">Runs appear here once the detector has recorded some counts.</p>
 {/if}
+
+{#snippet position(kev: number)}
+  {mev(kev)} MeV
+  {#each near(kev, app.marks) as name, i (name)}<span class="text-muted-foreground max-sm:block">{' '}{i ? 'or' : 'near'} {name}</span>{/each}
+{/snippet}

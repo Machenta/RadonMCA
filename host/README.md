@@ -55,7 +55,9 @@ Up to six peaks can be marked. In Analysis, choose Add peak and drag across one.
 
 In Analysis, choose Calibrate and match one or more peaks to known energies. The fit is a straight line. Each run keeps its own copy, so a later calibration never changes old results. New runs take the calibration saved for their gain.
 
-The listed isotope energies are those emitted by the source. Alphas lose energy in air and in the detector window, so calibrate with peaks measured in the same geometry as your samples.
+Calibrated spectra can mark where the main alphas of the radon chain, the thoron chain and Am-241 belong. Names without room are left out until you zoom in. The peak table names the marked isotopes within 0.1 MeV of a peak. That is a hint from the energy alone, not an identification.
+
+The isotope energies come from the IAEA LiveChart of Nuclides and are those emitted by the source. Alphas lose energy in air and in the detector window, so calibrate with peaks measured in the same geometry as your samples.
 
 CSV exports open in the Qt application's Analysis window.
 
