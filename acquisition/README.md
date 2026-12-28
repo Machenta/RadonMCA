@@ -2,7 +2,7 @@
 
 The detector side of RadonMCA. The device builds the histogram itself and sends a complete snapshot every second, so a missed message or disconnected host loses no counts while the device stays powered.
 
-**Status:** the portable core and simulator are tested on a PC. The Pico firmware compiles but has not been run on hardware.
+**Status:** the portable core and simulator are tested on a PC. The Pico firmware has run in an RP2040 emulator but not yet on hardware.
 
 | File | Purpose |
 |---|---|
@@ -59,6 +59,8 @@ Firmware, with Pico SDK 2.1.1 and `PICO_SDK_PATH` set:
     cmake --build build/pico
 
 ## Bench checks still needed
+
+For step-by-step instructions, see [Bench steps for Windows](bench-windows.md).
 
 - Feed pulses at a known rate. Compare `accepted` with the pulses sent, and check that `restarts` stays at zero.
 - Run for over 10 minutes. The DMA transfer counter renews about every 9 minutes and should not cause a restart.

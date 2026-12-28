@@ -51,7 +51,9 @@ static void capture(void) {
 static void stage(uint pin, int code) {
     uint8_t bytes[] = {0x40, (uint8_t)code};
     gpio_put(pin, 0);
+    busy_wait_us_32(5); // lets the F5 series resistors and cable settle at the amplifier
     spi_write_blocking(spi0, bytes, 2);
+    busy_wait_us_32(5);
     gpio_put(pin, 1);
     busy_wait_ms(1);
 }
@@ -68,6 +70,7 @@ static void start(int gain, Preset preset) {
 }
 
 static void __not_in_flash_func(sampler)(void) {
+    busy_wait_ms(300); // an already powered analyzer releases its reset first
     start(1, (Preset){ENDLESS, 0});
     while (true) {
         if (command_ready) {
