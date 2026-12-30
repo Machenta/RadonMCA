@@ -3,6 +3,7 @@ mod device;
 mod export;
 mod history;
 mod hub;
+mod peaks;
 mod protocol;
 mod series;
 mod store;

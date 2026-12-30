@@ -32,6 +32,8 @@ export interface Live {
   storage_error: string | null
   run: Run | null
   series: Series | null
+  /** Shared by every browser. Null until someone changes them for the first time. */
+  peaks: { revision: number; list: Peak[] } | null
 }
 export interface Info { version: string; data: string; network: string | null }
 export interface Region { first: number; last: number }

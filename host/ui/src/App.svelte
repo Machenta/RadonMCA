@@ -6,8 +6,7 @@
   import { ModeWatcher } from 'mode-watcher'
   import { onMount } from 'svelte'
   import { Toaster } from '$lib/components/ui/sonner'
-  import { validRegion } from '$lib/core'
-  import { app, store, type Page } from '$lib/state.svelte'
+  import { app, type Page } from '$lib/state.svelte'
   import Analysis from './pages/Analysis.svelte'
   import Live from './pages/Live.svelte'
   import Report from './pages/Report.svelte'
@@ -20,12 +19,11 @@
     { page: 'analysis', label: 'Analysis', icon: ChartArea },
     { page: 'setup', label: 'Setup', icon: Settings },
   ]
-  // Half-typed channel numbers are not worth remembering.
-  $effect(() => { if (app.peaks.every(validRegion)) store('regions', app.peaks) })
+  $effect(app.keepPeaks)
   onMount(() => { app.route(); return app.connect() })
 </script>
 
-<svelte:window onhashchange={app.route} />
+<svelte:window onhashchange={app.route} onpagehide={app.flushPeaks} />
 <ModeWatcher />
 <Toaster position="top-center" />
 

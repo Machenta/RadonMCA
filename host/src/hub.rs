@@ -1,5 +1,6 @@
 use crate::calibration::{Calibration, Reference};
 use crate::history::{self, Point, Tracker};
+use crate::peaks::{self, Peak, Peaks};
 use crate::protocol::{Preset, Snapshot};
 use crate::series::{Series, Step};
 use crate::store::{Part, Run, Store};
@@ -32,6 +33,8 @@ pub struct Live {
     pub storage_error: Option<String>,
     pub run: Option<Arc<Run>>,
     pub series: Option<Series>,
+    /// None until someone changes the peaks for the first time.
+    pub peaks: Option<Peaks>,
 }
 
 /// Changes to a run's labels. Missing fields stay as they are.
@@ -85,9 +88,10 @@ impl Hub {
     pub fn new(store: Store) -> Self {
         let series: Option<Series> = store.load_state("series").flatten();
         let calibrations = store.load_state("calibrations").unwrap_or_default();
+        let peaks = store.load_state("peaks").filter(|p: &Peaks| peaks::valid(&p.list));
         Self {
             store,
-            live: watch::Sender::new(Live { series: series.clone(), ..Live::default() }),
+            live: watch::Sender::new(Live { series: series.clone(), peaks, ..Live::default() }),
             writer: Mutex::new(None),
             recording: Mutex::new(Recording { series, calibrations, ..Recording::default() }),
         }
@@ -260,6 +264,18 @@ impl Hub {
         self.change(id, |run| labels.apply(run))
     }
 
+    pub fn set_peaks(&self, list: Vec<Peak>) -> io::Result<()> {
+        if !peaks::valid(&list) {
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, "These peaks are not valid"));
+        }
+        let _guard = self.recording.lock().unwrap();
+        let revision = self.live.borrow().peaks.as_ref().map_or(1, |p| p.revision + 1);
+        let peaks = Peaks { revision, list };
+        self.store.save_state("peaks", &peaks)?;
+        self.live.send_modify(|l| l.peaks = Some(peaks));
+        Ok(())
+    }
+
     pub fn calibrations(&self) -> Calibrations {
         self.recording.lock().unwrap().calibrations.clone()
     }
@@ -425,6 +441,27 @@ pub mod tests {
         );
         f.0.snapshot(timed(3, 5, true), "Pico");
         assert!(f.0.live.borrow().series.is_none());
+    }
+
+    #[test]
+    fn peaks_are_checked_and_kept() {
+        let f = Fixture::new();
+        let peak = |number, first, last| Peak { number, first, last };
+        assert_eq!(f.0.live.borrow().peaks, None);
+        f.0.set_peaks(vec![peak(1, 16, 16), peak(6, 900, 1007)]).unwrap();
+        for bad in [
+            vec![peak(0, 100, 200)],
+            vec![peak(7, 100, 200)],
+            vec![peak(1, 15, 200)],
+            vec![peak(1, 100, 1008)],
+            vec![peak(1, 200, 100)],
+            vec![peak(1, 100, 200), peak(1, 300, 400)],
+        ] {
+            assert!(f.0.set_peaks(bad).is_err());
+        }
+        f.0.set_peaks(vec![]).unwrap();
+        let again = Hub::new(Store::open(f.1.clone()).unwrap());
+        assert_eq!(again.live.borrow().peaks, Some(Peaks { revision: 2, list: vec![] }));
     }
 
     #[test]

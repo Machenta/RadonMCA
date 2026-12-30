@@ -2,6 +2,7 @@ use crate::calibration::Reference;
 use crate::export;
 use crate::history::Point;
 use crate::hub::{Calibrations, Hub, Labels};
+use crate::peaks::Peak;
 use crate::protocol::{CHANNELS, Preset};
 use crate::store::{Part, Run};
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
@@ -57,6 +58,7 @@ pub fn router(hub: Arc<Hub>, listen: SocketAddr) -> Router {
         .route("/api/start", post(start))
         .route("/api/stop", post(stop))
         .route("/api/info", get(info))
+        .route("/api/peaks", put(set_peaks))
         .route("/api/calibrations", get(calibrations))
         .route("/api/calibrations/{gain}", remove(forget_calibration))
         .route("/api/runs/{id}/calibration", put(calibrate))
@@ -300,6 +302,11 @@ async fn label(
     Ok(StatusCode::NO_CONTENT)
 }
 
+async fn set_peaks(State(hub): Shared, Json(list): Json<Vec<Peak>>) -> Result<StatusCode, Failure> {
+    blocking(hub, move |h| h.set_peaks(list)).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
 async fn calibrations(State(hub): Shared) -> Result<Json<Calibrations>, Failure> {
     Ok(Json(blocking(hub, |h| Ok(h.calibrations())).await?))
 }
@@ -427,6 +434,17 @@ mod tests {
         ] {
             assert_eq!(send(&f.0, "GET", "/api/runs", host, origin, "").await.0, status, "{host} {origin}");
         }
+    }
+
+    #[tokio::test]
+    async fn peaks_can_be_set() {
+        let f = Fixture::new();
+        let put = async |body| send(&f.0, "PUT", "/api/peaks", "localhost", "", body).await.0;
+        assert_eq!(put(r#"[{"number":1,"first":451,"last":529}]"#).await, 204);
+        assert_eq!(put(r#"[{"number":1,"first":2,"last":529}]"#).await, 400);
+        let live = serde_json::to_string(&*f.0.live.borrow()).unwrap();
+        let peaks = r#""peaks":{"revision":1,"list":[{"number":1,"first":451,"last":529}]}"#;
+        assert!(live.contains(peaks), "{live}");
     }
 
     #[tokio::test]
