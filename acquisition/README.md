@@ -8,6 +8,7 @@ The detector side of RadonMCA. The device builds the histogram itself and sends 
 |---|---|
 | `acquisition.h` | Portable core: histogram, live time, snapshots and commands. Reuses the A3 [pulse detector](../hardware/chamber-a3/pico/pulse.h). |
 | `pico/` | RP2040 firmware. Core 1 samples, core 0 handles USB. Wiring is unchanged from the [A3 guide](../hardware/chamber-a3/pico/README.md). |
+| `pico/selftest.h` | Pulse generator for the `radon_selftest` firmware, which tests a Pico with three resistors and no other equipment. |
 | `simulator.c` | Synthetic ADC samples through the same core, using stdin/stdout as the port. |
 
 The existing Qt application does not read this protocol. Keep using the A3 firmware with it.
@@ -57,6 +58,8 @@ Firmware, with Pico SDK 2.1.1 and `PICO_SDK_PATH` set:
 
     cmake -S acquisition/pico -B build/pico -DPICO_BOARD=pico
     cmake --build build/pico
+
+This builds both `radon_acquisition.uf2` and `radon_selftest.uf2`.
 
 ## Bench checks still needed
 

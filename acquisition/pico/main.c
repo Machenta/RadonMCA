@@ -7,6 +7,9 @@
 #include "pico/multicore.h"
 #include "pico/rand.h"
 #include "pico/stdlib.h"
+#ifdef SELF_TEST
+#include "selftest.h"
+#endif
 
 enum { COUNT = 8192, CS1 = 4, CS2 = 5 };
 static const uint32_t TRANSFERS = 0x0fffffff;
@@ -118,6 +121,9 @@ int main(void) {
     dma = dma_claim_unused_channel(true);
     rearm = dma_claim_unused_channel(true);
     uint32_t boot = get_rand_32(), seq = 0;
+#ifdef SELF_TEST
+    selftest_start();
+#endif
     multicore_launch_core1(sampler);
 
     static char line[LINE_SIZE];
