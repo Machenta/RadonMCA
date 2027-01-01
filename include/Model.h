@@ -2,7 +2,7 @@
 #include <QObject>
 #include <QTimer>
 #include "Metrics.h"
-#include "DeviceSettings.h"
+#include "devicesettings.h"
 #include <QMutex>
 #include <QMutexLocker>
 #include "Device.h"

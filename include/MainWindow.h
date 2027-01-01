@@ -9,7 +9,7 @@
 #include <QRegularExpression>
 #include <QByteArray>
 #include "ui_MainWindow.h"
-#include "DeviceSettings.h"
+#include "devicesettings.h"
 #include "Metrics.h"
 #include "PausableTimer.h"
 #include "acquisitionsettingswindow.h"
