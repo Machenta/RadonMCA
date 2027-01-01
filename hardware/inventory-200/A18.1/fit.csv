@@ -1,0 +1,59 @@
+Ref,Value,KiCad footprint,Physical pins,Notes
+J1,15 V,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,1=VIN 2=0,
+U1,LM78L05ACZ,Package_TO_SOT_THT:TO-92_Inline_Wide,1=VDD 2=0 3=VIN,TI LM78L05ACZ/NOPB. Flat face left to right OUT GND IN
+U2,TL431BCLP,Local:TL431_LP_Wide,1=ON 2=0 3=SET,"KiCad pads follow flat face left to right REF A K. TI LP top view, flat towards lower edge"
+U3,OPA2316ID,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1=CSA 2=SUM 3=DIV 4=0 5=DIV 6=MID 7=MID 8=VDD,
+U4,OPA2316ID,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1=SHAPE 2=INV 3=MID 4=0 5=FILT 6=NEG 7=OUT 8=VDD,
+J6,B2B-PH-K,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,1=ANODE 2=BIAS,"Rear JST PH connector. Pin 1 A, pin 2 K. No ground or HV"
+J2,EXT BIAS,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,1=EXT 2=0,
+J4,TO MCA,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,1=PULSE 2=0,
+R1,680,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=VIN 2=ON,1%
+R2,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=ON 2=SET,0.1%
+R3,2.49k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=SET 2=0,0.1%
+R4,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=RAW 2=BF,1%
+R5,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=BF 2=BIAS,1%
+R6,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=VDD 2=DIV,0.1%
+R7,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=DIV 2=0,0.1%
+R8,18meg,Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder,1=SUM 2=CSA,1% Vishay CRMV1210AF18M0FKEF
+R9,100,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=TEST 2=CAL,1%
+R10,100,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=CAL 2=0,1%
+R11,12.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=CSA 2=PZ,1%
+R12,1k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=HP 2=INV,1%
+R13,8.66k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=INV 2=SHAPE,1%
+R14,330,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=SHAPE 2=FILT,1%
+R15,1k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=NEG 2=MID,1%
+R16,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=NEG 2=OUT,1%
+R17,330,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=OUT 2=OP,1%
+R18,100k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=PULSE 2=0,1%
+C1,470n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=VIN 2=0,"X7R 25 V minimum, low ESR"
+C2,100n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=VDD 2=0,"X7R 25 V minimum, low ESR"
+C3,4.7u,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=VDD 2=0,"X7R 25 V minimum, low ESR"
+C4,1u,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=BF 2=0,"X7R 25 V minimum, low ESR"
+C5,100n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=BIAS 2=0,"X7R 25 V minimum, low ESR"
+C6,10u,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=DIV 2=0,"X7R 25 V minimum, low ESR"
+C7,100n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=VDD 2=0,"X7R 25 V minimum, low ESR"
+C8,100n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=VDD 2=0,"X7R 25 V minimum, low ESR"
+C9,3.3p,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1=SUM 2=CSA,"C0G 50 V, 0.1 pF tolerance, measure installed value KEMET CBR08C339BAGAC"
+C10,1p,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=CAL 2=SUM,"C0G 50 V, 0.1 pF tolerance, measure installed value"
+C11,1n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=CAL 2=0,C0G 50 V
+C12,4.7n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=CSA 2=HP,C0G 50 V
+C13,1u,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=PZ 2=HP,"X7R 25 V minimum, low ESR"
+C14,560p,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=INV 2=SHAPE,C0G 50 V
+C15,15n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=FILT 2=0,C0G 50 V
+C16,680p,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,1=NEG 2=OUT,C0G 50 V
+R19,1k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=EXT 2=LIMIT,"External bias current limit, 1%"
+R20,1k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=CSA 2=SCAN,"TP6 probe isolation, 1%"
+J5,SELECT,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,1=ON 2=RAW 3=LIMIT,One removable 2.54 mm shunt. Open for first test. 1-2 INT or 2-3 EXT
+R24,1.5k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=ANODE 2=SUM,1% fitted. Disconnect sensor at J6
+J7,CAL BNC,Local:BNC_Amphenol_112404,1=TEST 2=0,"Vertical through-hole BNC. Centre TEST, shell ground. Sole calibration input Amphenol RF 112404"
+TP1,VIN,Local:TestPoint_Keystone_5000-5004_Miniature_1.02mm,1=VIN,"Keystone 5000 red, 1.02 mm finished hole"
+TP2,VDD,Local:TestPoint_Keystone_5000-5004_Miniature_1.02mm,1=VDD,"Keystone 5000 red, 1.02 mm finished hole"
+TP3,ON,Local:TestPoint_Keystone_5000-5004_Miniature_1.02mm,1=ON,"Keystone 5000 red, 1.02 mm finished hole"
+TP4,BIAS,Local:TestPoint_Keystone_5000-5004_Miniature_1.02mm,1=BIAS,"Keystone 5000 red, 1.02 mm finished hole"
+TP5,GUARD,Local:TestPoint_Keystone_5000-5004_Miniature_1.02mm,1=GUARD,"Keystone 5000 red, 1.02 mm finished hole"
+TP6,SCAN,Local:TestPoint_Keystone_5000-5004_Miniature_1.02mm,1=SCAN,"Keystone 5000 red, 1.02 mm finished hole"
+TP7,SHAPE,Local:TestPoint_Keystone_5000-5004_Miniature_1.02mm,1=SHAPE,"Keystone 5000 red, 1.02 mm finished hole"
+TP8,OUT,Local:TestPoint_Keystone_5000-5004_Miniature_1.02mm,1=OUT,"Keystone 5000 red, 1.02 mm finished hole"
+TP9,0,Local:TestPoint_Keystone_5000-5004_Miniature_1.02mm,1=0,"Keystone 5000 red, 1.02 mm finished hole"
+TP10,0,Local:TestPoint_Keystone_5000-5004_Miniature_1.02mm,1=0,"Keystone 5000 red, 1.02 mm finished hole"
+R23,1k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,1=MID 2=GUARD,"Guard isolation only, 1%"

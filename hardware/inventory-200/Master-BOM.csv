@@ -1,0 +1,107 @@
+﻿Relevance,Use,Item,MPN / specification,Need,Plan qty,Extra,A18.1 refs,F6.4 refs,Source,Order code,Check,Plan € net,Notes,Link
+PCB,A18.1,Bare board,98 × 76 mm • 4 layers,1,5,4,,,PCB fab,A18.1-candidate.zip,Estimate,12,"One fitted, four bare spares. See fabrication instructions.",
+PCB,F6.4,Bare board,98 × 76 mm • 4 layers,1,5,4,,,PCB fab,F6.4-candidate.zip,Estimate,12,"One fitted, four bare spares. See fabrication instructions.",
+PCB,F6.4,10 Ω 1% 1206 ERJ,ERJ-8ENF10R0V,2,2,0,,R20 R31,DigiKey,ERJ-8ENF10R0V,Listed,0.32,,https://www.digikey.pt/en/products/detail/panasonic-industry/ERJ-8ENF10R0V/88239
+PCB,Both,10k Ω 0.1% 1206,RT1206BRD0710KL,5,10,5,R2 R6 R7,R10 R22,DigiKey,RT1206BRD0710KL,Listed,1.56,,https://www.digikey.pt/en/products/detail/yageo/RT1206BRD0710KL/5252443
+PCB,F6.4,10uF 1210 X7R,CGA6P1X7R1E106M250AC,3,3,0,,C3 C4 C11,DigiKey,CGA6P1X7R1E106M250AC,Review,2.43,Original Murata offered in 1000s. TDK 25 V X7R 1210 ±20%. Check effective capacitance.,https://www.digikey.com/en/products/detail/tdk/CGA6P1X7R1E106M250AC/2443198
+PCB,A18.1,10uF X7R ≥25V 1206,C1206C106K3RACTU,1,1,0,C6,,DigiKey,C1206C106K3RACTU,Listed,1.6,,https://www.digikey.pt/en/products/detail/kemet/C1206C106K3RACTU/3317476
+PCB,A18.1,12.7k Ω 1% 1206,RC1206FR-0712K7L,1,100,99,R11,,DigiKey,RC1206FR-0712K7L,Listed,2.11,,https://www.digikey.pt/pt/products/detail/yageo/RC1206FR-0712K7L/728522
+PCB,A18.1,15nF C0G 50V 1206,C1206C153J5GACTU,1,1,0,C15,,DigiKey,C1206C153J5GACTU,Listed,1.64,,https://www.digikey.de/en/products/detail/kemet/C1206C153J5GACTU/7386949
+PCB,A18.1,18 MΩ 1% 1210,CRMV1210AF18M0FKEF,1,1,0,R8,,DigiKey,CRMV1210AF18M0FKEF,Review,0.738,"Vishay Techno 1210, A18.1 only. Select the exact 18 megohm 1% line.",https://www.digikey.com/en/products/filter/chip-resistor-surface-mount/18-mohms/52?s=N4IgjCBcoEwAwA4CsVQGMoDMCGAbAzgKYA0IAbgHZQAuATgK4kgD2UA2uAgAQCyA8gAsAtvhABdUgAdqUEAFUKAS2p9MPQtnz1ahEAF8DQA
+PCB,F6.4,1N4148 DO-35,1N4148,2,100,98,,D1 D2,DigiKey,1N4148,Listed,2.96,onsemi axial DO-35.,https://www.digikey.pt/en/products/detail/onsemi/1N4148/458603
+PCB,F6.4,1N5817 DO-41,1N5817-T,1,5,4,,D3,DigiKey,1N5817-T,Listed,1.6,,https://www.digikey.de/en/products/detail/diodes-incorporated/1N5817-T/190530
+PCB,F6.4,1k Ω 0.1% 1206,RNCS1206BKE1K00,1,10,9,,R21,DigiKey,RNCS1206BKE1K00,Listed,1.386,,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCS1206BKE1K00/1800334
+PCB,Both,1nF C0G 50V 1206,C1206C102J5GACTU,2,2,0,C11,C25,DigiKey,C1206C102J5GACTU,Listed,0.648,,https://www.digikey.com/en/products/detail/kemet/C1206C102J5GACTU/411493
+PCB,A18.1,1pF C0G 50V ±0.1pF 1206,KGM31BCG1H1R0BT,1,1,0,C10,,DigiKey,KGM31BCG1H1R0BT,Review,0.612,Kyocera AVX 1206 C0G ±0.1 pF. Verify cut tape price for one.,https://www.digikey.com/en/products/detail/kyocera-avx/KGM31BCG1H1R0BT/20413986
+PCB,F6.4,1uF 1210 X7R,C1210C105K3RACTU,1,1,0,,C24,DigiKey,C1210C105K3RACTU,Listed,1.629,,https://www.digikey.com/en/products/detail/kemet/C1210C105K3RACTU/2216479
+PCB,Both,2 pin header,TSW-102-07-G-S,5,5,0,J2 J4,J2 J6 J1,DigiKey,TSW-102-07-G-S,Listed,0.9,,https://www.digikey.de/en/products/detail/samtec-inc/TSW-102-07-G-S/1101325
+PCB,A18.1,2.49k Ω 0.1% 1206,RT1206BRD072K49L,1,10,9,R3,,DigiKey,RT1206BRD072K49L,Listed,1.638,,https://www.digikey.com/en/products/detail/yageo/RT1206BRD072K49L/5139482
+PCB,A18.1,2.54 mm • 3 pin,TSW-103-07-G-S,1,1,0,J5,,DigiKey,TSW-103-07-G-S,Listed,0.27,,https://www.digikey.com/en/products/detail/samtec-inc/TSW-103-07-G-S/1101324
+PCB,F6.4,200pF C0G 50V 1206,C1206C201J5GACTU,1,1,0,,C27,DigiKey,C1206C201J5GACTU,Listed,0.405,,https://www.digikey.com/en/products/detail/kemet/C1206C201J5GACTU/2215403
+PCB,F6.4,220 nF film 63 V P5,MKS2C032201B00JSC9,1,1,0,,C1,DigiKey,MKS2C032201B00JSC9,Review,0.639,"Original WIMA unavailable singly. JSC9 is 63 V film ±5%, 5 mm pitch, 7.2 × 3 mm body.",https://www.digikey.com/en/products/detail/wima/MKS2C032201B00JSC9/9370560
+PCB,F6.4,220 Ω 1% 1206 pulse,CRCW1206220RFKEAHP,1,1,0,,R1,DigiKey,CRCW1206220RFKEAHP,Listed,0.26,,https://www.digikey.de/de/products/detail/vishay-dale/CRCW1206220RFKEAHP/2222422
+PCB,F6.4,220nF X7R ≥25V 1206,C1206C224K5RACTU,2,2,0,,C13 C18,DigiKey,C1206C224K5RACTU,Listed,0.64,,https://www.digikey.de/en/products/detail/kemet/C1206C224K5RACTU/411250
+PCB,F6.4,22uF 1210 X7R,GRM32ER71A226KE20L,6,6,0,,C8 C9 C14 C15 C19 C20,DigiKey,GRM32ER71A226KE20L,Listed,11.16,Check 10 V X7R effective capacitance under bias.,https://www.digikey.de/en/products/detail/murata-electronics/GRM32ER71A226KE20L/586573
+PCB,F6.4,270pF C0G 50V 1206,C1206C271J5GACTU,1,1,0,,C26,DigiKey,C1206C271J5GACTU,Listed,0.486,,https://www.digikey.com/en/products/detail/kemet/C1206C271J5GACTU/2209816
+PCB,A18.1,3.3 pF C0G ±0.1 pF 0805,CBR08C339BAGAC,1,1,0,C9,,DigiKey,CBR08C339BAGAC,Listed,1.485,KEMET 250 V 0805 hand solder. A18.1 only. Check effective capacitance via charge injection.,https://www.digikey.com/en/products/detail/kemet/CBR08C339BAGAC/2732331
+PCB,A18.1,4.7nF C0G 50V 1206,C1206C472J5GACTU,1,1,0,C12,,DigiKey,C1206C472J5GACTU,Review,0.828,Conflicting indexed amounts including zero stock. Recheck cut tape.,https://www.digikey.com/en/products/detail/kemet/C1206C472J5GACTU/754765
+PCB,F6.4,4.7uF 1210 X7R,GRM32DR71E475KA61L,2,2,0,,C12 C16,DigiKey,GRM32DR71E475KA61L,Listed,1.926,,https://www.digikey.com/en/products/detail/murata-electronics/GRM32DR71E475KA61L/702650
+PCB,A18.1,4.7uF X7R ≥25V 1206,C1206C475K3RACTU,1,1,0,C3,,DigiKey,C1206C475K3RACTU,Listed,0.74,,https://www.digikey.de/de/products/detail/kemet/C1206C475K3RACTU/2215991
+PCB,A18.1,470nF X7R ≥25V 1206,C1206C474K5RACTU,1,1,0,C1,,DigiKey,C1206C474K5RACTU,Listed,0.47,,https://www.digikey.de/en/products/detail/kemet/C1206C474K5RACTU/754760
+PCB,F6.4,470pF C0G 50V 1206,C1206C471J5GACTU,1,1,0,,C2,DigiKey,C1206C471J5GACTU,Listed,0.297,,https://www.digikey.com/en/products/detail/kemet/C1206C471J5GACTU/411212
+PCB,F6.4,5 pin header,TSW-105-07-G-S,1,1,0,,J3,DigiKey,TSW-105-07-G-S,Listed,0.38,,https://www.digikey.de/en/products/detail/samtec-inc/TSW-105-07-G-S/1101322
+PCB,F6.4,5.11k Ω 0.1% 1206,RT1206BRE075K11L,1,10,9,,R9,DigiKey,RT1206BRE075K11L,Listed,1.836,,https://www.digikey.com/en/products/detail/yageo/RT1206BRE075K11L/22201149
+PCB,A18.1,560pF C0G 50V 1206,C1206C561J5GACTU,1,1,0,C14,,DigiKey,C1206C561J5GACTU,Listed,0.549,,https://www.digikey.com/en/products/detail/kemet/C1206C561J5GACTU/3471931
+PCB,A18.1,680pF C0G 50V 1206,C1206C681J5GACTU,1,1,0,C16,,DigiKey,C1206C681J5GACTU,Listed,0.531,,https://www.digikey.com/en/products/detail/kemet/C1206C681J5GACTU/2216155
+PCB,A18.1,8.66k Ω 1% 1206,RMCF1206FT8K66,1,100,99,R13,,DigiKey,RMCF1206FT8K66,Review,1.368,Stackpole 8.66 kΩ 1% 1206 at 100.,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF1206FT8K66/2418858
+PCB,A18.1,B2B-PH-K,B2B-PH-K-S,1,1,0,J6,,DigiKey,B2B-PH-K-S,Review,0.1,Confirm PH vertical 2 mm suffix against J6.,https://www.digikey.pt/en/products/detail/jst-sales-america-inc/B2B-PH-K-S/926611
+PCB,F6.4,JST VH 2 pin,B2P-VH,1,1,0,,J4,DigiKey,B2P-VH,Listed,0.14,,https://www.digikey.pt/en/products/detail/jst-sales-america-inc/B2P-VH/926547
+PCB,A18.1,LM78L05ACZ,LM78L05ACZ/NOPB,1,1,0,U1,,DigiKey,LM78L05ACZ/NOPB,Listed,0.57,,https://www.digikey.pt/en/products/detail/texas-instruments/LM78L05ACZ-NOPB/6333
+PCB,Both,Keystone 5000 red,5000,20,20,0,TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 TP10,TP7 TP9 TP8 TP10 TP4 TP5 TP6 TP1 TP2 TP3,DigiKey,5000,Listed,5.18,1.02 mm finished hole per Keystone drawing. Both revised boards use this drill. Probe access. Use signal names to identify grounds.,https://www.digikey.pt/en/products/detail/keystone-electronics/5000/255326
+PCB,F6.4,MCP1702-3302E/TO,MCP1702-3302E/TO,1,1,0,,U5,DigiKey,MCP1702-3302E/TO,Listed,0.56,,https://www.digikey.pt/en/products/detail/microchip-technology/MCP1702-3302E-TO/1098463
+PCB,F6.4,MCP6S21-I/SN,MCP6S21-I/SN,2,2,0,,U1 U2,DigiKey,MCP6S21-I/SN,Listed,2.56,,https://www.digikey.pt/en/products/detail/microchip-technology/MCP6S21-I-SN/562454
+PCB,Both,OPA2316ID,OPA2316IDR,4,4,0,U3 U4,U3 U4,DigiKey,OPA2316IDR,Listed,6.264,Four SOIC-8 devices. No spares in this basket.,https://www.digikey.com/en/products/detail/texas-instruments/OPA2316IDR/5039356
+PCB,F6.4,REF5025ID,REF5025ID,1,1,0,,U6,DigiKey,REF5025ID,Listed,8.31,,https://www.digikey.pt/en/products/detail/texas-instruments/REF5025ID/1666362
+PCB,Both,TL431BCLP,TL431BCLP,2,2,0,U2,U8,DigiKey,TL431BCLP,Review,1.7,"Marketplace, Rochester. Confirm minimum, separate shipping and delivery to Portugal.",https://www.digikey.pt/en/products/detail/texas-instruments/TL431BCLP/13474583
+PCB,Both,Vertical PCB BNC,112404,2,2,0,J7,J7,DigiKey,112404,Listed,7.02,"Amphenol RF 112404, 6.35 mm square. Revised boards use 1.30 mm centre and four 1.50 mm shell drills.",https://www.digikey.com/en/products/detail/amphenol-rf/112404/1011728
+PCB,A18.1,XH 2 pin • 15 V,B2B-XH-A,1,1,0,J1,,DigiKey,B2B-XH-A,Listed,0.09,,https://www.digikey.pt/en/products/detail/jst-sales-america-inc/B2B-XH-A/1651045
+PCB,F6.4,1 Ω 1% 1206,1206W4F100KT5E,3,100,97,,R12 R13 R15,LCSC,C17928,Listed,1.161,,https://www.lcsc.com/product-detail/C17928.html
+PCB,Both,1.5k Ω 1% 1206,1206W4F1501T5E,4,100,96,R24,R11 R32 R33,LCSC,C26030,Listed,0.423,,https://www.lcsc.com/product-detail/C26030.html
+PCB,Both,100 Ω 1% 1206,1206W4F1000T5E,3,100,97,R9 R10,R19,LCSC,C17901,Listed,0.414,,https://www.lcsc.com/product-detail/C17901.html
+PCB,A18.1,100k Ω 1% 1206,1206W4F1003T5E,1,100,99,R18,,LCSC,C17900,Listed,0.423,,https://www.lcsc.com/product-detail/C17900.html
+PCB,Both,100nF X7R ≥25V 1206,TCC1206X7R104K500DTS,11,100,89,C2 C5 C7 C8,C5 C6 C7 C10 C17 C22 C23,LCSC,C377066,Listed,1.026,,https://www.lcsc.com/product-detail/C377066.html
+PCB,F6.4,10k Ω 1% 1206,1206W4F1002T5E,3,100,97,,R14 R16 R23,LCSC,C17902,Listed,0.495,,https://www.lcsc.com/product-detail/C17902.html
+PCB,F6.4,15k Ω 1% 1206,1206W4F1502T5E,2,100,98,,R5 R6,LCSC,C25828,Listed,0.45,,https://www.lcsc.com/product-detail/C25828.html
+PCB,A18.1,1k Ω 1% 1206,1206W4F1001T5E,5,100,95,R12 R15 R19 R20 R23,,LCSC,C4410,Listed,0.432,,https://www.lcsc.com/product-detail/C4410.html
+PCB,F6.4,1meg Ω 1% 1206,1206W4F1004T5E,1,100,99,,R3,LCSC,C17927,Listed,0.36,,https://www.lcsc.com/product-detail/C17927.html
+PCB,A18.1,1uF X7R ≥25V 1206,CL31B105KAHNNNE,2,20,18,C4 C13,,LCSC,C28322,Listed,0.7326,,https://www.lcsc.com/product-detail/C28322.html
+PCB,Both,2.2k Ω 1% 1206,1206W4F2201T5E,5,100,95,R16,R27 R28 R29 R30,LCSC,C17948,Listed,0.414,,https://www.lcsc.com/product-detail/C17948.html
+PCB,F6.4,220 Ω 1% 1206,1206W4F2200T5E,1,100,99,,R4,LCSC,C17957,Listed,0.477,,https://www.lcsc.com/product-detail/C17957.html
+PCB,A18.1,330 Ω 1% 1206,1206W4F3300T5E,2,100,98,R14 R17,,LCSC,C17930,Listed,0.423,,https://www.lcsc.com/product-detail/C17930.html
+PCB,F6.4,470 Ω 1% 1206,1206W4F4700T5E,1,100,99,,R24,LCSC,C4502,Listed,0.387,,https://www.lcsc.com/product-detail/C4502.html
+PCB,Both,47k Ω 1% 1206,1206W4F4702T5E,5,100,95,R4 R5,R2 R7 R8,LCSC,C25833,Listed,0.405,,https://www.lcsc.com/product-detail/C25833.html
+PCB,A18.1,680 Ω 1% 1206,1206W4F6800T5E,1,100,99,R1,,LCSC,C17975,Listed,0.441,,https://www.lcsc.com/product-detail/C17975.html
+Bias,A18.1,2.54 mm shunt,M7582-46,1,5,4,,,DigiKey,M7582-46,Listed,0.65,Removable J5 shunt. Open for first checks. 1–2 internal or 2–3 external.,https://www.digikey.pt/pt/products/detail/harwin-inc/M7582-46/3728133
+Power,A18.1 J1,JST XH cable housing,XHP-2,1,,,,,,,Unpriced,,,https://www.digikey.com/en/resources/datasheets/jst/xh-connector
+Power,A18.1 J1,Crimp contacts,SXH-001T-P0.6,2,,,,,,,Unpriced,,Check insulation and tool or use pre-crimped leads.,https://www.digikey.com/en/resources/datasheets/jst/xh-connector
+Power,A18.1 J1,Wire lengths,"24 AWG, 15 V and return",2,,,,,,,Unpriced,,Skip loose wire and crimps if buying a complete pigtail.,
+Power,F6.4 J4,JST VH cable housing,VHR-2N,1,,,,,,,Unpriced,,,https://www.jst.com/wp-content/uploads/2021/08/eVH.pdf
+Power,F6.4 J4,Crimp contacts,SVH-21T-P1.1,2,,,,,,,Unpriced,,Check insulation and tool or use pre-crimped leads.,https://www.jst.com/wp-content/uploads/2021/08/eVH.pdf
+Power,F6.4 J4,Wire lengths,"22 AWG, 5 V and return",2,,,,,,,Unpriced,,Skip loose wire and crimps if buying a complete pigtail.,
+Power,Bench,DC supply outputs,"15 V and 5 V, current limited",2,,,,,,,Verify owned,,Bench supply owned. Confirm two outputs for simultaneous operation.,
+Power,Bench,Power lead terminations,Pairs to suit supply,2,,,,,,,Unpriced,,One pair per power cable.,
+Link,Both,A18.1 J4 to F6.4 J1,Short 2-way female to female 2.54 mm signal and return,1,,,,,,,Unpriced,,Pin 1 to 1 and 2 to 2. Disconnect before driving F6.4 J7.,
+Digital,Pico,Controller,RP2040 Raspberry Pi Pico,1,,,,,,,Owned,,,
+Digital,Pico,USB data cable,Micro USB to host,1,,,,,,,Check bench,,,
+Digital,Pico,Pico headers,1×20 male 2.54 mm,2,,,,,,,Conditional,,Only for an unpinned Pico with socket leads. One spare 40-way strip could supply both.,
+Digital,F6.4 J3,Removable SPI leads,2.54 mm socket leads,5,,,,,,,Unpriced,,"GND, GP2, GP3, GP4, GP5 in order. Verify host firmware.",
+Digital,F6.4 J2,ADC signal and return,Short paired socket leads,2,,,,,,,Unpriced,,GP26 and AGND. Verify output on scope first.,
+Digital,Host,Computer with USB,Acquisition software,1,,,,,,,Check bench,,,
+Detector,Sensor,External photodiode,SLCD-61N5,1,1,0,,,Mouser,846-SLCD-61N5,Review,16.1,Separate bare die. Verify stock and freight. Requires separate contacts and a light-tight mount.,https://eu.mouser.com/en/ProductDetail/Advanced-Photonix/SLCD-61N5?qs=tlsG%2FOw5FFi0Js323tyj%2FA%3D%3D
+Detector,A18.1 J6,JST PH cable housing,PHR-2,1,,,,,,,Unpriced,,,https://www.digikey.com/en/resources/datasheets/jst/ph-series-datasheet
+Detector,A18.1 J6,Crimp contacts,SPH-002T-P0.5S,2,,,,,,,Unpriced,,Check insulation and tool or use pre-crimped leads.,https://www.digikey.com/en/resources/datasheets/jst/ph-series-datasheet
+Detector,A18.1 J6,Wire lengths,"28 AWG, short anode and cathode leads",2,,,,,,,Unpriced,,Skip loose wire and crimps if buying a complete pigtail.,
+Detector,Sensor,Removable die fixture,Insulated support and two compliant contacts,1,,,,,,,Design needed,,"Custom, unresolved mechanical design. Existing S3590 carrier does not fit. No heat on die.",
+Detector,Sensor,Light-tight enclosure,Dark test box with sealed lead entry,1,,,,,,,Unpriced,,Required for dark tests. Chamber and sample calibration are separate.,
+Mount,Both,M3 standoff sets,Insulated standoff and matching fasteners,8,,,,,,,Unpriced,,Four per board. Verify underside and rear J6 clearance.,
+Test,Bench,Oscilloscope,,1,,,,,,,Owned,,,
+Test,Bench,Signal generator,,1,,,,,,,Owned,,,
+Test,Bench,10× probe and short ground spring,,1,,,,,,,Check bench,,,
+Test,Bench,BNC male–male coaxial cable,,1,,,,,,,Check bench,,,
+Test,Bench,Multimeter for continuity and DC,,1,,,,,,,Check bench,,,
+Test,Bench,"Hand soldering tools, solder, flux and cleaning supplies",,1,,,,,,,Check bench,,,
+Test,Bench,ESD handling kit,,1,,,,,,,Check bench,,,
+Stock only,Bench,10 nF X7R 50 V 1206,C1206C103K5RACTU,0,0,0,,,DigiKey,C1206C103K5RACTU,Deferred,0.0,Excluded from sensor plan. Original stock target 10.,https://www.digikey.com/en/products/detail/kemet/C1206C103K5RACTU/411233
+Stock only,Bench,Green LED 1206,LTST-C150KGKT,0,0,0,,,DigiKey,LTST-C150KGKT,Deferred,0.0,Excluded from sensor plan. Original stock target 10.,https://www.digikey.pt/en/products/detail/liteon/LTST-C150KGKT/365085
+Stock only,Bench,Male breakaway 2.54 mm,PRPC040SAAN-RC,0,0,0,,,DigiKey,PRPC040SAAN-RC,Deferred,0.0,Excluded from sensor plan. Original stock target 2.,https://www.digikey.com/en/products/detail/sullins-connector-solutions/PRPC040SAAN-RC/S1011EC-40-ND/2775214
+Stock only,Bench,NPN TO-92,2N3904BU,0,0,0,,,DigiKey,2N3904BU,Deferred,0.0,Excluded from sensor plan. Original stock target 10.,https://www.digikey.pt/en/products/detail/onsemi/2N3904BU/1413
+Stock only,Bench,PNP TO-92,2N3906BU,0,0,0,,,DigiKey,2N3906BU,Deferred,0.0,Excluded from sensor plan. Original stock target 10.,https://www.digikey.pt/en/products/detail/onsemi/2N3906BU/1414
+Stock only,Bench,Red LED 1206,LTST-C150KRKT,0,0,0,,,DigiKey,LTST-C150KRKT,Deferred,0.0,Excluded from sensor plan. Original stock target 10.,https://www.digikey.pt/en/products/detail/liteon/LTST-C150KRKT/386761
+Stock only,Bench,0 Ω 1206 jumper,1206W4F0000T5E,0,100,100,,,LCSC,C17888,Listed,0.351,,https://www.lcsc.com/product-detail/C17888.html
+Stock only,Bench,10 Ω 1206 1%,1206W4F100JT5E,0,100,100,,,LCSC,C17903,Listed,0.432,,https://www.lcsc.com/product-detail/C17903.html
+Stock only,Bench,22k Ω 1206 1%,1206W4F2202T5E,0,100,100,,,LCSC,C25830,Listed,0.405,,https://www.lcsc.com/product-detail/C25830.html
+Stock only,Bench,3.3k Ω 1206 1%,1206W4F3301T5E,0,100,100,,,LCSC,C26032,Listed,0.405,,https://www.lcsc.com/product-detail/C26032.html
+Stock only,Bench,4.7k Ω 1206 1%,1206W4F4701T5E,0,100,100,,,LCSC,C17936,Listed,0.396,,https://www.lcsc.com/product-detail/C17936.html
+Later,Chamber,HV supply and HV interface,,0,,,,,,,Excluded,,Excluded. No chamber HV connection to these PCBs.,
+Later,Chamber,"Radon chamber, seals and sample fixture",,0,,,,,,,Excluded,,Separate experiment. No calibrated radon result from this BOM alone.,
+Later,A18.1 J2,External bias cable and source,,0,,,,,,,Excluded,,Only for external bias experiments.,

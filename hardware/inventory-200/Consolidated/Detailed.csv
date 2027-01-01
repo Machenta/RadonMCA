@@ -1,0 +1,78 @@
+﻿Vendor,Group,Order code,Item,AFE refs,MCA refs,Buy,Unit EUR,Net EUR,Notes,Source
+DigiKey,Base,ERJ-8ENF10R0V,10 Ω 1% 1206 ERJ,,R20 R31,2,0.16,0.32,EUR indexed • Listed • ,https://www.digikey.pt/en/products/detail/panasonic-industry/ERJ-8ENF10R0V/88239
+DigiKey,Base,RT1206BRD0710KL,10k Ω 0.1% 1206,R2 R6 R7,R10 R22,10,0.156,1.56,EUR indexed • Listed • ,https://www.digikey.pt/en/products/detail/yageo/RT1206BRD0710KL/5252443
+DigiKey,Base,CGA6P1X7R1E106M250AC,10uF 1210 X7R,,C3 C4 C11,3,0.81,2.43,USD indexed × 0.90 • Review • Original Murata offered in 1000s. TDK 25 V X7R 1210 ±20%. Check effective capacitance.,https://www.digikey.com/en/products/detail/tdk/CGA6P1X7R1E106M250AC/2443198
+DigiKey,Base,C1206C106K3RACTU,10uF X7R ≥25V 1206,C6,,1,1.6,1.6,EUR indexed • Listed • ,https://www.digikey.pt/en/products/detail/kemet/C1206C106K3RACTU/3317476
+DigiKey,Base,RC1206FR-0712K7L,12.7k Ω 1% 1206,R11,,100,0.0211,2.11,EUR indexed • Listed • ,https://www.digikey.pt/pt/products/detail/yageo/RC1206FR-0712K7L/728522
+DigiKey,Base,C1206C153J5GACTU,15nF C0G 50V 1206,C15,,1,1.64,1.64,EUR indexed • Listed • ,https://www.digikey.de/en/products/detail/kemet/C1206C153J5GACTU/7386949
+DigiKey,Base,CRMV1210AF18M0FKEF,18 MΩ 1% 1210,R8,,1,0.45,0.45,"PT indexed • Listed • Vishay Techno 1210, A18.1 only. Select the exact 18 megohm 1% line.",https://www.digikey.pt/en/products/detail/vishay-techno/CRMV1210AF18M0FKEF/24881638
+DigiKey,Base,1N4148,1N4148 DO-35,,D1 D2,100,0.0296,2.96,EUR indexed • Listed • onsemi axial DO-35.,https://www.digikey.pt/en/products/detail/onsemi/1N4148/458603
+DigiKey,Base,1N5817-T,1N5817 DO-41,,D3,5,0.32,1.6,EUR indexed • Listed • ,https://www.digikey.de/en/products/detail/diodes-incorporated/1N5817-T/190530
+DigiKey,Base,RNCS1206BKE1K00,1k Ω 0.1% 1206,,R21,10,0.1386,1.386,USD indexed × 0.90 • Listed • ,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCS1206BKE1K00/1800334
+DigiKey,Base,C1206C102J5GACTU,1nF C0G 50V 1206,C11,C25,2,0.324,0.648,USD indexed × 0.90 • Listed • ,https://www.digikey.com/en/products/detail/kemet/C1206C102J5GACTU/411493
+DigiKey,Base,KGM31BCG1H1R0BT,1pF C0G 50V ±0.1pF 1206,C10,,1,0.612,0.612,USD indexed × 0.90 • Review • Knowles MOQ 2500. AVX alternative 1206 C0G 50 V ±0.1 pF. Measure installed.,https://www.digikey.com/en/products/detail/kyocera-avx/KGM31BCG1H1R0BT/20413986
+DigiKey,Base,C1210C105K3RACTU,1uF 1210 X7R,,C24,1,1.629,1.629,USD indexed × 0.90 • Listed • ,https://www.digikey.com/en/products/detail/kemet/C1210C105K3RACTU/2216479
+DigiKey,Base,TSW-102-07-G-S,2 pin header,J2 J4,J2 J6 J1,5,0.18,0.9,EUR indexed • Listed • ,https://www.digikey.de/en/products/detail/samtec-inc/TSW-102-07-G-S/1101325
+DigiKey,Base,RT1206BRD072K49L,2.49k Ω 0.1% 1206,R3,,10,0.1638,1.638,USD indexed × 0.90 • Listed • ,https://www.digikey.com/en/products/detail/yageo/RT1206BRD072K49L/5139482
+DigiKey,Base,M7582-46,2.54 mm shunt,,,5,0.13,0.65,"One required for J5 internal bias, four spare.",https://www.digikey.pt/pt/products/detail/harwin-inc/M7582-46/3728133
+DigiKey,Base,TSW-103-07-G-S,2.54 mm • 3 pin,J5,,1,0.27,0.27,USD indexed × 0.90 • Listed • ,https://www.digikey.com/en/products/detail/samtec-inc/TSW-103-07-G-S/1101324
+DigiKey,Base,C1206C201J5GACTU,200pF C0G 50V 1206,,C27,1,0.405,0.405,USD indexed × 0.90 • Listed • ,https://www.digikey.com/en/products/detail/kemet/C1206C201J5GACTU/2215403
+DigiKey,Base,MKS2C032201B00JSC9,220 nF film 63 V P5,,C1,1,0.639,0.639,"USD indexed × 0.90 • Review • Original WIMA unavailable singly. JSC9 is 63 V film ±5%, 5 mm pitch, 7.2 × 3 mm body.",https://www.digikey.com/en/products/detail/wima/MKS2C032201B00JSC9/9370560
+DigiKey,Base,CRCW1206220RFKEAHP,220 Ω 1% 1206 pulse,,R1,1,0.26,0.26,EUR indexed • Listed • ,https://www.digikey.de/de/products/detail/vishay-dale/CRCW1206220RFKEAHP/2222422
+DigiKey,Base,C1206C224K5RACTU,220nF X7R ≥25V 1206,,C13 C18,2,0.32,0.64,EUR indexed • Listed • ,https://www.digikey.de/en/products/detail/kemet/C1206C224K5RACTU/411250
+DigiKey,Base,GRM32ER71A226KE20L,22uF 1210 X7R,,C8 C9 C14 C15 C19 C20,6,1.86,11.16,EUR indexed • Listed • Check 10 V X7R effective capacitance under bias.,https://www.digikey.de/en/products/detail/murata-electronics/GRM32ER71A226KE20L/586573
+DigiKey,Base,C1206C271J5GACTU,270pF C0G 50V 1206,,C26,1,0.486,0.486,USD indexed × 0.90 • Listed • ,https://www.digikey.com/en/products/detail/kemet/C1206C271J5GACTU/2209816
+DigiKey,Base,CBR08C339BAGAC,3.3 pF C0G ±0.1 pF 0805,C9,,1,1.485,1.485,USD indexed × 0.90 • Listed • KEMET 250 V 0805 hand solder. A18.1 only. Check effective capacitance via charge injection.,https://www.digikey.com/en/products/detail/kemet/CBR08C339BAGAC/2732331
+DigiKey,Base,C1206C472J5GACTU,4.7nF C0G 50V 1206,C12,,1,0.828,0.828,USD indexed × 0.90 • Review • Conflicting indexed amounts including zero stock. Recheck cut tape.,https://www.digikey.com/en/products/detail/kemet/C1206C472J5GACTU/754765
+DigiKey,Base,GRM32DR71E475KA61L,4.7uF 1210 X7R,,C12 C16,2,0.963,1.926,USD indexed × 0.90 • Listed • ,https://www.digikey.com/en/products/detail/murata-electronics/GRM32DR71E475KA61L/702650
+DigiKey,Base,C1206C475K3RACTU,4.7uF X7R ≥25V 1206,C3,,1,0.74,0.74,EUR indexed • Listed • ,https://www.digikey.de/de/products/detail/kemet/C1206C475K3RACTU/2215991
+DigiKey,Base,C1206C474K5RACTU,470nF X7R ≥25V 1206,C1,,1,0.47,0.47,EUR indexed • Listed • ,https://www.digikey.de/en/products/detail/kemet/C1206C474K5RACTU/754760
+DigiKey,Base,C1206C471J5GACTU,470pF C0G 50V 1206,,C2,1,0.297,0.297,USD indexed × 0.90 • Listed • ,https://www.digikey.com/en/products/detail/kemet/C1206C471J5GACTU/411212
+DigiKey,Base,TSW-105-07-G-S,5 pin header,,J3,1,0.38,0.38,EUR indexed • Listed • ,https://www.digikey.de/en/products/detail/samtec-inc/TSW-105-07-G-S/1101322
+DigiKey,Base,RT1206BRE075K11L,5.11k Ω 0.1% 1206,,R9,10,0.1836,1.836,USD indexed × 0.90 • Listed • ,https://www.digikey.com/en/products/detail/yageo/RT1206BRE075K11L/22201149
+DigiKey,Base,C1206C561J5GACTU,560pF C0G 50V 1206,C14,,1,0.549,0.549,USD indexed × 0.90 • Listed • ,https://www.digikey.com/en/products/detail/kemet/C1206C561J5GACTU/3471931
+DigiKey,Base,C1206C681J5GACTU,680pF C0G 50V 1206,C16,,1,0.531,0.531,USD indexed × 0.90 • Listed • ,https://www.digikey.com/en/products/detail/kemet/C1206C681J5GACTU/2216155
+DigiKey,Base,RMCF1206FT8K66,8.66k Ω 1% 1206,R13,,100,0.01368,1.368,USD indexed × 0.90 • Review • Stackpole 8.66 kΩ 1% 1206 at 100.,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF1206FT8K66/2418858
+DigiKey,Base,B2B-PH-K-S,B2B-PH-K,J6,,1,0.1,0.1,EUR indexed • Review • Confirm PH vertical 2 mm suffix against J6.,https://www.digikey.pt/en/products/detail/jst-sales-america-inc/B2B-PH-K-S/926611
+DigiKey,Base,B2P-VH,JST VH 2 pin,,J4,1,0.14,0.14,EUR indexed • Listed • ,https://www.digikey.pt/en/products/detail/jst-sales-america-inc/B2P-VH/926547
+DigiKey,Base,LM78L05ACZ/NOPB,LM78L05ACZ,U1,,1,0.57,0.57,EUR indexed • Listed • ,https://www.digikey.pt/en/products/detail/texas-instruments/LM78L05ACZ-NOPB/6333
+DigiKey,Base,5000,Keystone 5000 red,TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 TP10,TP7 TP9 TP8 TP10 TP4 TP5 TP6 TP1 TP2 TP3,20,0.259,5.18,EUR indexed • Listed • 1.02 mm finished hole per Keystone drawing. Both revised boards use this drill.,https://www.digikey.pt/en/products/detail/keystone-electronics/5000/255326
+DigiKey,Base,MCP1702-3302E/TO,MCP1702-3302E/TO,,U5,1,0.56,0.56,EUR indexed • Listed • ,https://www.digikey.pt/en/products/detail/microchip-technology/MCP1702-3302E-TO/1098463
+DigiKey,Base,MCP6S21-I/SN,MCP6S21-I/SN,,U1 U2,2,1.28,2.56,EUR indexed • Listed • ,https://www.digikey.pt/en/products/detail/microchip-technology/MCP6S21-I-SN/562454
+DigiKey,Base,OPA2316IDR,OPA2316ID,U3 U4,U3 U4,4,1.566,6.264,USD indexed × 0.90 • Listed • Four SOIC-8 devices. No spares in this basket.,https://www.digikey.com/en/products/detail/texas-instruments/OPA2316IDR/5039356
+DigiKey,Base,REF5025ID,REF5025ID,,U6,1,8.31,8.31,EUR indexed • Listed • ,https://www.digikey.pt/en/products/detail/texas-instruments/REF5025ID/1666362
+DigiKey,Base,TL431BCLP,TL431BCLP,U2,U8,2,0.85,1.7,Marketplace. Check separate freight and MOQ before ordering.,https://www.digikey.pt/en/products/detail/texas-instruments/TL431BCLP/13474583
+DigiKey,Base,112404,Vertical PCB BNC,J7,J7,2,3.51,7.02,"USD indexed × 0.90 • Listed • Amphenol RF 112404, 6.35 mm square. Revised boards use 1.30 mm centre and four 1.50 mm shell drills.",https://www.digikey.com/en/products/detail/amphenol-rf/112404/1011728
+DigiKey,Base,B2B-XH-A,XH 2 pin • 15 V,J1,,1,0.09,0.09,EUR indexed • Listed • ,https://www.digikey.pt/en/products/detail/jst-sales-america-inc/B2B-XH-A/1651045
+Mouser,Base,846-SLCD-61N5,External photodiode,,,1,16.1,16.1,EUR indexed • Review • Separate bare die. Verify stock and freight. Requires separate contacts and a light-tight mount.,https://eu.mouser.com/en/ProductDetail/Advanced-Photonix/SLCD-61N5?qs=tlsG%2FOw5FFi0Js323tyj%2FA%3D%3D
+DigiKey,Base,RC1206FR-071RL,1 Ω 1% 1206,,R12 R13 R15,10,0.0639,0.639,10-piece tier $0.07100 • 1206 1% • verify local pricing,https://www.digikey.com/en/products/detail/yageo/RC1206FR-071RL/728386
+DigiKey,Base,RMCF1206FT1K50,1.5k Ω 1% 1206,R24,R11 R32 R33,10,0.0279,0.279,10-piece tier $0.03100 • 1206 1% • verify local pricing,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF1206FT1K50/1759676
+DigiKey,Base,RC1206FR-07100RL,100 Ω 1% 1206,R9 R10,R19,10,0.04,0.4,"10-piece tier 0,04000 € • 1206 1% • verify local pricing",https://www.digikey.pt/pt/products/detail/yageo/RC1206FR-07100RL/728491
+DigiKey,Base,RC1206FR-07100KL,100k Ω 1% 1206,R18,,10,0.04,0.4,"10-piece tier 0,04000 € • 1206 1% • verify local pricing",https://www.digikey.pt/pt/products/detail/yageo/RC1206FR-07100KL/728492
+DigiKey,Base,CL31B104KBCNNNC,100nF X7R ≥25V 1206,C2 C5 C7 C8,C5 C6 C7 C10 C17 C22 C23,20,0.12,2.4,Conservative 1-piece proxy. Check 20-piece tier.,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL31B104KBCNNNC/3889103
+DigiKey,Base,RC1206FR-0710KL,10k Ω 1% 1206,,R14 R16 R23,10,0.043,0.43,"10-piece tier 0,04300 € • 1206 1% • verify local pricing",https://www.digikey.pt/pt/products/detail/yageo/RC1206FR-0710KL/728483
+DigiKey,Base,RMCF1206FT15K0,15k Ω 1% 1206,,R5 R6,10,0.0279,0.279,10-piece tier $0.03100 • 1206 1% • verify local pricing,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF1206FT15K0/1759987
+DigiKey,Base,RC1206FR-071KL,1k Ω 1% 1206,R12 R15 R19 R20 R23,,10,0.04,0.4,10-piece tier €0.04000 • 1206 1% • verify local pricing,https://www.digikey.pt/en/products/detail/yageo/RC1206FR-071KL/731334
+DigiKey,Base,RC1206FR-071ML,1meg Ω 1% 1206,,R3,10,0.04,0.4,10-piece tier €0.04000 • 1206 1% • verify local pricing,https://www.digikey.pt/en/products/detail/yageo/RC1206FR-071ML/731335
+DigiKey,Base,CL31B105KAHNNNE,1uF X7R ≥25V 1206,C4 C13,,10,0.0774,0.774,USD 0.086 at 10 × 0.90,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL31B105KAHNNNE/3886755
+DigiKey,Base,RMCF1206FT2K20,2.2k Ω 1% 1206,R16,R27 R28 R29 R30,10,0.0279,0.279,10-piece tier $0.03100 • 1206 1% • verify local pricing,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF1206FT2K20/1759713
+DigiKey,Base,RMCF1206FT220R,220 Ω 1% 1206,,R4,10,0.0279,0.279,10-piece tier $0.03100 • 1206 1% • verify local pricing,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF1206FT220R/1759830
+DigiKey,Base,RC1206FR-07330RL,330 Ω 1% 1206,R14 R17,,10,0.043,0.43,10-piece tier €0.04300 • 1206 1% • verify local pricing,https://www.digikey.pt/en/products/detail/yageo/RC1206FR-07330RL/731769
+DigiKey,Base,RC1206FR-07470RL,470 Ω 1% 1206,,R24,10,0.04,0.4,10-piece tier €0.04000 • 1206 1% • verify local pricing,https://www.digikey.pt/en/products/detail/yageo/RC1206FR-07470RL/731881
+DigiKey,Base,RC1206FR-0747KL,47k Ω 1% 1206,R4 R5,R2 R7 R8,10,0.04,0.4,10-piece tier €0.04000 • 1206 1% • verify local pricing,https://www.digikey.pt/en/products/detail/yageo/RC1206FR-0747KL/728931
+DigiKey,Base,RC1206FR-07680RL,680 Ω 1% 1206,R1,,10,0.04,0.4,"10-piece tier 0,04000 € • 1206 1% • verify local pricing",https://www.digikey.pt/pt/products/detail/yageo/RC1206FR-07680RL/732011
+DigiKey,Harness,XHP-2,JST 2-way housing,,,2,0.09,0.18,A18.1 J1 • 15 V • one spare housing,https://www.digikey.pt/en/products/result?keywords=XHP-2
+DigiKey,Harness,ASXHSXH22K305,Pre-crimped lead,,,2,0.69,1.38,A18.1 J1 • 15 V • black socket/socket. Label polarity. Check fit and strain relief.,https://www.digikey.pt/en/products/detail/jst-sales-america-inc/ASXHSXH22K305/6684932
+DigiKey,Harness,VHR-2N,JST 2-way housing,,,2,0.09,0.18,F6.4 J4 • 5 V • one spare housing,https://www.digikey.pt/en/products/result?keywords=VHR-2N
+DigiKey,Harness,ASVHSVH16K305,Pre-crimped lead,,,2,0.82,1.64,F6.4 J4 • 5 V • black socket/socket. Label polarity. Check fit and strain relief.,https://www.digikey.pt/en/products/detail/jst-sales-america-inc/ASVHSVH16K305/6009483
+DigiKey,Harness,PHR-2,JST 2-way housing,,,2,0.09,0.18,A18.1 J6 • sensor • one spare housing,https://www.digikey.pt/en/products/result?keywords=PHR-2
+DigiKey,Harness,ASPHSPH24K102,Pre-crimped lead,,,2,0.36,0.72,A18.1 J6 • sensor • black socket/socket. Label polarity. Check fit and strain relief.,https://www.digikey.pt/en/products/detail/jst-sales-america-inc/ASPHSPH24K102/9918854
+DigiKey,Trial,RC1206FR-072M2L,2.2 MΩ • AFE R21,,,10,0.043,0.43,10-piece tier €0.04300 • 1206 1% • verify local pricing,https://www.digikey.pt/en/products/detail/yageo/RC1206FR-072M2L/728625
+DigiKey,Trial,RC1206FR-071K54L,1.54 kΩ • AFE R22,,,10,0.0423,0.423,10-piece tier $0.04700 • 1206 1% • verify local pricing,https://www.digikey.com/en/products/detail/yageo/RC1206FR-071K54L/728444
+DigiKey,Trial,C1206C471J5GACTU,470pF C0G 50V 1206,,,1,0.297,0.297,Dummy detector load only,https://www.digikey.com/en/products/detail/kemet/C1206C471J5GACTU/411212
+DigiKey,Trial,C1206C102J5GACTU,1nF C0G 50V 1206,,,1,0.324,0.324,Dummy detector load only,https://www.digikey.com/en/products/detail/kemet/C1206C102J5GACTU/411493
+DigiKey,Spare,CRMV1210AF18M0FKEF,18 MΩ 1% 1210,,,1,0.45,0.45,Rework spare,https://www.digikey.pt/en/products/detail/vishay-techno/CRMV1210AF18M0FKEF/24881638
+DigiKey,Spare,CBR08C339BAGAC,3.3 pF C0G ±0.1 pF 0805,,,1,1.485,1.485,Rework spare,https://www.digikey.com/en/products/detail/kemet/CBR08C339BAGAC/2732331
+DigiKey,Spare,KGM31BCG1H1R0BT,1pF C0G 50V ±0.1pF 1206,,,1,0.612,0.612,Rework spare,https://www.digikey.com/en/products/detail/kyocera-avx/KGM31BCG1H1R0BT/20413986
+DigiKey,Spare,OPA2316IDR,OPA2316ID,,,1,1.566,1.566,Rework spare,https://www.digikey.com/en/products/detail/texas-instruments/OPA2316IDR/5039356
+DigiKey,Spare,MCP6S21-I/SN,MCP6S21-I/SN,,,1,1.28,1.28,Rework spare,https://www.digikey.pt/en/products/detail/microchip-technology/MCP6S21-I-SN/562454
