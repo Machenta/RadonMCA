@@ -1,8 +1,10 @@
 mod calibration;
 mod device;
 mod export;
+mod files;
 mod history;
 mod hub;
+mod journal;
 mod peaks;
 mod protocol;
 mod series;
@@ -36,6 +38,9 @@ struct Args {
     /// Use 0.0.0.0:8472 to let phones and other computers on the network connect.
     #[arg(long, default_value = "127.0.0.1:8472")]
     listen: SocketAddr,
+    /// Run web tasks on the main thread with one on-demand blocking worker.
+    #[arg(long)]
+    low_resource: bool,
     /// Where runs are saved.
     #[arg(long, value_name = "DIR")]
     data: Option<PathBuf>,
@@ -67,12 +72,34 @@ async fn shutdown() {
     let _ = tokio::signal::ctrl_c().await;
 }
 
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn Error>> {
+fn runtime(low_resource: bool) -> std::io::Result<tokio::runtime::Runtime> {
+    use tokio::runtime::Builder;
+    if low_resource {
+        // Keep disk-backed API calls off the event loop, even on one CPU.
+        Builder::new_current_thread()
+            .max_blocking_threads(1)
+            .thread_keep_alive(std::time::Duration::from_secs(2))
+            .enable_all()
+            .build()
+    } else {
+        Builder::new_multi_thread().enable_all().build()
+    }
+}
+
+fn main() -> Result<(), Box<dyn Error>> {
     let args = Args::parse();
+    if args.low_resource {
+        log(format_args!(
+            "Low-resource mode: main event loop, detector thread and one on-demand API worker."
+        ));
+    }
+    runtime(args.low_resource)?.block_on(serve(args))
+}
+
+async fn serve(args: Args) -> Result<(), Box<dyn Error>> {
     let data = args.data.or_else(default_data).ok_or("No home directory. Use --data")?;
     let store = store::Store::open(data.clone()).map_err(|e| format!("{}: {e}", data.display()))?;
-    let hub = Arc::new(hub::Hub::new(store));
+    let hub = Arc::new(hub::Hub::new(store)?);
     let listener =
         tokio::net::TcpListener::bind(args.listen).await.map_err(|e| format!("{}: {e}", args.listen))?;
     let address = listener.local_addr()?;
@@ -93,4 +120,28 @@ async fn main() -> Result<(), Box<dyn Error>> {
     }
     hub.save_current();
     Ok(())
+}
+
+#[cfg(test)]
+mod runtime_tests {
+    use super::*;
+    use tokio::runtime::RuntimeFlavor;
+
+    #[test]
+    fn small_runtime_keeps_blocking_work_off_main_thread() {
+        let args = Args::try_parse_from(["radon-host", "--low-resource"]).unwrap();
+        let rt = runtime(args.low_resource).unwrap();
+        assert_eq!(rt.handle().runtime_flavor(), RuntimeFlavor::CurrentThread);
+        rt.block_on(async {
+            let main = std::thread::current().id();
+            assert_eq!(tokio::spawn(async { std::thread::current().id() }).await.unwrap(), main);
+            assert_ne!(tokio::task::spawn_blocking(|| std::thread::current().id()).await.unwrap(), main);
+        });
+    }
+
+    #[test]
+    fn normal_mode_remains_multithreaded() {
+        let args = Args::try_parse_from(["radon-host"]).unwrap();
+        assert_eq!(runtime(args.low_resource).unwrap().handle().runtime_flavor(), RuntimeFlavor::MultiThread);
+    }
 }

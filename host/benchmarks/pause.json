@@ -1,0 +1,1 @@
+{"repeat": 1, "mode": "low-one", "hz": 1, "clients": 1, "seconds": 8, "cpu_pct": 0.0, "peak_kib": 5272, "idle_threads": 2, "peak_threads": 2, "p95_ms": 1.67, "updates": 5, "expected_updates": 5, "saved": 80000}

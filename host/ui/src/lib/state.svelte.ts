@@ -1,8 +1,8 @@
 import { toast } from 'svelte-sonner'
 import { CHAINS, defaultPeaks, restorePeaks, type Calibration, type Chain, type Info, type Live, type Peak, type Preset, type Run, type Summary, validRegion } from './core'
 
-export type Page = 'live' | 'runs' | 'analysis' | 'setup' | 'report'
-const pages: Page[] = ['live', 'runs', 'analysis', 'setup', 'report']
+export type Page = 'live' | 'runs' | 'analysis' | 'setup' | 'report' | 'bench'
+const pages: Page[] = ['live', 'runs', 'analysis', 'setup', 'report', 'bench']
 
 export function stored<T>(key: string, valid: (value: any) => value is T, fallback: T): T {
   try {
@@ -15,14 +15,20 @@ export function store(key: string, value: unknown) {
   try { localStorage.setItem(key, JSON.stringify(value)) } catch { /* only a convenience */ }
 }
 
-async function request(path: string, method = 'GET', body?: unknown): Promise<Response> {
+const SILENCE = 12_000
+
+/** The host answered, but refused. */
+export class Failure extends Error {
+  constructor(readonly status: number, message: string) { super(message) }
+}
+export async function request(path: string, method = 'GET', body?: unknown): Promise<Response> {
   const response = await fetch('/api' + path, {
     method,
-    headers: body ? { 'content-type': 'application/json' } : {},
-    body: body ? JSON.stringify(body) : undefined,
+    headers: body !== undefined ? { 'content-type': 'application/json' } : {},
+    body: body === undefined ? undefined : JSON.stringify(body),
     keepalive: path === '/peaks', // arrives even if the page closes, but limited to 64 KB
   })
-  if (!response.ok) throw new Error((await response.text()) || response.statusText)
+  if (!response.ok) throw new Failure(response.status, (await response.text()) || response.statusText)
   return response
 }
 export const read = async <T>(path: string): Promise<T> => (await request(path)).json()
@@ -152,11 +158,24 @@ class App {
   connect(): () => void {
     let socket: WebSocket
     let retry: ReturnType<typeof setTimeout>
-    let closed = false
+    let silence: ReturnType<typeof setTimeout>
+    const drop = () => {
+      // A dead connection can take minutes to report that it closed, so do not wait for it.
+      socket.onmessage = socket.onclose = null
+      socket.close()
+      clearTimeout(silence)
+      this.online = false
+      retry = setTimeout(open, 1000)
+    }
+    // The host sends something at least every five seconds. A phone that slept can
+    // come back with a connection that looks open but is not.
+    const listen = () => { clearTimeout(silence); silence = setTimeout(drop, SILENCE) }
     const open = () => {
       const scheme = location.protocol === 'https:' ? 'wss' : 'ws'
       socket = new WebSocket(`${scheme}://${location.host}/ws`)
+      listen()
       socket.onmessage = async e => {
+        listen()
         const live: Live = JSON.parse(e.data)
         const stale = !this.online || live.run?.id !== this.current?.id || live.run?.running !== this.current?.running
         const first = !this.online
@@ -167,14 +186,10 @@ class App {
         if (first) this.loadCalibrations()
         if (first) try { this.info = await read('/info') } catch { /* next connection */ }
       }
-      socket.onclose = () => {
-        if (closed) return
-        this.online = false
-        retry = setTimeout(open, 1000)
-      }
+      socket.onclose = drop
     }
     open()
-    return () => { closed = true; clearTimeout(retry); socket.close() }
+    return () => { drop(); clearTimeout(retry) }
   }
 }
 export const app = new App()

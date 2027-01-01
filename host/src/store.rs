@@ -1,12 +1,16 @@
 use crate::calibration::Calibration;
-use crate::history::Slice;
+use crate::history::{History, Slice};
 use crate::protocol::Snapshot;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::ffi::OsString;
 use std::fmt::Write as _;
 use std::fs::{self, File};
-use std::io::{self, Write as _};
+use std::io::{self, Read as _, Seek as _, Write as _};
 use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
+use std::time::SystemTime;
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 
 /// Position of a run among repeated runs. No total means "until stopped".
@@ -25,6 +29,13 @@ pub struct Run {
     pub notes: String,
     #[serde(default)]
     pub tags: Vec<String>,
+    /// Where it was measured, what was measured and how the detector was arranged.
+    #[serde(default)]
+    pub location: String,
+    #[serde(default)]
+    pub sample: String,
+    #[serde(default)]
+    pub setup: String,
     #[serde(default)]
     pub series: Option<Part>,
     /// Kept with the run, so a later calibration does not change old results.
@@ -74,15 +85,23 @@ impl Run {
 /// counts over time in `.history`, one appended line per slice.
 pub struct Store {
     pub dir: PathBuf,
+    /// Runs without their bins, as last read from the files with this time and size.
+    known: Mutex<Known>,
+    /// The history shown last. A growing one is asked for every few seconds.
+    shown: Mutex<Option<Arc<History>>>,
 }
+type Known = HashMap<OsString, (SystemTime, u64, Arc<Run>)>;
+
+/// Longer histories are read again each time rather than kept in memory.
+const KEEP_HISTORY: u64 = 32 * 1024 * 1024;
 
 impl Store {
     pub fn open(dir: PathBuf) -> io::Result<Self> {
         fs::create_dir_all(&dir)?;
-        Ok(Self { dir })
+        Ok(Self { dir, known: Mutex::default(), shown: Mutex::default() })
     }
 
-    fn path(&self, id: &str) -> io::Result<PathBuf> {
+    pub fn path(&self, id: &str) -> io::Result<PathBuf> {
         if id.is_empty() || !id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-') {
             return Err(io::ErrorKind::NotFound.into());
         }
@@ -94,10 +113,20 @@ impl Store {
     }
 
     pub fn save(&self, run: &Run) -> io::Result<()> {
-        self.replace(&self.path(&run.id)?, &serde_json::to_vec(run)?)
+        let path = self.path(&run.id)?;
+        self.replace(&path, &serde_json::to_vec(run)?)?;
+        // Two saves can be too close together for the file time to tell them apart.
+        self.known.lock().unwrap().remove(path.file_name().unwrap_or_default());
+        Ok(())
     }
 
-    fn replace(&self, path: &Path, contents: &[u8]) -> io::Result<()> {
+    /// Moves a file that cannot be read out of the way, so it is not overwritten.
+    pub fn set_aside(&self, id: &str) -> io::Result<()> {
+        let path = self.path(id)?;
+        fs::rename(&path, path.with_extension("damaged"))
+    }
+
+    pub fn replace(&self, path: &Path, contents: &[u8]) -> io::Result<()> {
         let temporary = path.with_extension("tmp");
         let mut file = File::create(&temporary)?;
         file.write_all(contents)?;
@@ -118,35 +147,57 @@ impl Store {
         self.replace(&self.dir.join(name).with_extension("state"), &serde_json::to_vec(state)?)
     }
 
-    pub fn history(&self, id: &str) -> io::Result<Vec<Slice>> {
-        Ok(self.read_history(id)?.0)
+    /// Histories only grow at the end, so only what was added since the last time is read.
+    pub fn history(&self, id: &str) -> io::Result<Arc<History>> {
+        let shown = self.shown.lock().unwrap().take().filter(|h| h.id == id);
+        // Not locked while reading, because that can take long.
+        let mut history = shown.unwrap_or_else(|| Arc::new(History::new(id)));
+        self.read_history(&mut history)?;
+        if history.length <= KEEP_HISTORY {
+            *self.shown.lock().unwrap() = Some(history.clone());
+        }
+        Ok(history)
     }
 
-    /// Also returns the length of the intact part. A power cut can leave half a line.
-    fn read_history(&self, id: &str) -> io::Result<(Vec<Slice>, u64)> {
-        let bytes = match fs::read(self.path(id)?.with_extension("history")) {
-            Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(Default::default()),
+    /// Adds what the file has beyond the known part, up to a line that a power cut left incomplete.
+    fn read_history(&self, history: &mut Arc<History>) -> io::Result<()> {
+        let mut file = match File::open(self.path(&history.id)?.with_extension("history")) {
+            Err(e) if e.kind() == io::ErrorKind::NotFound => {
+                *history = Arc::new(History::new(&history.id));
+                return Ok(());
+            }
             other => other?,
         };
-        let (mut slices, mut length) = (Vec::new(), 0);
+        let length = file.metadata()?.len();
+        if length == history.length {
+            return Ok(());
+        }
+        if length < history.length {
+            *history = Arc::new(History::new(&history.id)); // not the file it was
+        }
+        let mut bytes = Vec::new();
+        file.seek(io::SeekFrom::Start(history.length))?;
+        file.read_to_end(&mut bytes)?;
+        let history = Arc::make_mut(history);
         for line in bytes.split_inclusive(|&b| b == b'\n') {
             match serde_json::from_slice(line) {
-                Ok(slice) if line.ends_with(b"\n") => slices.push(slice),
+                Ok(slice) if line.ends_with(b"\n") => history.push(slice),
                 _ => break,
             }
-            length += line.len() as u64;
+            history.length += line.len() as u64;
         }
-        Ok((slices, length))
+        Ok(())
     }
 
     /// Prepares a history for more slices by cutting off a damaged end.
-    pub fn resume_history(&self, id: &str) -> io::Result<Vec<Slice>> {
-        let (slices, length) = self.read_history(id)?;
+    pub fn resume_history(&self, id: &str) -> io::Result<Arc<History>> {
+        let mut history = Arc::new(History::new(id));
+        self.read_history(&mut history)?;
         let path = self.path(id)?.with_extension("history");
-        if fs::metadata(&path).is_ok_and(|m| m.len() > length) {
-            File::options().write(true).open(path)?.set_len(length)?;
+        if fs::metadata(&path).is_ok_and(|m| m.len() > history.length) {
+            File::options().write(true).open(path)?.set_len(history.length)?;
         }
-        Ok(slices)
+        Ok(history)
     }
 
     pub fn append_history(&self, id: &str, slice: &Slice) -> io::Result<()> {
@@ -181,6 +232,38 @@ impl Store {
                 Err(e) => crate::log(format_args!("Skipping {}: {e}", path.display())),
             }
         }
+        runs.sort_by_key(|r| std::cmp::Reverse(r.started_ms));
+        Ok(runs)
+    }
+
+    /// The same without bins, reading only the files that changed since the last time.
+    pub fn summaries(&self) -> io::Result<Vec<Arc<Run>>> {
+        let before = self.known.lock().unwrap().clone();
+        let mut known = Known::new();
+        for entry in fs::read_dir(&self.dir)? {
+            let entry = entry?;
+            let (name, path) = (entry.file_name(), entry.path());
+            if path.extension().is_none_or(|e| e != "json") {
+                continue;
+            }
+            // The time comes before the contents, so a change in between is noticed next time.
+            let read = || -> io::Result<_> {
+                let file = entry.metadata()?;
+                let (time, size) = (file.modified()?, file.len());
+                if let Some(same) = before.get(&name).filter(|k| (k.0, k.1) == (time, size)) {
+                    return Ok(same.clone());
+                }
+                let mut run: Run = serde_json::from_slice(&fs::read(&path)?)?;
+                run.data.bins = Vec::new();
+                Ok((time, size, Arc::new(run)))
+            };
+            match read() {
+                Ok(run) => drop(known.insert(name, run)),
+                Err(e) => crate::log(format_args!("Skipping {}: {e}", path.display())),
+            }
+        }
+        let mut runs: Vec<_> = known.values().map(|k| k.2.clone()).collect();
+        *self.known.lock().unwrap() = known;
         runs.sort_by_key(|r| std::cmp::Reverse(r.started_ms));
         Ok(runs)
     }

@@ -18,6 +18,14 @@ Without a detector, build the [simulator](../acquisition/README.md) and add `--s
 
 To install it for your user, run `cargo install --path .`.
 
+## Low-resource mode
+
+On Windows run `Start-low-resource.cmd` from the extracted bundle, or use `radon-host.exe --low-resource`. On Linux use `radon-host --low-resource`. Stop any previous instance first. The default listen address is still localhost. The flag combines with the same port, data, simulator and listen options as normal mode.
+
+This runs the web event loop on the main thread and keeps the separate detector thread. Blocking API operations share one on-demand worker, retired after two idle seconds. Concurrent disk requests may queue. The mode does not pin a CPU, impose a memory limit or change sampling, USB, snapshot frequency or save intervals. Detector-side saving still happens on the serial reader thread, so slow storage can delay reads. The Pico supplies cumulative histograms while powered.
+
+To run the Linux benchmark, build the release host first. Install psutil and websocket-client in your Python environment and run `python3 benchmarks/host.py` and `python3 benchmarks/host.py --pause` from this directory. The script uses taskset, Linux process statistics, a virtual serial port, loopback clients and isolated temporary data. `python3 benchmarks/scale.py` needs only Python and measures 2,000 saved runs and a 30-day history. See [measurements](benchmarks/README.md).
+
 ## Phones and other computers
 
 Start with `--listen 0.0.0.0:8472`, then open `http://<this computer's IP address>:8472` on the same network. There is no login: anyone on that network can view, control and delete runs. Do not expose it to the internet. Addresses other than IPs, `localhost`, single-word names and `.local` names are refused.
@@ -39,9 +47,19 @@ Run start times use the Pi's clock, which needs a network connection to be corre
 
 ## Saved runs
 
-Each run has a `.json` file with its totals and labels, and a `.history` file with the counts gained in each minute. They are in `~/.local/share/radonmca` on Linux unless `--data` says otherwise. Totals are replaced atomically every 10 seconds, and when a run stops or is replaced. A power cut to the host and detector together loses at most about the last 10 seconds. If only the host stops, the detector keeps counting and the run catches up. Runs without counts are not saved.
+Each run has a `.json` file with its totals and labels, and a `.history` file with the counts gained in each minute. They are in `~/.local/share/radonmca` on Linux unless `--data` says otherwise. Totals are replaced atomically every 10 seconds, and when a run stops or is replaced. A power cut to the host and detector together loses at most about the last 10 seconds. If only the host stops, the detector keeps counting and the run catches up. Runs without counts are not saved. A failed save is tried again with the next snapshot. If the file of the run on the detector cannot be read, it is renamed to `.damaged` and the run starts a new file.
 
 The detector only reports totals. If the host is away, no counts are lost, but that period becomes one long step in the graphs over time. Runs recorded before histories were added have no detail over time.
+
+## Details
+
+Edit details holds a name, location, sample or source, detector setup, tags and notes for each run. Location, sample and setup suggest what earlier runs used, so that spellings stay the same. The search in Runs covers all of them, and with Trend it selects which runs to compare. They appear in Analysis and the report, and as remarks in SPE and N42 exports. Later runs of a series take over the details of the run before.
+
+## Photos and files
+
+Edit details also takes photos and other files, such as a picture of the setup or a PDF, up to 20 MB each. They appear under the run in Analysis, and photos also in its report. They are saved as soon as they are added, in the `files` folder next to the runs, and deleted with the run.
+
+The browser shrinks JPEG photos, and HEIC ones where it can read them, to 2560 pixels on the longer side before sending. That also removes the location and other data that phones store in them. Everything else is kept as it is.
 
 ## Timed and repeated runs
 
@@ -52,6 +70,14 @@ The detector ends timed runs itself, with or without the host. The host starts t
 Up to six peaks can be marked. In Analysis, choose Add peak and drag across one. On any spectrum, drag an edge to resize a peak or its label to move it, or focus either and use the arrow keys (with Shift for steps of 10). The host keeps one set of peaks for all runs and all browsers, so a change on a phone also appears on the computer. If two people change them at once, the last change wins.
 
 Net counts are what is above the baseline, a straight line through the 16 channels on each side. Peaks less than 16 channels apart share one baseline, taken outside the whole group, so marking or moving a peak can change the net counts of its neighbors. Overlap between the peaks themselves is not separated: the low-energy tail of a peak counts towards the peak below it.
+
+## Bench
+
+Bench checks pulse tests and scope readings against limits and keeps a journal of them. The host saves one file per record in the `bench` folder next to the runs, and every browser shows the same journal. A pulse test holds its own copy of the spectrum, so deleting the run does not change it. Each run can be logged once. If the host cannot save a record, the page says so and keeps what you entered.
+
+Earlier versions kept the journal in the browser. Opening the app in that browser hands those records to the host. A record leaves the browser only after the host has saved it, and any that is refused stays there with the reason.
+
+The fit of millivolts against channel uses passing tests with the same rig, signal path, source and gain. It is separate from the energy calibration.
 
 ## Comparing runs
 

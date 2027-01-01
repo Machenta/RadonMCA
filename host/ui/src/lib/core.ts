@@ -8,6 +8,9 @@ export interface Summary {
   name: string
   notes: string
   tags: string[]
+  location: string
+  sample: string
+  setup: string
   series: Part | null
   source: string
   started_ms: number
@@ -34,7 +37,12 @@ export interface Live {
   series: Series | null
   /** Shared by every browser. Null until someone changes them for the first time. */
   peaks: { revision: number; list: Peak[] } | null
+  /** Changes whenever the bench journal does. */
+  bench: number
+  /** Changes whenever files are attached to a run or removed. */
+  files: number
 }
+export interface Attached { id: string; name: string; size: number }
 export interface Info { version: string; data: string; network: string | null }
 export interface Region { first: number; last: number }
 /** The number stays with a peak for life, and also selects its color. */
@@ -279,19 +287,30 @@ export function progress(run: Run): { fraction: number; text: string } | null {
 }
 
 // Adding 0 turns a rounded -0 into 0.
-export const count = (n: number) => (Math.round(n) + 0).toLocaleString('en-US')
+// Formatters are shared, because making one for each number or date is slow in long lists.
+const whole = new Intl.NumberFormat('en-US')
+export const count = (n: number) => whole.format(Math.round(n) + 0)
 export const rate = (r: Summary) => (r.live_us ? r.accepted / r.live_us * 1e6 : 0).toFixed(2)
-export const when = (ms: number) =>
-  new Date(ms).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+const moment = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+export const when = (ms: number) => moment.format(ms)
 export const part = (s: Part) => s.total ? `${s.index} of ${s.total}` : `${s.index}`
 export const title = (r: Summary) =>
   (r.name || when(r.started_ms)) + (r.series ? `, run ${part(r.series)}` : '')
 
+/** What was filled in about where and how a run was measured, with a name for each. */
+export const described = (r: Summary): [string, string][] =>
+  ([['Location', r.location], ['Sample', r.sample], ['Detector setup', r.setup]] as [string, string][]).filter(([, text]) => text)
+
+/** Values used before in a field, the latest first, so that spellings stay the same. */
+export const used = (runs: Summary[], field: 'location' | 'sample' | 'setup') =>
+  [...new Set(runs.map(r => r[field]).filter(Boolean))].slice(0, 50)
+
 export function search(runs: Summary[], text: string, tag: string): Summary[] {
   const words = text.toLowerCase().split(/\s+/).filter(Boolean)
+  if (!words.length) return tag ? runs.filter(r => r.tags.includes(tag)) : runs
   return runs.filter(r => {
     if (tag && !r.tags.includes(tag)) return false
-    const haystack = [title(r), when(r.started_ms), r.notes, r.source, ...r.tags].join('\n').toLowerCase()
+    const haystack = [title(r), when(r.started_ms), r.location, r.sample, r.setup, r.notes, r.source, ...r.tags].join('\n').toLowerCase()
     return words.every(w => haystack.includes(w))
   })
 }

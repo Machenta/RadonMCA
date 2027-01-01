@@ -4,9 +4,10 @@
   import { Button } from '$lib/components/ui/button'
   import * as ToggleGroup from '$lib/components/ui/toggle-group'
   import {
-    analyze, centre, compare, count, energy, measured, mev, near, rangeSums, rate, runRates, span, title, validRegion, when, type Run,
+    analyze, centre, compare, count, described, energy, measured, mev, near, rangeSums, rate, runRates, span, title, validRegion, when, type Run,
   } from '$lib/core'
   import { app, read, runLink } from '$lib/state.svelte'
+  import Files from '../parts/Files.svelte'
   import ReportChart from '../parts/ReportChart.svelte'
 
   // Loaded once, so the numbers do not change while the page is read or printed.
@@ -51,7 +52,7 @@
     const line = run.calibration
     return [
       ['Started', when(run.started_ms)],
-      ['Detector', `${run.source}, gain ×${run.gain}`],
+      ['Instrument', `${run.source}, gain ×${run.gain}`],
       ['Live time', span(run.live_us / 1e6)],
       ['Real time', span(run.elapsed_us / 1e6)],
       ['Counts', count(run.accepted)],
@@ -59,6 +60,7 @@
       ['Energy calibration', line
         ? `${line.kev_per_channel.toFixed(3)} keV per channel, ${line.offset_kev.toFixed(1)} keV at channel 0, from ${line.points.length === 1 ? '1 point' : `${line.points.length} points`}`
         : 'None'],
+      ...described(run),
       ...(run.tags.length ? [['Tags', run.tags.join(', ')] as [string, string]] : []),
       ['Run ID', run.id],
     ]
@@ -130,6 +132,8 @@
           </div>
         </section>
       {/if}
+
+      <Files run={run.id} report class="mt-6" />
 
       <p class="text-muted-foreground mt-6 text-xs">
         Net counts are what is above a straight baseline through 16 channels on each side of a peak. Peaks less than 16 channels apart share one baseline, taken outside the whole group. The ± is one standard deviation from counting statistics.

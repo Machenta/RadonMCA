@@ -1,11 +1,10 @@
 import { expect, test } from 'vitest'
 import {
   measured, rangeSums, runRates, analyze, centre, clock, compare, count, near, stack, energyTicks, fit, addPeak, defaultPeaks, historyRanges, moveRegion, restorePeaks, peakRates, progress, search, span, validRegion,
-  type Point, type Run, type Summary,
-} from './core'
+  type Point, type Run, type Summary, described, used } from './core'
 
 const run = (r: Partial<Run>): Run => ({
-  id: 'a-1', name: '', notes: '', tags: [], series: null, source: 'Pico', started_ms: 0, gain: 1,
+  id: 'a-1', name: '', notes: '', tags: [], location: '', sample: '', setup: '', series: null, source: 'Pico', started_ms: 0, gain: 1,
   elapsed_us: 0, live_us: 0, accepted: 0, running: true, complete: false, preset: 'none', target: 0,
   rejected: 0, restarts: 0, bins: [], calibration: null, ...r,
 })
@@ -197,4 +196,17 @@ test('search matches every word across labels', () => {
   expect(ids('')).toEqual(['1', '2'])
   expect(ids('KITCHEN gran')).toEqual(['1'])
   expect(ids('granite', 'background')).toEqual([])
+})
+
+test('where and how a run was measured can be found and reused', () => {
+  const runs = [
+    run({ id: '1', location: 'Cellar', setup: '5 mm from the source' }),
+    run({ id: '2', location: 'Attic', sample: 'Granite' }),
+    run({ id: '3', location: 'Cellar' }),
+  ]
+  expect(search(runs, 'cellar', '').map(r => r.id)).toEqual(['1', '3'])
+  expect(search(runs, 'granite attic', '').map(r => r.id)).toEqual(['2'])
+  expect(search(runs, '5 mm', '').map(r => r.id)).toEqual(['1'])
+  expect(used(runs, 'location')).toEqual(['Cellar', 'Attic'])
+  expect(described(runs[1]!)).toEqual([['Location', 'Attic'], ['Sample', 'Granite']])
 })

@@ -18,6 +18,13 @@ fn remarks(run: &Run) -> Vec<String> {
             None => format!("Run {} in a series", s.index),
         });
     }
+    for (label, text) in
+        [("Location", &run.location), ("Sample", &run.sample), ("Detector setup", &run.setup)]
+    {
+        if !text.is_empty() {
+            out.push(format!("{label}: {text}"));
+        }
+    }
     if !run.tags.is_empty() {
         out.push(format!("Tags: {}", run.tags.join(", ")));
     }

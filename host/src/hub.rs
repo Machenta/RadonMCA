@@ -1,10 +1,13 @@
 use crate::calibration::{Calibration, Reference};
+use crate::files::{Attached, Files};
 use crate::history::{self, Point, Tracker};
+use crate::journal::{Journal, Records};
 use crate::peaks::{self, Peak, Peaks};
 use crate::protocol::{Preset, Snapshot};
 use crate::series::{Series, Step};
 use crate::store::{Part, Run, Store};
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use std::collections::BTreeMap;
 use std::io::{self, Write};
 use std::ops::RangeInclusive;
@@ -35,6 +38,10 @@ pub struct Live {
     pub series: Option<Series>,
     /// None until someone changes the peaks for the first time.
     pub peaks: Option<Peaks>,
+    /// Goes up whenever the bench journal changes, so browsers know when to read it again.
+    pub bench: u64,
+    /// The same for the files attached to runs.
+    pub files: u64,
 }
 
 /// Changes to a run's labels. Missing fields stay as they are.
@@ -43,6 +50,9 @@ pub struct Labels {
     name: Option<String>,
     notes: Option<String>,
     tags: Option<Vec<String>>,
+    location: Option<String>,
+    sample: Option<String>,
+    setup: Option<String>,
 }
 
 impl Labels {
@@ -53,6 +63,14 @@ impl Labels {
         }
         if let Some(notes) = self.notes {
             run.notes = clean(notes, 10_000);
+        }
+        for (field, text) in
+            [(&mut run.location, self.location), (&mut run.sample, self.sample), (&mut run.setup, self.setup)]
+        {
+            if let Some(text) = text {
+                // One line, because exports give each a line of its own.
+                *field = clean(text.replace(char::is_control, " "), 200);
+            }
         }
         if let Some(tags) = self.tags {
             run.tags.clear();
@@ -65,8 +83,18 @@ impl Labels {
     }
 }
 
+// Single-shot bench commands must never replay on reconnect or host restart.
+struct PendingBench {
+    id: String,
+    name: String,
+    gain: u32,
+    seconds: u32,
+    sent: Instant,
+}
+
 #[derive(Default)]
 struct Recording {
+    bench: Option<PendingBench>,
     saved: Option<Instant>,
     tracker: Tracker,
     series: Option<Series>,
@@ -81,20 +109,24 @@ pub struct Hub {
     pub store: Store,
     pub live: watch::Sender<Live>,
     pub writer: Mutex<Option<Box<dyn Write + Send>>>,
+    journal: Mutex<Journal>,
+    files: Files,
     recording: Mutex<Recording>, // also serializes changes to the current run
 }
 
 impl Hub {
-    pub fn new(store: Store) -> Self {
+    pub fn new(store: Store) -> io::Result<Self> {
         let series: Option<Series> = store.load_state("series").flatten();
         let calibrations = store.load_state("calibrations").unwrap_or_default();
         let peaks = store.load_state("peaks").filter(|p: &Peaks| peaks::valid(&p.list));
-        Self {
+        Ok(Self {
+            files: Files(store.dir.join("files")),
+            journal: Mutex::new(Journal::open(&store.dir)?),
             store,
             live: watch::Sender::new(Live { series: series.clone(), peaks, ..Live::default() }),
             writer: Mutex::new(None),
             recording: Mutex::new(Recording { series, calibrations, ..Recording::default() }),
-        }
+        })
     }
 
     pub fn set_link(&self, link: Link) {
@@ -107,20 +139,25 @@ impl Hub {
 
     fn report(&self, result: io::Result<()>) {
         let error = result.err().map(|e| e.to_string());
-        if let Some(e) = &error {
-            crate::log(format_args!("Could not save: {e}"));
-        }
         self.live.send_if_modified(|l| {
             let changed = l.storage_error != error;
+            if let Some(e) = error.as_ref().filter(|_| changed) {
+                crate::log(format_args!("Could not save: {e}"));
+            }
             l.storage_error = error;
             changed
         });
     }
 
-    fn save(&self, run: &Run) {
-        if run.data.accepted > 0 {
-            self.report(self.store.save(run)); // an empty run is not worth keeping
+    /// Returns whether nothing is left to save.
+    fn save(&self, run: &Run) -> bool {
+        if run.data.accepted == 0 {
+            return true; // an empty run is not worth keeping
         }
+        let result = self.store.save(run);
+        let saved = result.is_ok();
+        self.report(result);
+        saved
     }
 
     pub fn snapshot(&self, data: Snapshot, source: &str) {
@@ -142,32 +179,54 @@ impl Hub {
                     self.save(p);
                 }
                 recording.saved = None;
-                recording.tracker = Tracker::after(&self.store.resume_history(&id).unwrap_or_default());
+                recording.tracker = self.store.resume_history(&id).map(|h| h.end()).unwrap_or_default();
                 match self.store.load(&id) {
                     Ok(stored) => Run { data, ..stored },
-                    Err(_) => Run {
-                        name: String::new(),
-                        notes: String::new(),
-                        tags: Vec::new(),
-                        series: None,
-                        calibration: recording.calibrations.get(&data.gain).cloned(),
-                        source: String::new(),
-                        started_ms: now_ms() - (data.elapsed_us / 1000) as i64,
-                        id,
-                        data,
-                    },
+                    Err(e) => {
+                        if e.kind() != io::ErrorKind::NotFound {
+                            crate::log(format_args!("Setting aside {id}: {e}"));
+                            let _ = self.store.set_aside(&id);
+                        }
+                        Run {
+                            name: String::new(),
+                            notes: String::new(),
+                            tags: Vec::new(),
+                            location: String::new(),
+                            sample: String::new(),
+                            setup: String::new(),
+                            series: None,
+                            calibration: recording.calibrations.get(&data.gain).cloned(),
+                            source: String::new(),
+                            started_ms: now_ms() - (data.elapsed_us / 1000) as i64,
+                            id,
+                            data,
+                        }
+                    }
                 }
             }
         };
         run.source = source.into();
+        if same.is_none()
+            && let Some(b) = recording.bench.take()
+            && b.id == run.id
+            && b.gain == run.data.gain
+            && run.data.preset == Preset::Real
+            && b.seconds == run.data.target
+            && b.sent.elapsed() < Duration::from_secs(8)
+        {
+            run.name = b.name;
+        }
         if let (Step::Begun, Some(s)) = (&step, &recording.series) {
             run.name = s.name.clone();
             run.series =
                 (s.total != Some(1)).then(|| Part { id: s.id.clone(), index: s.index, total: s.total });
-            // Later runs of a series keep the tags given to earlier ones.
+            // Later runs of a series keep what was filled in for earlier ones.
             let sibling = |p: &&Arc<Run>| p.series.as_ref().is_some_and(|q| q.id == s.id);
             if let Some(p) = previous.as_ref().filter(sibling) {
                 run.tags = p.tags.clone();
+                run.location = p.location.clone();
+                run.sample = p.sample.clone();
+                run.setup = p.setup.clone();
             }
         }
         let run = Arc::new(run);
@@ -179,11 +238,11 @@ impl Hub {
         let slice = recording.tracker.due(&run.data).filter(|_| run.data.accepted > 0);
         let due = recording.saved.is_none_or(|t| run.data.running && t.elapsed() >= SAVE_EVERY);
         if run.data.accepted > 0 && (due || stopped || slice.is_some() || step == Step::Begun) {
-            self.save(&run);
-            recording.saved = Some(Instant::now());
+            // After a failure the next snapshot tries again, even when the run has stopped.
+            recording.saved = self.save(&run).then(Instant::now);
         }
         // Totals first: a history must never be ahead of them.
-        if let Some(slice) = slice {
+        if let Some(slice) = slice.filter(|_| recording.saved.is_some()) {
             let result = self.store.append_history(&run.id, &slice);
             if result.is_ok() {
                 recording.tracker.advance(&slice);
@@ -211,6 +270,32 @@ impl Hub {
         self.live.send_modify(|l| l.series = recording.series.clone());
     }
 
+    // Compare and start under the snapshot lock so a stale tab cannot replace another run.
+    pub fn bench_start(&self, previous: &str, name: &str, gain: u32, seconds: u32) -> io::Result<()> {
+        let mut recording = self.recording.lock().unwrap();
+        let run = self.current().ok_or(io::ErrorKind::NotConnected)?;
+        if previous != run.id
+            || run.data.running
+            || recording.series.is_some()
+            || self.live.borrow().link != Link::Receiving
+            || recording.bench.as_ref().is_some_and(|b| b.sent.elapsed() < Duration::from_secs(8))
+        {
+            return Err(io::Error::new(
+                io::ErrorKind::ResourceBusy,
+                "Detector changed or busy. Check the current run.",
+            ));
+        }
+        self.command(&format!("start {gain} real {seconds}"))?;
+        recording.bench = Some(PendingBench {
+            id: format!("{:08x}-{}", run.data.boot, run.data.run.wrapping_add(1)),
+            name: name.chars().take(100).collect(),
+            gain,
+            seconds,
+            sent: Instant::now(),
+        });
+        Ok(())
+    }
+
     pub fn start(
         &self,
         name: &str,
@@ -220,6 +305,7 @@ impl Hub {
         total: Option<u32>,
     ) -> io::Result<()> {
         let mut recording = self.recording.lock().unwrap();
+        recording.bench = None;
         let previous = self.current().map(|r| r.id.clone());
         let name = name.trim().chars().take(100).collect();
         let mut series = Series::new(format!("{:x}", now_ms()), name, gain, preset, target, total, previous);
@@ -233,6 +319,7 @@ impl Hub {
     /// Also ends a series that is waiting for a disconnected detector.
     pub fn stop(&self) -> io::Result<()> {
         let mut recording = self.recording.lock().unwrap();
+        recording.bench = None;
         let waiting = recording.series.take().is_some();
         self.share_series(&recording);
         self.command("stop").or_else(|e| if waiting { Ok(()) } else { Err(e) })
@@ -248,8 +335,8 @@ impl Hub {
 
     pub fn history(&self, id: &str, ranges: &[RangeInclusive<u16>], limit: usize) -> io::Result<Vec<Point>> {
         // Slices first, so the totals read next always include them.
-        let slices = self.store.history(id)?;
-        Ok(history::points(slices, &*self.find(id)?, ranges, limit))
+        let history = self.store.history(id)?;
+        Ok(history::points(&history, &*self.find(id)?, ranges, limit))
     }
 
     pub fn save_current(&self) {
@@ -262,6 +349,27 @@ impl Hub {
     pub fn label(&self, id: &str, labels: Labels) -> io::Result<()> {
         let _guard = self.recording.lock().unwrap();
         self.change(id, |run| labels.apply(run))
+    }
+
+    pub fn bench(&self) -> io::Result<Records> {
+        self.journal.lock().unwrap().list()
+    }
+
+    /// Returns whether the record is new.
+    pub fn log_bench(&self, record: Value) -> io::Result<bool> {
+        let journal = self.journal.lock().unwrap();
+        let new = journal.add(record)?;
+        if new {
+            self.live.send_modify(|l| l.bench += 1);
+        }
+        Ok(new)
+    }
+
+    pub fn remove_bench(&self, id: &str) -> io::Result<()> {
+        let journal = self.journal.lock().unwrap();
+        journal.remove(id)?;
+        self.live.send_modify(|l| l.bench += 1);
+        Ok(())
     }
 
     pub fn set_peaks(&self, list: Vec<Peak>) -> io::Result<()> {
@@ -328,7 +436,38 @@ impl Hub {
         if self.current().is_some_and(|r| r.id == id) {
             return Err(io::ErrorKind::ResourceBusy.into());
         }
-        self.store.delete(id)
+        self.store.delete(id)?;
+        self.files.remove_all(id)
+    }
+
+    pub fn files(&self, run: &str) -> io::Result<Vec<Attached>> {
+        self.store.path(run)?; // rejects ids that are not file names
+        self.files.list(run)
+    }
+
+    pub fn attach(&self, run: &str, name: &str, contents: &[u8]) -> io::Result<()> {
+        self.find(run)?;
+        let received = self.files.receive(now_ms(), contents)?;
+        // Writing a large file must not hold up the detector, but the run could be deleted meanwhile.
+        let _guard = self.recording.lock().unwrap();
+        let result = self.find(run).and_then(|_| self.files.attach(run, now_ms(), name, &received));
+        match result {
+            Ok(()) => self.live.send_modify(|l| l.files += 1),
+            Err(_) => drop(std::fs::remove_file(&received)),
+        }
+        result
+    }
+
+    pub fn attached(&self, run: &str, id: &str) -> io::Result<Vec<u8>> {
+        self.store.path(run)?;
+        std::fs::read(self.files.path(run, id)?)
+    }
+
+    pub fn detach(&self, run: &str, id: &str) -> io::Result<()> {
+        self.store.path(run)?;
+        std::fs::remove_file(self.files.path(run, id)?)?;
+        self.live.send_modify(|l| l.files += 1);
+        Ok(())
     }
 
     fn command(&self, text: &str) -> io::Result<()> {
@@ -356,7 +495,7 @@ pub mod tests {
             static NEXT: AtomicU32 = AtomicU32::new(0);
             let n = NEXT.fetch_add(1, Ordering::Relaxed);
             let dir = std::env::temp_dir().join(format!("radon-host-{}-{n}", std::process::id()));
-            Self(Arc::new(Hub::new(Store::open(dir.clone()).unwrap())), dir)
+            Self(Arc::new(Hub::new(Store::open(dir.clone()).unwrap()).unwrap()), dir)
         }
     }
     impl Drop for Fixture {
@@ -379,7 +518,7 @@ pub mod tests {
             }
         }
         let id = "00000009-1";
-        assert_eq!(f.0.store.history(id).unwrap().len(), 5);
+        assert_eq!(f.0.store.history(id).unwrap().slices.len(), 5);
         let check = |hub: &Hub, limit, expected| {
             let points = hub.history(id, &[480..=500, 501..=600], limit).unwrap();
             assert_eq!(points.len(), expected);
@@ -396,14 +535,86 @@ pub mod tests {
         let path = f.1.join(format!("{id}.history"));
         let bytes = std::fs::read(&path).unwrap();
         std::fs::write(&path, &bytes[..bytes.len() - 7]).unwrap();
-        let again = Hub::new(Store::open(f.1.clone()).unwrap());
+        let again = Hub::new(Store::open(f.1.clone()).unwrap()).unwrap();
         again.snapshot(snapshot(9, 1, 330, 66), "Pico");
         check(&again, 100, 5);
-        assert_eq!(again.store.history(id).unwrap().len(), 5);
+        assert_eq!(again.store.history(id).unwrap().slices.len(), 5);
 
         again.snapshot(snapshot(9, 2, 331, 1), "Pico");
         again.delete(id).unwrap();
         assert!(!path.exists());
+    }
+
+    #[test]
+    fn a_failed_save_is_tried_again() {
+        let f = Fixture::new();
+        f.0.snapshot(snapshot(9, 1, 1, 1), "Pico");
+        // A folder in the place of the temporary file makes saving fail.
+        let blocked = f.1.join("00000009-1.tmp");
+        std::fs::create_dir(&blocked).unwrap();
+        let stopped = |seq| Snapshot { running: false, ..snapshot(9, 1, seq, 60) };
+        f.0.snapshot(stopped(60), "Pico");
+        assert!(f.0.live.borrow().storage_error.is_some());
+        assert!(f.0.store.history("00000009-1").unwrap().slices.is_empty(), "never ahead of the totals");
+        std::fs::remove_dir(&blocked).unwrap();
+        f.0.snapshot(stopped(61), "Pico");
+        assert!(f.0.live.borrow().storage_error.is_none());
+        assert_eq!(f.0.store.load("00000009-1").unwrap().data.accepted, 60);
+        assert_eq!(f.0.store.history("00000009-1").unwrap().slices.len(), 1);
+    }
+
+    #[test]
+    fn a_damaged_run_is_set_aside() {
+        let f = Fixture::new();
+        std::fs::write(f.1.join("00000009-1.json"), "{\"name\":\"Cellar").unwrap();
+        f.0.snapshot(snapshot(9, 1, 1, 1), "Pico");
+        assert_eq!(f.0.store.load("00000009-1").unwrap().data.accepted, 1);
+        assert!(std::fs::read_to_string(f.1.join("00000009-1.damaged")).unwrap().contains("Cellar"));
+    }
+
+    #[test]
+    fn summaries_follow_every_change() {
+        let f = Fixture::new();
+        let names = || f.0.store.summaries().unwrap().iter().map(|r| r.name.clone()).collect::<Vec<_>>();
+        f.0.snapshot(snapshot(9, 1, 1, 1), "Pico");
+        f.0.snapshot(snapshot(9, 2, 2, 1), "Pico");
+        // Same size and nearly the same time.
+        for n in ["A", "B", "C"] {
+            f.0.label("00000009-1", name(n)).unwrap();
+            assert!(names().contains(&n.to_string()));
+        }
+        assert!(f.0.store.summaries().unwrap().iter().all(|r| r.data.bins.is_empty()));
+        assert_eq!(f.0.find("00000009-1").unwrap().data.bins.len(), 1024);
+        // Files can also change from outside.
+        let path = f.1.join("00000009-1.json");
+        let text = std::fs::read_to_string(&path).unwrap().replace("\"C\"", "\"Outside\"");
+        std::fs::write(&path, text).unwrap();
+        assert!(names().contains(&"Outside".to_string()));
+        f.0.delete("00000009-1").unwrap();
+        assert_eq!(names().len(), 1);
+    }
+
+    #[test]
+    fn a_kept_history_matches_the_file() {
+        let f = Fixture::new();
+        let id = "00000009-1";
+        for minute in 1..=3 {
+            f.0.snapshot(snapshot(9, 1, minute * 60, minute), "Pico");
+            f.0.history(id, &[], 100).unwrap();
+        }
+        let fresh = || Store::open(f.1.clone()).unwrap().history(id).unwrap();
+        assert_eq!(f.0.store.history(id).unwrap().slices, fresh().slices);
+        // Another browser may still hold the old one while it grows.
+        let held = f.0.store.history(id).unwrap();
+        f.0.snapshot(snapshot(9, 1, 240, 9), "Pico");
+        assert_eq!((held.slices.len(), f.0.store.history(id).unwrap().slices.len()), (3, 4));
+        // A shorter file is a different one.
+        let path = f.1.join(format!("{id}.history"));
+        let text = std::fs::read_to_string(&path).unwrap();
+        std::fs::write(&path, text.split_inclusive('\n').next().unwrap()).unwrap();
+        assert_eq!(f.0.store.history(id).unwrap().slices, fresh().slices);
+        std::fs::remove_file(&path).unwrap();
+        assert!(f.0.store.history(id).unwrap().slices.is_empty());
     }
 
     #[test]
@@ -418,7 +629,31 @@ pub mod tests {
     }
 
     #[test]
-    fn a_series_shares_its_name_and_tags() {
+    fn guarded_bench_run_is_exclusive_and_never_replayed() {
+        let f = Fixture::new();
+        *f.0.writer.lock().unwrap() = Some(Box::new(io::sink()));
+        let mut data = snapshot(1, 1, 1, 0);
+        data.running = true;
+        f.0.snapshot(data.clone(), "Pico");
+        let start = || f.0.bench_start("00000001-1", "test", 8, 10);
+        assert!(start().is_err());
+        data.running = false;
+        data.seq += 1;
+        f.0.snapshot(data.clone(), "Pico");
+        start().unwrap();
+        assert!(start().is_err());
+        data.run += 1;
+        data.gain = 8;
+        data.preset = Preset::Real;
+        data.target = 10;
+        f.0.snapshot(data, "Pico");
+        assert_eq!(f.0.current().unwrap().name, "test");
+        assert!(start().is_err());
+        assert!(f.0.live.borrow().series.is_none());
+    }
+
+    #[test]
+    fn a_series_shares_its_details() {
         let f = Fixture::new();
         *f.0.writer.lock().unwrap() = Some(Box::new(io::sink()));
         let timed = |run, seq, complete| Snapshot {
@@ -431,13 +666,24 @@ pub mod tests {
         f.0.snapshot(snapshot(1, 1, 1, 5), "Pico");
         f.0.start("Rock", 1, Preset::Live, 60, Some(2)).unwrap();
         f.0.snapshot(timed(2, 2, false), "Pico");
-        f.0.label("00000001-2", Labels { tags: Some(vec!["wet".into()]), ..Labels::default() }).unwrap();
+        let details = Labels {
+            tags: Some(vec!["wet".into()]),
+            location: Some(" Cellar\nnorth ".into()),
+            sample: Some("Granite".into()),
+            setup: Some("5 mm from the source".into()),
+            ..Labels::default()
+        };
+        f.0.label("00000001-2", details).unwrap();
         f.0.snapshot(timed(2, 3, true), "Pico");
         f.0.snapshot(timed(3, 4, false), "Pico");
         let run = f.0.store.load("00000001-3").unwrap();
         assert_eq!(
             (run.name.as_str(), run.tags, run.series.unwrap().index),
             ("Rock", vec!["wet".to_string()], 2)
+        );
+        assert_eq!(
+            (run.location.as_str(), run.sample.as_str(), run.setup.as_str()),
+            ("Cellar north", "Granite", "5 mm from the source")
         );
         f.0.snapshot(timed(3, 5, true), "Pico");
         assert!(f.0.live.borrow().series.is_none());
@@ -460,7 +706,7 @@ pub mod tests {
             assert!(f.0.set_peaks(bad).is_err());
         }
         f.0.set_peaks(vec![]).unwrap();
-        let again = Hub::new(Store::open(f.1.clone()).unwrap());
+        let again = Hub::new(Store::open(f.1.clone()).unwrap()).unwrap();
         assert_eq!(again.live.borrow().peaks, Some(Peaks { revision: 2, list: vec![] }));
     }
 
@@ -486,7 +732,7 @@ pub mod tests {
         f.0.calibrate("00000001-3", vec![], true).unwrap();
         assert_eq!(slope("00000001-3"), None);
 
-        let again = Hub::new(Store::open(f.1.clone()).unwrap());
+        let again = Hub::new(Store::open(f.1.clone()).unwrap()).unwrap();
         assert_eq!(again.calibrations()[&2].kev_per_channel, 12.0);
         again.forget_calibration(2).unwrap();
         assert!(again.forget_calibration(2).is_err());
@@ -544,7 +790,7 @@ pub mod tests {
         f.0.snapshot(snapshot(7, 1, 100, 50), "Pico");
         f.0.label("00000007-1", name("Overnight")).unwrap();
         let started = f.0.current().unwrap().started_ms;
-        let again = Hub::new(Store::open(f.1.clone()).unwrap());
+        let again = Hub::new(Store::open(f.1.clone()).unwrap()).unwrap();
         again.snapshot(snapshot(7, 1, 900, 400), "Pico");
         let run = again.store.list().unwrap().remove(0);
         assert_eq!((run.name.as_str(), run.started_ms), ("Overnight", started));

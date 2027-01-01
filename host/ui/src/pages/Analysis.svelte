@@ -13,10 +13,11 @@
   import { Label } from '$lib/components/ui/label'
   import * as Select from '$lib/components/ui/native-select'
   import * as ToggleGroup from '$lib/components/ui/toggle-group'
-  import { analyze, centre, compare, count, energy, MAX_PEAKS, mev, near, peakRates, title, validRegion, when, type Peak, type Run } from '$lib/core'
+  import { analyze, centre, compare, count, described, energy, MAX_PEAKS, mev, near, peakRates, title, validRegion, when, type Peak, type Run } from '$lib/core'
   import { app, read, runLink, store } from '$lib/state.svelte'
   import Calibrate from '../parts/Calibrate.svelte'
   import EditRun from '../parts/EditRun.svelte'
+  import Files from '../parts/Files.svelte'
   import { history } from '../parts/history.svelte'
   import Readings from '../parts/Readings.svelte'
   import Spectrum from '../parts/Spectrum.svelte'
@@ -110,7 +111,7 @@
         <Alert.Content>
           <Alert.Header>
             <Alert.Title>Delete this run?</Alert.Title>
-            <Alert.Description>{title(run)} has {count(run.accepted)} counts. Deleting it can't be undone.</Alert.Description>
+            <Alert.Description>{title(run)} has {count(run.accepted)} counts. Its photos and files are deleted too. This can't be undone.</Alert.Description>
           </Alert.Header>
           <Alert.Footer>
             <Alert.Cancel>Keep run</Alert.Cancel>
@@ -128,7 +129,13 @@
       {#if run.calibration}Calibrated at {run.calibration.kev_per_channel.toFixed(2)} keV per channel.{:else}Not energy calibrated.{/if}</span>
     {#each run.tags as t (t)}<Badge variant="secondary">{t}</Badge>{/each}
   </div>
+  {#if described(run).length}
+    <dl class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+      {#each described(run) as [label, text] (label)}<div class="min-w-0 break-words"><dt class="text-muted-foreground inline">{label}</dt> <dd class="inline">{text}</dd></div>{/each}
+    </dl>
+  {/if}
   {#if run.notes}<p class="mt-2 max-w-prose text-sm whitespace-pre-wrap">{run.notes}</p>{/if}
+  <Files run={run.id} class="mt-3" />
 
   <div class="mt-5 flex flex-wrap items-center gap-2">
     <Label for="reference">Compare with</Label>

@@ -15,6 +15,7 @@ pub struct Slice {
 }
 
 /// Where the stored history of a run ends.
+#[derive(Clone)]
 pub struct Tracker {
     end_us: u64,
     live_us: u64,
@@ -28,12 +29,6 @@ impl Default for Tracker {
 }
 
 impl Tracker {
-    pub fn after(slices: &[Slice]) -> Self {
-        let mut tracker = Self::default();
-        slices.iter().for_each(|s| tracker.advance(s));
-        tracker
-    }
-
     pub fn advance(&mut self, slice: &Slice) {
         self.end_us = slice.end_us;
         self.live_us = slice.live_us;
@@ -69,33 +64,62 @@ pub struct Point {
     pub ranges: Vec<u64>,
 }
 
-/// Merges neighbouring slices so that at most `limit` points remain.
-pub fn points(mut slices: Vec<Slice>, run: &Run, ranges: &[RangeInclusive<u16>], limit: usize) -> Vec<Point> {
-    // The last partial slice is not on disk. It follows from the run's totals.
-    let rest = Tracker::after(&slices).rest(&run.data);
-    let stored_us = slices.last().map_or(0, |s| s.end_us);
-    match slices.last_mut() {
-        // Too short for a meaningful rate of its own.
-        Some(last) if rest.end_us < stored_us + SLICE_US / 2 => {
-            last.end_us = last.end_us.max(rest.end_us);
-            last.live_us = last.live_us.max(rest.live_us);
-            last.counts.extend(rest.counts);
-        }
-        _ => slices.push(rest),
+/// The stored slices of a run, and how much of the file they take up.
+#[derive(Clone)]
+pub struct History {
+    pub id: String,
+    pub length: u64,
+    pub slices: Vec<Slice>,
+    end: Tracker,
+}
+
+impl History {
+    pub fn new(id: &str) -> Self {
+        Self { id: id.into(), length: 0, slices: Vec::new(), end: Tracker::default() }
     }
+
+    pub fn push(&mut self, slice: Slice) {
+        self.end.advance(&slice);
+        self.slices.push(slice);
+    }
+
+    /// Where the next slice begins.
+    pub fn end(&self) -> Tracker {
+        self.end.clone()
+    }
+}
+
+/// Merges neighbouring slices so that at most `limit` points remain.
+pub fn points(history: &History, run: &Run, ranges: &[RangeInclusive<u16>], limit: usize) -> Vec<Point> {
+    // The last partial slice is not on disk. It follows from the run's totals.
+    let mut rest = history.end.rest(&run.data);
+    let mut slices: Vec<&Slice> = history.slices.iter().collect();
+    // Too short for a meaningful rate of its own.
+    if let Some(last) = slices.pop_if(|last| rest.end_us < last.end_us + SLICE_US / 2) {
+        rest.end_us = rest.end_us.max(last.end_us);
+        rest.live_us = rest.live_us.max(last.live_us);
+        rest.counts.extend(&last.counts);
+    }
+    slices.push(&rest);
     let (mut start_us, mut live_before) = (0, 0);
     let size = slices.len().div_ceil(limit.max(1)).max(1);
-    let merge = |group: &[Slice]| {
+    let merge = |group: &[&Slice]| {
         let last = group.last().expect("chunks are never empty");
-        let counts = || group.iter().flat_map(|s| &s.counts);
+        let (mut total, mut bins) = (0, [0u64; CHANNELS]);
+        for &(channel, n) in group.iter().flat_map(|s| &s.counts) {
+            total += u64::from(n);
+            if let Some(bin) = bins.get_mut(usize::from(channel)) {
+                *bin += u64::from(n);
+            }
+        }
         let point = Point {
             start_us,
             end_us: last.end_us,
             live_us: last.live_us.saturating_sub(live_before),
-            total: counts().map(|c| u64::from(c.1)).sum(),
+            total,
             ranges: ranges
                 .iter()
-                .map(|r| counts().filter(|c| r.contains(&c.0)).map(|c| u64::from(c.1)).sum())
+                .map(|r| bins.iter().take(usize::from(*r.end()) + 1).skip(usize::from(*r.start())).sum())
                 .collect(),
         };
         (start_us, live_before) = (last.end_us, last.live_us);
