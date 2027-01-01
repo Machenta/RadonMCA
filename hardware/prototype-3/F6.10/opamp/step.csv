@@ -1,0 +1,5 @@
+revision,stage,peak_uV,residual_after_150us_uV
+OPA322,1,100.6,1.13
+OPA322,2,60.87,0.65
+OPA320,1,100.85,1.12
+OPA320,2,60.83,0.94

@@ -1,0 +1,6 @@
+A19.4 MCA-F_Cu.gbr same-net air gaps under 0.25 mm (area>0.03): 0
+A19.4 MCA-B_Cu.gbr same-net air gaps under 0.25 mm (area>0.03): 0
+F6.10 MCA-F_Cu.gbr same-net air gaps under 0.25 mm (area>0.03): 0
+F6.10 MCA-B_Cu.gbr same-net air gaps under 0.25 mm (area>0.03): 0
+C3.2 Carrier-F_Cu.gbr same-net air gaps under 0.25 mm (area>0.03): 0
+C3.2 Carrier-B_Cu.gbr same-net air gaps under 0.25 mm (area>0.03): 0

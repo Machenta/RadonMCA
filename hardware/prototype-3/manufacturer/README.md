@@ -1,0 +1,35 @@
+# Manufacturer review • 30 December 2026
+
+Scope covers A19.3 H, F6.6 Full Active and the C3.1 dummy carrier. The boards use low voltage only. **Hold the combined order for the F6.6 reference decision.** No fabrication data changed. The electrical checks found no wiring defect. They cannot establish gain accuracy or detector suitability.
+
+## Findings that affect the design
+
+1. **F6.6 U1 and U2 pin 3.** [Microchip MCP6S21 §6.1](https://ww1.microchip.com/downloads/en/DeviceDoc/21117B.pdf) recommends a reference source impedance of 0.1 Ω or less for gain accuracy. U3A and U4A sense MID and MID2 through 10 kΩ, with local 220 nF feedback and 1 Ω output isolation. The slow feedback corrects DC drop. Above its effective range the isolation resistor becomes visible until the capacitor bank takes over. The [ngspice results](reference.txt) show a substantial departure. This is a source impedance test. It does not predict the percentage gain error or imply oscillation.
+
+| PGA | Nominal bank plus 100 nF | Peak impedance | Sampled frequencies above 0.1 Ω | At 10 kHz |
+|---|---|---|---|---|
+| U1 | 88 µF | 1.006 Ω at 372 Hz | 7.24 Hz to 18.6 kHz | 0.185 Ω |
+| U2 | 44 µF | 1.006 Ω at 537 Hz | 7.24 Hz to 37.2 kHz | 0.368 Ω |
+
+The [test](reference.py) uses the local TI OPA316 Rev B single-channel model at 25 °C as a proxy for each OPA2316 channel. It verifies the operating point near 1.655 V, then applies normalized AC current at the unloaded reference node. Ideal rails, component values and interconnect omit capacitor ESR, ESL, trace resistance, package coupling and actual PGA current. Half-capacitance stress extends the upper crossings to 37 and 74 kHz. The high-frequency results are optimistic. The sweep limits are engineering checks, not manufacturer-specified acceptance frequencies.
+
+**Before ordering**, evaluate a compensated buffer against the same sweep with realistic capacitor and interconnect models. Check phase margin, startup, load steps and pulse-height differences at all intended gains, including both stages at high gain. Preserve R12/R15 isolation until stability has been demonstrated. Do not short those resistors as a quick fix. If retaining this revision for characterization, explicitly accept the deviation and measure reference movement at the PGA pins and calibrated gain versus pulse width and repetition rate. TP4 alone cannot verify MID2.
+
+2. **F6.6 U6 REF5025ID.** [TI REF50 §9.4.1.1](https://www.ti.com/lit/ds/symlink/ref50.pdf) recommends 1 µF on NR to ground and a parallel 1 µF high-frequency output capacitor. Pin 5 is isolated. The fit table's NC means left open here. Pins 1 and 8 are DNC. C12 is 4.7 µF on RAW, and C11 is 10 µF with R13 providing nominal 1 Ω series resistance. The reference feeds a divider, so switching-load guidance has lower priority. Provide local footprints when revising the buffer and verify startup and noise. TI's example SNR improvement cannot be applied directly to this board.
+
+3. **A19.3 detector loading.** The [existing leakage study](../README.md) shows clipping at 5 µA in H configuration. Confirm detector dark current at working bias and temperature before committing a sensor. Retain the alternate R21/R22 pair for bench work. The high-impedance SUM net totals 31.09 mm across all branches with no vias. Unpopulated options still add copper. The guard and C9 need clean assembly and a measured noise and leakage check. Shorten unused branches if respinning. TI gives no specific allowable total length.
+
+## Checks passed and residual uncertainty
+
+* [KiCad and archive results](copper.txt) include ERC, all-track DRC, schematic parity and unconnected pads. Both main-board ZIPs were read back as copper and drilled holes against freshly exported schematic nets. Gerbonara warned about the position of G90 in the KiCad drill files but parsed both sets. Confirm the fab drill preview and require electrical test. C3.1 received KiCad and pin checks only in this pass.
+* [Physical pad checks](checks.txt) cover fitted ICs, diodes, headers, BNC shell and centre, SPI mapping, AFE selector and carrier polarity. Both fit lists match PCB values, footprints and pin nets. Board purchase references match 61 AFE placements plus deferred JP4 and 81 MCA placements. This checks coverage, not the complete ordering code of every passive. No approval for Lite, reset or external charge options.
+* [TI OPA2316 §10](https://www.ti.com/lit/ds/symlink/opa316.pdf) and Microchip §6.3.1 support local 100 nF ceramic supply bypass. Each VDD pad has a direct top trace to its capacitor and the return a direct trace to a ground via. AFE C7/C8 sit 2.364 mm away, MCA C5/C6/C7/C17 sit 2.298 mm away by pad centres. Both PGAs meet 2.5 mm. No blanket 10 nF addition indicated. This does not measure plane impedance or crosstalk.
+* [LM78L05](https://www.ti.com/lit/ds/symlink/lm78l.pdf) AFE U1 pads are OUT, GND, IN. C1 is 470 nF and C2/C3 are 100 nF and 4.7 µF. Verify effective C1 at 15 V against the 330 nF application value. Purchase list specifies /LFT4, fit notes /NOPB. Both are LP, with different packing. Check lead forming on the wide 2.54 mm pattern.
+* [MCP1702 §5](https://ww1.microchip.com/downloads/en/DeviceDoc/22008E.pdf) MCA U5 pads are GND, IN, OUT. C16 is 4.7 µF and C4 is 10 µF. R20 alone is 10 Ω, near the source impedance guidance. Include diode and supply lead effects in a startup and load-step test at RAW and VDD.
+* [TI TL431 LP top view](https://www.ti.com/lit/ds/symlink/tl431.pdf) matches AFE U2 and MCA U8 with flat edge down, REF, anode, cathode from left to right. The local pads read 3, 2, 1 in that direction. AFE [DC screen](../bias.csv) gives 1.127 mA minimum under stated assumptions. Check U8 DUMP and KSH stability with R31 and C24 and clamp recovery under overload. DC calculations cannot prove stability.
+* Nominal plated holes match the [JST PH](https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf) 0.75 mm, [XH](https://www.jst.com/wp-content/uploads/2025/06/eXH.pdf) two-position without boss 1.00 mm and [VH](https://www.jst.com/wp-content/uploads/2021/08/eVH.pdf) 1.70 mm patterns. Request finished XH 0.95–1.05 mm, VH 1.65–1.75 mm and PH 0.75–0.80 mm per project preference. Both [Würth J7](https://www.we-online.com/components/products/datasheet/60712002241502.pdf) patterns have a 1.37 mm centre and four 1.91 mm grounds on a 4.78 mm square. Confirm finished tolerances, plug clearance and first fit.
+* Use the [wiring procedure](../WIRING.md) and bare-board continuity sheets before assembly. Check PH pin 1 to 1 and 2 to 2 on the actual cable. Neither detector terminal is ground. Keep the live die off C3.1 until the attachment process is established. Use a dummy first. Check ADC swing and power sequencing before connecting the Pico.
+
+## Reproduction
+
+Run `bash rerun.sh /absolute/path/to/opa316.lib` here with KiCad 9 libraries, pcbnew, Gerbonara, Shapely and ngspice. The model path defaults to the existing F6.3 build cache. Tests run on temporary copies. A successful exit checks execution and connectivity. Inspect the impedance numbers separately, since this audit deliberately records the current deviation.

@@ -1,0 +1,32 @@
+﻿Section,MPN or material,Buy,Description,A19.3,F6.7,C3.1,Unit € net,Line € net,Evidence,Notes,Source
+Boards,RNCS1206BKE1K00,10,1k Ω 0.1% 1206,,R21,,0.12,1.2,Prior Check stock,"Exact catalogue listing found. Stock for this quantity unverified. German catalogue price, check minimum.",https://www.mouser.at/de/ProductDetail/SEI-Stackpole/RNCS1206BKE1K00?qs=FESYatJ8odJ2UucdJwJdOA%3D%3D
+Boards,C1210C105K3RACTU,3,1uF 1210 X7R,,C24 C28 C29,,0.44026826812788317,1.32,Check price,"C24 plus C28 and C29. Prior estimate only, confirm Portugal stock and tier.",https://www.mouser.in/en/ProductDetail/KEMET/C1210C105K3RACTU?qs=fupkc3fsa%2FlJqf0vA3tj6w%3D%3D
+Boards,OPA2316IDR,3,OPA2316ID,U3 U4,,,1.639037182729231,4.92,Check tier,Two for A19.3 plus one spare. Verify price for three.,https://www.mouser.com/en/c/semiconductors/amplifier-ics/operational-amplifiers-op-amps/?series=OPA2316
+Boards,60712002241502,2,Würth WR-BNC vertical 50 Ω,J7,J7,,7.75,15.5,Check quote,4.78 mm square. Verify seating and plug access.,https://eu.mouser.com/en/ProductDetail/Wurth-Elektronik/60712002241502?qs=NeOn4crkEuuvoJ60oQHxdQ%3D%3D
+Boards,CL31B104KBCNNNC,100,100nF X7R ≥25V 1206,C2 C5 C7 C8,C10 C17 C22 C23 C5 C6 C7,,0.042,4.20,Check tier,Mouser Belgium 100 tier.,https://www.mouser.be/en/ProductDetail/Samsung-Electro-Mechanics/CL31B104KBCNNNC?qs=349EhDEZ59oHABbyGq1iKA%3D%3D
+Boards,CL31B105KAHNNNE,50,1uF X7R ≥25V 1206,C4 C13,,,0.089,4.45,Check tier,Prior price allowance. Verify Portuguese 50 tier. Reserve one for monitor.,https://www.mouser.com/en/ProductDetail/Samsung-Electro-Mechanics/CL31B105KAHNNNE?qs=349EhDEZ59p5FHnPIxx1UQ%3D%3D
+Detector,SLCD-61N5,1,External photodiode,,,DUT,16.1,16.1,Hold process,One die. Indexed €16.10. Verify bonding first.,https://eu.mouser.com/en/ProductDetail/Advanced-Photonix/SLCD-61N5?qs=tlsG%2FOw5FFi0Js323tyj%2FA%3D%3D
+Boards,1206N3R3C202CT,3,3.3 pF 1206 ±0.25 pF C0G,C9,,,0.34,1.02,Check quote,Select one and keep two spares,https://hu.mouser.com/en/ProductDetail/Walsin/1206N3R3C202CT?qs=ZrPdAQfJ6DOtW2EoFWNpxA%3D%3D
+Boards,RC1206JR-070RL,3,0 Ω link 1206,JP4,,,0.15,0.45,Check quote,Install only after checks,
+Boards,SS14-E3/61T,3,40 V Schottky SMA,D3,,,0.35,1.05,Check quote,,https://www.vishay.com/docs/88746/ss12.pdf
+Boards,RC1206FR-07390KL,3,390 kΩ R21 1% 1206,,,,0.1,0.3,Check quote,Contingency pair only. Replace both H parts together.,
+Boards,RC1206FR-07274RL,3,274 Ω R22 1% 1206,,,,0.1,0.3,Check quote,Contingency pair only. Replace both H parts together.,
+Bench,Tinned braid and grounded rear shield,1,Shield materials,,,,5.53,5.53,Allowance,Insulate both ends. Terminate braid at AFE ground only.,
+Bench,5 × 7 cm prototype board,2,Satkit • 2.54 mm single-sided perfboard,,,,0.47,0.94,Check Satkit,Monitor and dummy fixture. €1.16 gross for two.,https://satkit.pt/placa-de-baquelite-para-prototipos-5x7cm-verde-para
+Bench,40 AWG enamelled wire,1,40 AWG enamelled wire,,,X1 X2,5,5,Allowance,Reuse if suitable. Zero assumes owned.,
+Bench,Insulating adhesive for mounts and stakes,1,Insulating adhesive for mounts and stakes,,,Mount Anchor,7,7,Allowance,Reuse if suitable. Zero assumes owned.,
+Bench,M2 insulating feet and carrier fixings,1,M2 insulating feet and carrier fixings,,,Hardware,4,4,Allowance,Reuse if suitable. Zero assumes owned.,
+Bench,PCB supports and cable clamp,1,PCB supports and cable clamp,,,,3,3,Allowance,Reuse if suitable. Zero assumes owned.,
+Bench,"A19.3 to F6.7, SPI, ADC and ground jumpers",1,"A19.3 to F6.7, SPI, ADC and ground jumpers",,,,0,0,Allowance,Reuse if suitable. Zero assumes owned.,
+Fabrication,A19.3 four layer,5,5 bare PCBs per design,,,,3,15,Allowance,"Planning allowance, confirm DFM and panel charges",
+Fabrication,F6.7 four layer,5,5 bare PCBs per design,,,,3,15,Allowance,"Planning allowance, confirm DFM and panel charges",
+Fabrication,C3.1 ENIG two layer,5,5 bare PCBs per design,,,,1.6,8.0,Allowance,"Planning allowance, confirm DFM and panel charges",
+Delivery,Fabricator freight,1,Combined shipment,,,,6,6,Allowance,,
+Delivery,Parts delivery,1,Assume eligible free shipping,,,,0,0,Allowance,Add second supplier freight if needed,
+Boards,OPA2320AIDR,2,Dual SOIC-8 • MCA only,,U3 U4,,3.57,7.14,EU indexed • check cart,Keep OPA2316IDR for A19.3.,https://eu.mouser.com/en/ProductDetail/Texas-Instruments/OPA2320AIDR?qs=tTIQDc3uNmVIif8mgpifPg%3D%3D
+Boards,GRM32ER61A107ME20L,10,100 µF 10 V X5R 1210,,C14 C15 C19 C20 C30 C31 C8 C9,,0.959,9.59,EU indexed • check cart,8 fitted + 2 spares. Check effective capacitance at 1.65 V.,https://eu.mouser.com/en/c/passive-components/capacitors/ceramic-capacitors/mlccs-multilayer-ceramic-capacitors/?capacitance=100+uF&voltage+rating+dc=10+VDC
+Boards,WSL1206R0330FEA,2,33 mΩ 1206 1%,,R12 R15,,0.559,1.12,EU indexed • check cart,R12 and R15 only. Preserve 1 Ω on R13.,https://eu.mouser.com/en/ProductDetail/Vishay-Dale/WSL1206R0330FEA?qs=sGAEpiMZZMvdGkrng054t4Z%2FIy2lRahIXoVzisWq7c8%3D
+Inventory,CL31B106KAHNNNE,20,10 µF 25 V X7R 1206,,,,0.152,3.04,Check tier,General stock only. Mouser Europe 10 tier. Retain the specified PCB capacitors.,https://eu.mouser.com/en/ProductDetail/Samsung-Electro-Mechanics/CL31B106KAHNNNE?qs=349EhDEZ59r5EZhnLOTsYA%3D%3D
+Inventory,C1206C103K5RACTU,20,10 nF 50 V X7R 1206,,,,0.107,2.14,Check tier,General stock only. Mouser Europe 10 tier. Retain the specified PCB capacitors.,https://eu.mouser.com/en/ProductDetail/KEMET/C1206C103K5RACTU?qs=SqWQE2lyfUm%2FIck9Rvog%252Bg%3D%3D
+Inventory,Satkit 680,1,680 resistors • 34 values • 1206 1%,,,,4.50,4.50,Hold • separate Satkit,"Satkit €5.54 incl VAT. Keep rated board parts. Kit lacks 220 Ω, 470 Ω, 2.2 kΩ and 47 kΩ.",https://satkit.pt/pack-de-resistencias-smd1206-680-unidades-em-34-valores-de
+Bench,Black heat-shrink 3 mm,2,Satkit • metres,,,,0.235,0.47,Check Satkit,Two metres at €0.29 per metre gross.,https://satkit.pt/tubo-termorretratil-preto-3mm-por-metro-para-eletronica-e

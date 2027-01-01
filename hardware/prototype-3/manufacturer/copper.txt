@@ -1,0 +1,21 @@
+A19.3
+Found 0 violations
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Fabrication ZIP SHA256 96feb725564969def408d55177e4405563bb626bb98c20b5528db785c3ef6647
+154 unique pins, 157 physical pads, 32 nets including isolated pins
+Opens: [] Shorts: [] Copper groups without pads: 0
+F6.6
+Found 0 violations
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Fabrication ZIP SHA256 0b7834ca0f34cb06751bbe44f3244e3a8c566503bb55f84d3f2e98b3e86c4b10
+216 unique pins, 219 physical pads, 44 nets including isolated pins
+Opens: [] Shorts: [] Copper groups without pads: 0
+slcd-c3.1
+Found 0 violations
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues

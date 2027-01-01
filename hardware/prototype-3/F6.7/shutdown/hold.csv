@@ -1,0 +1,6 @@
+case,effective_uF,max_mA,trip_V,RAW_at_150ms_V,ms_before_RAW_3.7V,screen
+typical,22000,15,4.38,4.124,771.93,PASS
+low_trip,17600,25,4.25,3.7805,206.68,PASS
+high_trip,17600,25,4.5,4.0305,382.68,PASS
+under_sized,3760,25,4.25,2.991,43.37,FAIL
+overload,17600,45,4.25,3.4049,34.59,FAIL
