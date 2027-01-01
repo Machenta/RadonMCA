@@ -90,9 +90,6 @@
     <QtUic Include="forms\acquisitionsettingswindow.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtUic Include="forms\AnalysisWindow.ui">
-      <Filter>Form Files</Filter>
-    </QtUic>
   </ItemGroup>
   <ItemGroup>
     <QtRcc Include="resources\MainWindow.qrc">

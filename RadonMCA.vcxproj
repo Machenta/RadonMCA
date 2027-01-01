@@ -107,6 +107,9 @@
     <ClCompile Include="src\devicesettings.cpp" />
     <ClCompile Include="src\IntegerAxis.cpp" />
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\Spectrum.cpp" />
+    <ClInclude Include="include\Spectrum.h" />
+    <ClInclude Include="include\SpectrumPlot.h" />
     <ClCompile Include="src\MainWindow.cpp" />
     <ClCompile Include="src\Metrics.cpp" />
     <ClCompile Include="src\Model.cpp" />
@@ -114,7 +117,6 @@
   </ItemGroup>
   <ItemGroup>
     <QtUic Include="forms\acquisitionsettingswindow.ui" />
-    <QtUic Include="forms\AnalysisWindow.ui" />
     <QtUic Include="forms\MainWindow.ui" />
   </ItemGroup>
   <ItemGroup>

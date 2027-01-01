@@ -15,16 +15,10 @@
 #include "acquisitionsettingswindow.h"
 #include <vector>
 #include <map>
-#include <QtCharts/QChart>
-#include <QtCharts/QChartView>
-#include <QtCharts/QScatterSeries>
-#include <QtCharts/QLineSeries>
-#include <QtCharts/QValueAxis>
-#include <QElapsedTimer>
-#include <QAreaSeries>
-#include <QGraphicsRectItem>
-#include <limits.h>
+#include "Spectrum.h"
+class SpectrumPlot;
 #include "AnalysisWindow.h"
+#include <QFileDialog>
 
 
 class MainWindow : public QMainWindow
@@ -53,54 +47,16 @@ class MainWindow : public QMainWindow
         std::map <int, int> ADC_Reading_map; //values from ADC which are to be used for the plot
         QVector<int> plot_vals; //values from ADC which are to be used for the plot
         QElapsedTimer timer;
-        QChart* chart;
- 
-        QList<QAreaSeries*> coloredRegions1;
-        QAreaSeries* areaSeries1;
-
-        QList<QAreaSeries*> coloredRegions2;
-        QAreaSeries* areaSeries2;
-
-        QLineSeries* series;
-        QLineSeries* cursorLine;
-        QLinearGradient gradient;
-        QChartView *chartView;
-        QVBoxLayout *layout;
-        QWidget *PlotWidget;
+        Spectrum display;
+        SpectrumPlot *plot;
         QThread* metrics_thread;
-        QVector<QPointF> blankPlotPoints;
-        QValueAxis* axisX;
-        QValueAxis* axisY;
-        int plotMin;
-        int plotMax;
-        QString plotMinStr;
-        QString plotMaxStr;
-        QString cursorStr;
-        int cursorChannel;
-        int cursorYval;
-        int threshold;
-        int modifiedYValue;
         int refresh_ms;
 
 
         bool acquisitionPaused;
         QString serialPortStatus;
         QString acquisitionStatus;
-        bool peak1_lower_OK;
-        bool peak1_upper_OK;
-        bool peak2_lower_OK;
-        bool peak2_upper_OK;
         bool deviceSetup;
-        qint64 lowerValue1;
-        qint64 upperValue1;
-        qint64 lowerValue2;
-        qint64 upperValue2;
-        QColor region1Color;
-        QColor region2Color;
-
-
-
-
 
     private slots:
     
@@ -111,15 +67,11 @@ class MainWindow : public QMainWindow
 
         //other functions
         void refreshPlot();
-        void setupPlot();
         void updateMetricsTable();
         void updatePlotMetrics();
         void getCopySettings();
         void getDefaultAcquisitionSettings();
-        void updateColoredRegion(qreal a, qreal b, QColor color, QList<QAreaSeries*>& regionsList, QAreaSeries*& areaSeriesToUpdate);
         void getRegionBounds();
-        void removeColoredRegion(QList<QAreaSeries*>& coloredRegions, QAreaSeries*& areaSeries);
-        double countsWithBackgroundRemoval(int xLower, int xUpper);
         void launchAnalysisWindow();
 
         

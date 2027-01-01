@@ -1,5 +1,6 @@
 #include "MainWindow.h"
-#include <QLogValueAxis>
+#include "SpectrumPlot.h"
+#include <QIntValidator>
 
 
 
@@ -13,13 +14,8 @@ MainWindow::MainWindow(QThread* metrics_thread, QMutex* savefile_mutex, QMutex* 
     : QMainWindow(parent), metrics_thread(metrics_thread), savefile_mutex(savefile_mutex), settings_mutex(settings_mutex),
     ui (new Ui::MainWindowClass),
     settings (new DeviceSettings(this))
-	,chart (new QChart)
-	,series (new QLineSeries)
-	,chartView (new QChartView(chart))
-	,PlotWidget (findChild<QWidget*>("PlotdrawWidget"))
-	,layout (new QVBoxLayout())
 	,metrics (new Metrics())
-	,data_timer( new PausableTimer(this))
+	,data_timer(this)
 	,acquisitionSettingsWindow(new AcquisitionSettingsWindow(this))
 	//,analysisWindow(new AnalysisWindow(this))
 	,data_mutex(new QMutex())
@@ -29,14 +25,38 @@ MainWindow::MainWindow(QThread* metrics_thread, QMutex* savefile_mutex, QMutex* 
 {
 	acquisitionPaused = false;
     ui->setupUi(this);
-	ui->acquisition_status->setAutoFillBackground(true);
-	ui->acquisition_status_label->setAutoFillBackground(true);
-	//ui->PlotdrawWidget = new QWidget(this);
-	layout -> addWidget(chartView);
-	plot_vals.resize(1024);
-	for (int i = 0; i < 1024; i++) {
-		series->append(i, i);
-	}
+    resize(980,710);
+    ui->mainToolBar->hide();
+    ui->ToolbarWidget->setFixedHeight(42);
+    ui->horizontalLayout_2->setContentsMargins(0,0,0,0);
+    ui->gridLayout->setSizeConstraint(QLayout::SetDefaultConstraint);
+    auto closeButton = new QPushButton("Close");
+    ui->horizontalLayout->addWidget(closeButton);
+    connect(closeButton,&QPushButton::clicked,this,&QWidget::close);
+    ui->statusBar->hide();
+    ui->gridLayout->setContentsMargins(15,8,15,15);
+    ui->gridLayout->setSpacing(10);
+    ui->gridLayout->setRowStretch(1,1);
+    ui->acquisitionMetrics->setVerticalSpacing(6);
+    ui->peak1_label->setStyleSheet("color:#ffc06a;font-weight:bold");
+    ui->peak2_label->setStyleSheet("color:#bc9cff;font-weight:bold");
+    ui->acquisition_status->setStyleSheet("color:#5ce6b8;font-weight:bold");
+    ui->acquisition_status_label->setText("Status");
+    ui->n_acquisitions_label->setText("Runs");
+    ui->current_acquisition_label->setText("Current run");
+    ui->n_channel_label->setText("Channels");
+    ui->lin_log_button->setText("Log scale");
+    ui->lin_log_button->setCheckable(true);
+    for (auto edit : ui->centralWidget->findChildren<QLineEdit*>()) {
+        edit->setMaximumWidth(92);
+        edit->setValidator(new QIntValidator(0,edit==ui->plot_max_entry?1024:1023,edit));
+    }
+    plot_vals.fill(0,1024);
+    plot = new SpectrumPlot(display);
+    auto layout = new QVBoxLayout(ui->PlotdrawWidget);
+    layout->setContentsMargins(0,0,0,0);
+    layout->addWidget(plot);
+    getRegionBounds();
 
 	refresh_ms = 100;
 	//"Not Started", "Running", "Paused", "Stopped"
@@ -70,38 +90,16 @@ MainWindow::MainWindow(QThread* metrics_thread, QMutex* savefile_mutex, QMutex* 
 	//connect the settings dialog button "Apply" button to propagate the changes to the model class
 	connect(settings->getApplyButton(), &QPushButton::clicked, this, &MainWindow::getCopySettings);
 
-	//initializing the map with the proper number of ADC channels
-	for (int i = 0; i < 1024; i++) {
-		//ADC_Reading_map[i] = 1;
-		plot_vals[i]= 0;
-	}
-
-	//initializing the series for the first time
-	for (int i = 0; i < 1024; i++) {
-		series->replace(i,i, plot_vals[i]);
-	}
-	setupPlot();
-	getDefaultAcquisitionSettings();
-	deviceSetup = false;
-	updateMetricsTable();
-	blankPlotPoints.resize(1024);
-	for (int i = 0; i < 1024; i++) {
-		blankPlotPoints[i] = QPointF(i, 0);
-	}
-
-	coloredRegions1 = QList<QAreaSeries*>();
-	areaSeries1 = new QAreaSeries();
-	coloredRegions2 = QList<QAreaSeries*>();
-	areaSeries2 = new QAreaSeries();
-	QPointer<QAreaSeries> coloredAreaSeries = new QAreaSeries();
-	plotMin = 0;
-	plotMax = 0;
-	threshold = 0;
+    getDefaultAcquisitionSettings();
+    deviceSetup = false;
+    updateMetricsTable();
 }
 
 MainWindow::~MainWindow()
 {
-
+    delete ui;
+    delete metrics;
+    delete data_mutex;
 }
 
 /*
@@ -189,8 +187,6 @@ void MainWindow::startButtonPressed()
 			DEBUG_PRINT("Timer Started");
 			acquisitionPaused = true;
 			ui->acquisition_status->setText("Running");
-			ui->acquisition_status->setStyleSheet("QLabel { background-color: rgb(164, 227, 82); }");
-			//ui->acquisition_status_label->setStyleSheet("QLabel { background-color: rgb(164, 227, 82); }");
 			acquisitionStatus = "Running";
 			
 		}
@@ -218,8 +214,6 @@ void MainWindow::pauseButtonPressed()
 		//emit startButtonPressedSignal();
 		//DEBUG_PRINT("Timer Started");
 		ui->acquisition_status->setText("Paused");
-		ui->acquisition_status->setStyleSheet("QLabel { background-color: rgb(227, 208, 82); }");
-		//ui->acquisition_status_label->setStyleSheet("QLabel { background-color: rgb(227, 208, 82); }");
 		acquisitionStatus = "Paused";
 	}
 	return;
@@ -238,8 +232,6 @@ void MainWindow::resumeButtonPressed()
 		//m_timer.resume();
 		data_timer.resume();
 		ui->acquisition_status->setText("Running");
-		ui->acquisition_status->setStyleSheet("QLabel { background-color: rgb(164, 227, 82); }");
-		//ui->acquisition_status_label->setStyleSheet("QLabel { background-color: rgb(164, 227, 82); }");
 		//data_timer.start(1000);
 		//emit startButtonPressedSignal();
 		//DEBUG_PRINT("Timer Started");
@@ -264,8 +256,6 @@ void MainWindow::stopButtonPressed()
 				DEBUG_PRINT("Stop Button Pressed");
 				//data_timer.pause();
 				data_timer.pause();
-				ui->acquisition_status->setStyleSheet("QLabel { background-color: rgb(227, 97, 82); }");
-				//ui->acquisition_status_label->setStyleSheet("QLabel { background-color: rgb(227, 97, 82); }");
 				ui->acquisition_status->setText("Stopped");
 				ui->start_button->setText("Resume");
 				emit stopAcquisitionSignal();
@@ -278,8 +268,6 @@ void MainWindow::stopButtonPressed()
 				DEBUG_PRINT("Timer Stopped");
 				acquisitionPaused = true;
 				ui->acquisition_status->setText("Acquisition Ended");
-				ui->acquisition_status->setStyleSheet("QLabel { background-color: rgb(227, 97, 82); }");
-				//ui->acquisition_status_label->setStyleSheet("QLabel { background-color: rgb(227, 97, 82); }");
 				acquisitionStatus = "Stopped";
 			}
 		}
@@ -294,105 +282,13 @@ void MainWindow::stopButtonPressed()
 */
 void MainWindow::refreshPlot()
 {
-
-	//for (int i = 0; i < 1024; i++) {
-	//	series->replace(i, i, plot_vals[i]);
-	//}
-	QString thresholdStr = ui->threshold_entry->text();
-	threshold = thresholdStr.isEmpty() ? 0 : thresholdStr.toInt();
-	QVector<QPointF> newPoints;
-	newPoints.reserve(1024);
-
-	for (int i = 0; i < 1024; i++) {
-		modifiedYValue = i < threshold ? 0 : plot_vals[i];
-		newPoints.append(QPointF(i, modifiedYValue));
-	}
-
-	series->replace(newPoints);
-	if (plotMin >= 0 && plotMax > plotMin) {
-
-		if (threshold > plotMin && threshold < plotMax){
-			DEBUG_PRINT("Threshold is greater than plotMin");
-			auto max_iter = std::max_element(plot_vals.begin() + threshold, plot_vals.begin() + plotMax);
-			int max_value = *max_iter;
-			chart->axisY()->setRange(0, 1.1 * max_value + 20);
-		}
-
-		else {
-			DEBUG_PRINT("Threshold is less than plotMin");
-			auto max_iter = std::max_element(plot_vals.begin() + plotMin, plot_vals.begin() + plotMax);
-			int max_value = *max_iter;
-			chart->axisY()->setRange(0, 1.1 * max_value + 20);
-		}
-		
-	}
-
-	else
-	{
-		DEBUG_PRINT("Threshold is less than 0");
-		auto max_iter = std::max_element(plot_vals.begin(), plot_vals.end());
-		int max_value = *max_iter;
-		chart->axisY()->setRange(0, 1.1 * max_value + 20);
-	}
-	
-	//DEBUG_PRINT("Max Value is: " << max_value);
-
+    const int threshold = ui->threshold_entry->text().toInt();
+    for (int i=0;i<1024;++i)
+        display.bins[i] = i<threshold ? 0 : plot_vals[i];
+    updateCursorPosition();
+    getRegionBounds();
 }
 
-
-/*
-* @brief: sets up the plot for the first time when the main window is created
-* 
-* 
-*/
-void MainWindow::setupPlot()
-{
-	
-	//setting up the plot 
-	gradient.setColorAt(0, QColor(255, 0, 0));
-	gradient.setColorAt(1, QColor(0, 0, 255));
-	series->setBrush(gradient);
-	chart->addSeries(series);
-	//Set the axis labels
-	chart->createDefaultAxes();
-	chart->axisX()->setTitleText("ADC Reading");
-	chart->axisY()->setTitleText("Number of Occurences");
-
-	//set the range of the axis
-	chart->axisX()->setRange(0, 1024);
-	auto max_iter = std::max_element(plot_vals.begin(), plot_vals.end());
-	int max_value = *max_iter;
-	chart->axisY()->setRange(0, 1.3 * max_value + 20);
-
-	// Set label format for integer values
-	auto valueAxisX = qobject_cast<QValueAxis*>(chart->axisX());
-	auto valueAxisY = qobject_cast<QValueAxis*>(chart->axisY());
-	if (valueAxisX) {
-		valueAxisX->setLabelFormat("%i");
-	}
-	if (valueAxisY) {
-		valueAxisY->setLabelFormat("%i");
-	}
-
-	//drawing the map on the plot for the first time
-	ui->PlotdrawWidget->setLayout(layout);
-
-	cursorLine = new QLineSeries();
-	QPen pen(Qt::red, 1, Qt::DashLine);
-	cursorLine->setPen(pen);
-	chart->addSeries(cursorLine);
-	cursorLine->attachAxis(chart->axisX());
-	cursorLine->attachAxis(chart->axisY());
-	chart->legend()->hide();
-	//updateColoredRegion(100, 200);
-}
-
-/*
-* @brief: update the metrics table with the new calculated metrics
-* 
-* This is run whenever the data timer times out. It updates the metrics table with the new metrics
-* 
-*/
 void MainWindow::updateMetricsTable() 
 {
 
@@ -564,9 +460,9 @@ void MainWindow::onAcquisitionTimeEnd()
 void MainWindow::clearPlot()
 {
 	//reset the series that makes up the plot points
-	series->clear();
+
 	plot_vals.fill(0);
-	series->replace(blankPlotPoints);
+	refreshPlot();
 	this->metrics->time_elapsed_ms = 0;
 	this->metrics->elapsed_seconds = 0;
 	this->metrics->total_counts = 0;
@@ -608,81 +504,29 @@ void MainWindow::getDefaultAcquisitionSettings()
 
 void MainWindow::updatePlotBounds()
 {
-
-	plotMinStr = ui->plot_min_entry->text();
-	plotMaxStr = ui->plot_max_entry->text();
-
-	plotMin = plotMinStr.isEmpty() ? 0 : plotMinStr.toInt();
-	plotMax = plotMaxStr.isEmpty() ? 1024 : plotMaxStr.toInt();
-
-	if (plotMin >= 0 && plotMax <= 1024 && plotMin < plotMax)
-	{
-		chart->axisX()->setRange(plotMin, plotMax);
-	}
-
+    int first=ui->plot_min_entry->text().toInt();
+    int end=ui->plot_max_entry->text().isEmpty()?1024:ui->plot_max_entry->text().toInt();
+    if (first>=0 && first<end && end<=1024) {
+        plot->first=first;
+        plot->end=end;
+        plot->update();
+    }
 }
 
-/*
-* @brief: Updates the cursor position and the counts value on the cursor for the selected channel in the plot
-*/
 void MainWindow::updateCursorPosition()
 {
-	cursorStr = ui->channel_select_entry->text();
-	cursorChannel = cursorStr.isEmpty() ? -1 : cursorStr.toInt();
-	DEBUG_PRINT("cursorChannel = " << cursorChannel);
-	if (cursorChannel >= 0 && cursorChannel < 1024)
-	{
-		cursorLine->clear();
-		QValueAxis* valueAxisY = qobject_cast<QValueAxis*>(chart->axisY());
-		cursorLine->append(cursorChannel, valueAxisY->min());
-		cursorLine->append(cursorChannel, valueAxisY->max());
-		cursorYval = plot_vals[cursorChannel];
-		ui->channel_select_counts->setText(QString::number(cursorYval));
-	}
-	else
-	{
-		cursorLine->clear();
-	}
+    const auto text=ui->channel_select_entry->text();
+    plot->cursorChannel=text.isEmpty()?-1:text.toInt();
+    ui->channel_select_counts->setText(plot->cursorChannel<0 ? "—" : QString::number(plot_vals.value(plot->cursorChannel)));
+    plot->update();
 }
 
 void MainWindow::toggleLinLog()
 {
-	QAbstractAxis* currentYAxis = chart->axisY();
-	QAbstractSeries* currentSeries = chart->series().first();
-
-
-	if (qobject_cast<QValueAxis*>(currentYAxis)) {
-		// If the current Y-axis is linear, replace it with a logarithmic axis
-		chart->removeAxis(currentYAxis);
-		QLogValueAxis* logYAxis = new QLogValueAxis();
-		logYAxis->setTitleText("Log(Number of Occurrences)");
-		chart->addAxis(logYAxis, Qt::AlignLeft);
-		currentSeries->attachAxis(logYAxis);
-		delete currentYAxis;
-
-	}
-	else if (qobject_cast<QLogValueAxis*>(currentYAxis)) {
-		// If the current Y-axis is logarithmic, replace it with a linear axis
-		chart->removeAxis(currentYAxis);
-		QValueAxis* linYAxis = new QValueAxis();
-		linYAxis->setTitleText("Number of Occurrences");
-		chart->addAxis(linYAxis, Qt::AlignLeft);
-		currentSeries->attachAxis(linYAxis);
-		delete currentYAxis;
-	}
-
-
-
-	// Refresh the plot to apply the new axis settings
-	refreshPlot();
+    plot->logScale=ui->lin_log_button->isChecked();
+    plot->update();
 }
 
-/*
-* @brief: Handles the "Save File" button click event for a manual save file request
-* 
-* Still sends the signal to the Model class to handle the save file request, but it also
-* sends the updated directory and filename to the Model class.
-*/
 void MainWindow::saveFileUserRequest()
 {
 	QString fileName = QFileDialog::getSaveFileName(
@@ -708,147 +552,28 @@ void MainWindow::saveFileUserRequest()
 * @brief: Handles the coloring of the peak selection regions in the plot
 * 
 */
-void MainWindow::getRegionBounds() {
-	bool ok1, ok2, ok3, ok4;
-	lowerValue1 = ui->lower_peak1->text().toInt(&ok1);
-	upperValue1 = ui->upper_peak1->text().toInt(&ok2);
-	lowerValue2 = ui->lower_peak2->text().toInt(&ok3);
-	upperValue2 = ui->upper_peak2->text().toInt(&ok4);
-
-	double counts1 = countsWithBackgroundRemoval(lowerValue1, upperValue1);
-	double counts2 = countsWithBackgroundRemoval(lowerValue2, upperValue2);
-
-	region1Color = QColor(247, 213, 149, 100);
-	region2Color = QColor(171, 219, 227, 100);
-
-	if (ok1 && ok2) {
-		updateColoredRegion(lowerValue1, upperValue1, region1Color, coloredRegions1, areaSeries1);
-		ui->counts1->setText(QString::number(counts1));
-	}
-	else {
-		removeColoredRegion(coloredRegions1, areaSeries1);
-		ui->counts1->setText("---");
-	}
-
-	if (ok3 && ok4) {
-		updateColoredRegion(lowerValue2, upperValue2, region2Color, coloredRegions2, areaSeries2);
-		ui->counts2->setText(QString::number(counts2));
-	}
-	else {
-		removeColoredRegion(coloredRegions2, areaSeries2);
-		ui->counts2->setText("---");
-	}
-}
-
-/*
-* @brief: Remover for the colored regions in the plot (used for the peak selection regions)
-* 
-* Removes all previous colored regions and deletes them from the heap, to only present the most current colored region
-*/
-void MainWindow::removeColoredRegion(QList<QAreaSeries*>& coloredRegions, QAreaSeries*& areaSeries) {
-	if (areaSeries != nullptr) {
-		chart->removeSeries(areaSeries);
-		coloredRegions.removeAll(areaSeries);
-		delete areaSeries;
-		areaSeries = nullptr;
-	}
-}
-
-
-/*
-* @brief: Draws the colored regions in the plot (used for the peak selection regions)
-*/
-void MainWindow::updateColoredRegion(qreal a, qreal b, QColor color, QList<QAreaSeries*>& regionsList, QAreaSeries*& areaSeriesToUpdate)
+void MainWindow::getRegionBounds()
 {
-	// Remove and delete previous colored regions
-	for (QAreaSeries* region : regionsList) {
-		if (region != nullptr) {
-			chart->removeSeries(region);
-			delete region;
-		}
-	}
-	regionsList.clear(); // Clear the list
-
-	QValueAxis* valueAxisY = qobject_cast<QValueAxis*>(chart->axisY());
-	qreal minY = valueAxisY->min();
-	qreal maxY = valueAxisY->max();
-
-	QLineSeries* lowerSeries = new QLineSeries();
-	QLineSeries* upperSeries = new QLineSeries();
-	lowerSeries->append(a, minY);
-	lowerSeries->append(b, minY);
-	upperSeries->append(a, maxY);
-	upperSeries->append(b, maxY);
-
-	areaSeriesToUpdate = new QAreaSeries(lowerSeries, upperSeries);
-	areaSeriesToUpdate->setBrush(color);
-	areaSeriesToUpdate->setPen(Qt::NoPen);
-	chart->addSeries(areaSeriesToUpdate);
-	areaSeriesToUpdate->attachAxis(chart->axisX());
-	areaSeriesToUpdate->attachAxis(chart->axisY());
-
-	// Add the new region to the list
-	regionsList.append(areaSeriesToUpdate);
+    auto update = [this](int index, QLineEdit *low, QLineEdit *high, QLabel *result) {
+        auto &band=plot->bands[index];
+        band.first=low->text().toInt();
+        band.last=high->text().toInt();
+        if (low->text().isEmpty() || high->text().isEmpty() || band.first>=band.last || band.last>1023) {
+            band.last=-1;
+            result->setText("—");
+            return;
+        }
+        // Preserve the classic endpoint baseline for existing acquisitions.
+        const auto &bins=display.bins;
+        double net=-0.5*(bins[band.first]+bins[band.last])*(band.last-band.first);
+        for (int i=band.first;i<=band.last;++i) net+=bins[i];
+        result->setText(QString::number(net));
+    };
+    update(0,ui->lower_peak1,ui->upper_peak1,ui->counts1);
+    update(1,ui->lower_peak2,ui->upper_peak2,ui->counts2);
+    plot->update();
 }
 
-/*
-* @brief: Removes the background counts for the peak selection regions using a linear background removal
-*/
-double MainWindow::countsWithBackgroundRemoval(int xLower, int xUpper)
-{
-	double totalCounts = 0.0;
-
-	// Obtain data points from the series
-	const QVector<QPointF>& dataPoints = series->pointsVector();
-
-	// Find the points corresponding to xLower and xUpper
-	QPointF lowerPoint, upperPoint;
-	for (const QPointF& point : dataPoints)
-	{
-		int x = static_cast<int>(point.x());
-		if (x == xLower) {
-			lowerPoint = point;
-		}
-		else if (x == xUpper) {
-			upperPoint = point;
-		}
-	}
-	//qDebug() << "Limits chosen: " << xLower << " - " << xUpper;
-	// Calculate the slope and intercept for linear background removal
-	double deltaX = upperPoint.x() - lowerPoint.x();
-	//qDebug() << "Delta X: " << deltaX;
-	double deltaY = upperPoint.y() - lowerPoint.y();
-	//qDebug() << "Delta Y: " << deltaY;
-	double slope = deltaY / deltaX;
-	double intercept = lowerPoint.y() - slope * lowerPoint.x();
-	double background = (slope / 2) * (upperPoint.x() * upperPoint.x() - lowerPoint.x() * lowerPoint.x()) + intercept * deltaX;
-	//qDebug() << "Slope: " << slope;
-	//qDebug() << "Intercept: " << intercept;
-	//qDebug() << "Background: " << background;
-	// Iterate over the data points and accumulate the counts 
-	for (const QPointF& point : dataPoints)
-	{
-		int x = static_cast<int>(point.x());
-		double y = point.y();
-
-		if (x >= xLower && x <= xUpper)
-		{
-			totalCounts += y;
-			qDebug() << "Counts: " << y;
-			qDebug() << "Point: " << x << " - " << y;
-		}
-	}
-	//total counts are the counts under the line minus the background
-	totalCounts -= background;
-	qDebug() << "Total counts: " << totalCounts;
-
-	return totalCounts;
-}
-
-
-/*
-* @brief: Updater for the serial connection status to prevent acquisitions with unopened connections
-*/
 void MainWindow::updateSerialConnectionStatus(QString status)
 {
 	if (status == "Open")
@@ -874,9 +599,8 @@ void MainWindow::launchAnalysisWindow()
 {
 	analysisWindow = new AnalysisWindow(this->metrics, this);
 	if (!analysisWindow.isNull()) {
-		analysisWindow->show();
-		analysisWindow->ui->SpectrumDirectory->setText(this->metrics->save_folder_name);
-		analysisWindow->spectrumDirectory = this->metrics->save_folder_name;
+		analysisWindow->setAttribute(Qt::WA_DeleteOnClose);
+        analysisWindow->show();
 	}
 }
 
