@@ -1,29 +1,39 @@
 # RadonMCA
 
-RadonMCA is a basic Multichannel Analyzer (MCA) designed for a Radon Detection system. It is currently under development as part of a master's dissertation project.
+RadonMCA is a Qt 6 multichannel analyzer for a radon detector developed as part of a master's dissertation.
 
-The software provides essential functionalities, such as:
-- Multiple consecutive acquisitions
-- Start and stop functionality during acquisitions
-- Threshold selection
-- Range selection
-- Basic peak analysis with two selection regions and linear background removal
+## New host and acquisition software
 
-## Prerequisites
+The replacement for the Qt application is in development. The [acquisition firmware](acquisition/README.md) builds the histogram on the detector, and the [host](host/README.md) records runs and shows them in a browser on a computer or phone. The two need each other: the Qt application works only with the older A3 firmware.
 
-To build this project, you need to have the following installed:
-- Visual Studio
-- Qt 6
-- Qt Charts module
-- Qt SerialBus and SerialPort modules
+## Native Qt dashboard
 
-## Building the Project
+Build with CMake 3.21+, a C++17 compiler and Qt 6 Widgets, Charts, Serial Port, Serial Bus and Test. On Debian 13 the development packages are `qt6-base-dev qt6-charts-dev qt6-serialport-dev qt6-serialbus-dev`.
 
-The project is developed in Visual Studio and requires the installation of Qt 6, along with the modules related to Charts and SerialBus/SerialPort.
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 4
+ctest --test-dir build --output-on-failure
+./build/RadonMCA --mock
+```
 
-## Architecture
+The Windows Visual Studio solution also includes the dashboard. Use Qt VS Tools and pass `--mock` as a command argument.
 
-The software architecture consists of a `Device` class, which represents the Arduino used to communicate with the detection hardware. The `Device` class is part of the `Model` class, which runs in parallel with the `MainWindow`. The `Model` class is responsible for data acquisition, while the `MainWindow` handles all user interface elements and owns the timers used to track acquisition time.
+- **Mock detector** starts with 120 simulated seconds of rock sample data at 10×. Use 1× for real time or accelerate up to 600×. Reset clears the histogram and clock. Switching sources starts a fresh run. The mock uses Poisson event counts and illustrative channel distributions.
+- **Serial detector** is the idle default without arguments. Select Device setup, apply serial parameters, then Start. The detector must send one decimal channel number per line (1–1023). Serial acquisition always runs at real speed. Export before changing device settings or sources.
+- **Peak analysis** reports gross and net counts for two fixed channel ranges. Only the simulator assigns isotope labels. Neither source gives calibrated activity or concentration. Export CSV saves the source, elapsed seconds and 1,024 counts for offline analysis.
+- **Analysis** opens a frozen copy of the current run. Open folder replaces the snapshot with valid 1,024-bin CSV files. Individual and Accumulated share adjustable regions, a logarithmic view and channel limits. The legacy activity formula is uncalibrated.
+- **Timed runs** opens the separate serial acquisition window (`./build/RadonMCA --classic`). Setup contains the device and acquisition dialogs. The classic count display retains the original endpoint baseline, while dashboard and offline analysis use sidebands. Use one window per serial port.
+
+## Interactive mock detector
+
+Open [preview/index.html](preview/index.html) directly in a modern browser. It works offline and runs independently of the Qt application. No detector or installation is required.
+
+The preview starts with 120 simulated seconds at 10× speed. Select 1× for real time or up to 600× for accelerated acquisition. Pause preserves the histogram. Reset and source changes clear it. Time stops while the tab is hidden. Export CSV before clearing to keep a run.
+
+The simulated event rates and peak positions are illustrative. Net counts subtract a linear baseline estimated from 16 channels on either side of each peak region. Statistical fluctuations can produce negative net counts. No concentration or activity calibration is applied.
+
+Run the optional model checks with `node --test preview/detector.test.mjs`.
 
 ## Contributing
 

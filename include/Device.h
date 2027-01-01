@@ -1,7 +1,7 @@
 #pragma once
 
 #include <QObject>
-#include "DeviceSettings.h"
+#include "devicesettings.h"
 #include <QSerialPort>
 #include <QSerialPortInfo>
 #include <QMessageBox>

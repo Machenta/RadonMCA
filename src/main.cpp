@@ -1,3 +1,4 @@
+#include "Dashboard.h"
 #include "MainWindow.h"
 #include "Metrics.h"
 #include "Model.h"
@@ -18,7 +19,26 @@ int main(int argc, char *argv[])
 {
    
     QApplication a(argc, argv);
-    QIcon icon("Icon.png");
+    a.setStyle("Fusion");
+    QPalette palette = a.palette();
+    palette.setColor(QPalette::Window, QColor("#101a28"));
+    palette.setColor(QPalette::WindowText, QColor("#eef5ff"));
+    palette.setColor(QPalette::Text, QColor("#eef5ff"));
+    palette.setColor(QPalette::ButtonText, QColor("#eef5ff"));
+    palette.setColor(QPalette::Button, QColor("#182638"));
+    palette.setColor(QPalette::Base, QColor("#09121e"));
+    palette.setColor(QPalette::Highlight, QColor("#31536a"));
+    palette.setColor(QPalette::PlaceholderText, QColor("#9aadc2"));
+    a.setPalette(palette);
+    QFile theme(":/radon.qss");
+    if (theme.open(QFile::ReadOnly)) a.setStyleSheet(QString::fromUtf8(theme.readAll()));
+    QIcon icon(":/Icon.png");
+    a.setWindowIcon(icon);
+    if (!a.arguments().contains("--classic")) {
+        Dashboard dashboard(a.arguments().contains("--mock"));
+        dashboard.show();
+        return a.exec();
+    }
     QThread metrics_thread;
     QMutex* metrics_mutex = new QMutex();
     QMutex* settings_mutex = new QMutex();

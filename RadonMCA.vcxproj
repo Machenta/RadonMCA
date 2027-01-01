@@ -63,10 +63,13 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
       <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(SolutionDir)include;$(SolutionDir)src;$(SolutionDir)forms;$(SolutionDir)resources;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
@@ -104,6 +107,11 @@
     <ClCompile Include="src\devicesettings.cpp" />
     <ClCompile Include="src\IntegerAxis.cpp" />
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\Dashboard.cpp" />
+    <ClCompile Include="src\Spectrum.cpp" />
+    <ClInclude Include="include\Dashboard.h" />
+    <ClInclude Include="include\Spectrum.h" />
+    <ClInclude Include="include\SpectrumPlot.h" />
     <ClCompile Include="src\MainWindow.cpp" />
     <ClCompile Include="src\Metrics.cpp" />
     <ClCompile Include="src\Model.cpp" />
@@ -111,7 +119,6 @@
   </ItemGroup>
   <ItemGroup>
     <QtUic Include="forms\acquisitionsettingswindow.ui" />
-    <QtUic Include="forms\AnalysisWindow.ui" />
     <QtUic Include="forms\MainWindow.ui" />
   </ItemGroup>
   <ItemGroup>

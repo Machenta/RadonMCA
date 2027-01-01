@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadonMCA · Mock detector</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px system-ui,sans-serif}
+main{max-width:1180px;margin:auto}
+.instrument{--ink:#eef5ff;--muted-text:#9aadc2;--line:#283749;--blue:#61d9ff;color:var(--ink);background:#101a28;padding:16px;border-radius:var(--radius,14px);color-scheme:dark;font:13px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,.group,.brand,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.row,.controls{justify-content:space-between}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:650;gap:0}
+.brand span{color:var(--blue)}
+.brand svg{margin-right:9px}
+svg{vertical-align:middle}
+small,.quiet,th{color:var(--muted-text);font-size:12px;font-weight:450}
+button,select{font:inherit;color:inherit;background:#182638;border:1px solid #35465c;border-radius:7px;cursor:pointer;padding:7px 10px;min-height:33px}
+button:hover,select:hover{border-color:var(--blue);color:white}
+button:focus-visible,select:focus-visible{outline:2px solid white}
+button svg{margin-right:5px}
+#toggle{background:var(--blue);color:#081b2a;font-weight:650;border-color:transparent;min-width:89px}
+#status{color:#5ce6b8;display:flex;align-items:center;gap:6px;font-size:12px}
+#status:before{content:"";height:7px;width:7px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+#status.paused{color:#ffc270}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;border-block:1px solid var(--line);padding:16px 0}
+.metric{padding-left:16px;border-left:1px solid var(--line)}
+.metric:first-child{padding:0;border:0}
+output{display:block;font:500 clamp(18px,3.3vw,26px) ui-monospace,monospace;letter-spacing:-1px;margin-top:5px}
+output small{letter-spacing:0}
+h2{font-size:15px;font-weight:600;margin:0}
+.segment{display:flex;background:#0b1420;border-radius:7px;padding:3px}
+.segment button{border:0;background:transparent;color:var(--muted-text);padding:4px 10px;min-height:26px;font-size:12px;border-radius:5px}
+.segment button[aria-pressed=true]{background:#263c52;color:#e3f6ff}
+.plot{margin:12px 0;background:#09121e;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+canvas{display:block;width:100%;height:315px;cursor:crosshair;touch-action:pan-y}
+.controls{margin:14px 0 21px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:13px;margin:9px 0}
+th,td{padding:9px 5px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+footer{color:var(--muted-text);font-size:11px;padding-top:3px}
+@media(max-width:570px){
+.metrics{grid-template-columns:1fr 1fr;gap:14px 0;padding:12px 0;margin:13px 0}
+.metric:nth-child(3){padding:0;border:0}
+canvas{height:268px}
+th,td{font-size:11px;padding:9px 2px}
+.group{gap:5px}
+.controls{gap:12px}
+#cursor{order:3;width:100%}
+.segment button{padding:4px 8px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="instrument">
+<header>
+<div class="brand"><svg width="32" height="30" viewBox="0 0 32 30" stroke="#61d9ff" stroke-width="3" stroke-linecap="round"><path d="M2 25V21M7 25V15M12 25V6M17 25V18M22 25V2M27 25V12"/></svg>Radon<span>MCA</span></div>
+<div class="group"><span id="status" role="status">Acquiring</span><select id="source" aria-label="Mock detector source"><option value="sample">Mock · Rock sample</option><option value="blank">Mock · Background</option></select></div>
+</header>
+<div class="metrics">
+<div class="metric"><small>Live time</small><output id="time"></output></div>
+<div class="metric"><small>Total counts</small><output id="total"></output></div>
+<div class="metric"><small>Mean rate</small><output id="rate"></output></div>
+<div class="metric"><small>Peak counts · net</small><output id="net"></output></div>
+</div>
+<div class="row"><h2>Alpha spectrum</h2><small id="cursor">1,024 channels</small>
+<div class="group"><select id="range" aria-label="Channel range"><option value="full">Full range</option><option value="peaks">Peak region</option></select>
+<div class="segment" id="scale"><button aria-pressed="true">Linear</button><button aria-pressed="false">Log</button></div></div></div>
+<div class="plot"><canvas aria-label="Simulated pulse height spectrum. Move pointer to inspect channel counts." id="chart"></canvas></div>
+<div class="controls">
+<div class="group"><button id="toggle"></button><button id="reset">Reset</button><button id="save"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>CSV</button></div>
+<div class="group"><small>Speed</small><div class="segment" id="speed"><button>1×</button><button>10×</button><button>60×</button><button>600×</button></div></div>
+</div>
+<div class="row"><h2>Peak analysis</h2><small>Linear background subtraction</small></div>
+<table><thead><tr><th>Isotope</th><th>Channels</th><th>Gross</th><th>Background</th><th>Net</th></tr></thead><tbody id="results"></tbody></table>
+<footer>Simulation only · Initial sample includes 2 minutes of data. Reset or change source to start at zero.</footer>
+</div>
+</main>
+<script id="detector">
+const regions = [
+  {name:'²¹⁸Po', center:490, width:13, color:'#ffc06a'},
+  {name:'²¹⁴Po', center:631, width:15, color:'#bc9cff'}
+]
+// Build a cumulative distribution for the mock ADC. Channel zero is unused.
+function distribution(sample) {
+  const cdf = new Float64Array(1024)
+  for(let i=1;i<1024;i++){
+    const bell = (center,width) => Math.exp(-0.5*((i-center)/width)**2)
+    const signal = sample ? 18*bell(490,13)+21*bell(631,15)+0.6*bell(435,130) : 0
+    cdf[i] = cdf[i-1]+0.11+5*Math.exp(-i/56)+3*bell(375,19)+signal
+  }
+  return cdf
+}
+function analyze(bins,{center,width}){
+  const lo=center-3*width, hi=center+3*width
+  const sum=(a,b)=>bins.subarray(a,b+1).reduce((s,n)=>s+n,0)
+  const gross=sum(lo,hi)
+  // Equal sidebands bracket the ROI. Their mean integrates the linear baseline.
+  const background=Math.round((sum(lo-16,lo-1)+sum(hi+1,hi+16))*(hi-lo+1)/32)
+  return {lo,hi,gross,background,net:gross-background}
+}
+class MockDetector {
+  constructor(sample=true){
+    this.cdf=distribution(sample)
+    this.bins=new Float64Array(1024)
+    this.rate=sample?82:9
+    this.elapsed=0
+    this.total=0
+    this.next=this.interval()
+  }
+  interval(){return -Math.log1p(-Math.random())/this.rate}
+  advance(seconds){
+    this.elapsed+=seconds
+    while(this.next<=this.elapsed){
+      const target=Math.random()*this.cdf[1023]
+      let low=1,high=1023
+      while(low<high){
+        const mid=(low+high)>>1
+        if(this.cdf[mid]<target) low=mid+1
+        else high=mid
+      }
+      this.bins[low]++
+      this.total++
+      this.next+=this.interval()
+    }
+  }
+  csv(source){
+    return ['Preset time (s): 0','Number of channels: 1024','Total counts of samples: '+this.total,
+      'Start time: simulated, '+source,'Elapsed time: '+this.elapsed.toFixed(3),'',...this.bins].join('\n')
+  }
+}
+</script>
+<script>
+const $=id=>document.getElementById(id)
+const fmt=n=>n.toLocaleString('en-US')
+let run=new MockDetector(),running=true,speed=10,log=false,hover=null
+run.advance(120)
+let last=performance.now()
+function tick(){
+  const now=performance.now()
+  if(running) run.advance((now-last)*speed/1000)
+  last=now
+}
+const canvas=$('chart'),ctx=canvas.getContext('2d')
+function draw(){
+  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1
+  if(!w) return
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+    canvas.width=Math.round(w*dpr)
+    canvas.height=Math.round(h*dpr)
+  }
+  ctx.setTransform(dpr,0,0,dpr,0,0)
+  ctx.clearRect(0,0,w,h)
+  const zoom=$('range').value==='peaks'
+  const start=zoom?320:0,end=zoom?768:1024
+  const left=48,right=w-12,top=39,bottom=h-38
+  const x=i=>left+(i-start)*(right-left)/(end-start)
+  const peak=Math.max(4,...run.bins.subarray(start,end))
+  const unit=10**Math.floor(Math.log10(peak/4))
+  const step=Math.ceil(peak/4/unit)*unit
+  const decades=Math.ceil(Math.log10(peak))
+  const max=log?Math.log10(1+10**decades):4*step
+  const y=n=>bottom-(log?Math.log10(n+1):n)/max*(bottom-top)
+  function label(str,a,b,align='center',color='#91a7bd'){
+    ctx.fillStyle=color
+    ctx.textAlign=align
+    ctx.font='11px system-ui'
+    ctx.fillText(str,a,b)
+  }
+  function line(a,b,c,d,color='#1d3043'){
+    ctx.strokeStyle=color
+    ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()
+  }
+  ctx.lineWidth=1
+  label('Counts',8,18,'left')
+  const ticks=log?[0,...Array.from({length:decades+1},(_,i)=>10**i)]:[0,step,2*step,3*step,4*step]
+  for(const value of ticks){
+    line(left,y(value),right,y(value))
+    label(value>=10000?Math.round(value/1000)+'k':value,left-7,y(value)+4,'right')
+  }
+  const stride=(zoom?64:128)*(w<510?2:1)
+  for(let i=start;i<end;i+=stride){
+    line(x(i),top,x(i),bottom)
+    label(i,x(i),bottom+16)
+  }
+  label('ADC channel',(left+right)/2,h-5)
+  for(const r of regions){
+    const {lo,hi}=analyze(run.bins,r)
+    ctx.fillStyle=r.color+'16'
+    ctx.fillRect(x(lo),top,x(hi+1)-x(lo),bottom-top)
+    ctx.setLineDash([3,4])
+    line(x(r.center),26,x(r.center),bottom,r.color+'88')
+    ctx.setLineDash([])
+    label(r.name,x(r.center),18,'center',r.color)
+  }
+  const fill=ctx.createLinearGradient(0,top,0,bottom)
+  fill.addColorStop(0,'#42d9ff88');fill.addColorStop(1,'#29bdff18')
+  ctx.beginPath();ctx.moveTo(left,bottom)
+  for(let i=start;i<end;i++){
+    ctx.lineTo(x(i),y(run.bins[i]))
+    ctx.lineTo(x(i+1),y(run.bins[i]))
+  }
+  ctx.lineTo(right,bottom);ctx.fillStyle=fill;ctx.fill()
+  ctx.strokeStyle='#5ad7ff';ctx.lineWidth=1.2;ctx.stroke()
+  const i=Math.floor(start+(hover-left)*(end-start)/(right-left))
+  if(hover!==null && i>=start && i<end){
+    line(x(i),top,x(i),bottom,'#e0efff')
+    $('cursor').textContent='Ch '+i+' · '+fmt(run.bins[i])+' counts'
+  }else $('cursor').textContent=fmt(end-start)+' channels'
+}
+function render(){
+  const t=Math.floor(run.elapsed)
+  $('time').textContent=[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(n=>String(n).padStart(2,'0')).join(':')
+  $('total').textContent=fmt(run.total)
+  $('rate').innerHTML=(run.elapsed?run.total/run.elapsed:0).toFixed(1)+' <small>cps</small>'
+  let net=0
+  $('results').innerHTML=regions.map(r=>{
+    const a=analyze(run.bins,r)
+    net+=a.net
+    return '<tr><td style="color:'+r.color+'">● '+r.name+'</td><td>'+a.lo+'–'+a.hi+'</td><td>'+fmt(a.gross)+'</td><td>'+fmt(a.background)+'</td><td>'+fmt(a.net)+'</td></tr>'
+  }).join('')
+  $('net').textContent=fmt(net)
+  draw()
+}
+function state(){
+  $('toggle').textContent=running?'Ⅱ  Pause':'▶  Resume'
+  $('status').textContent=running?'Acquiring':'Paused'
+  $('status').classList.toggle('paused',!running)
+  for(const button of $('speed').children) button.setAttribute('aria-pressed',parseInt(button.textContent)===speed)
+  render()
+}
+$('toggle').onclick=()=>{tick();running=!running;state()}
+$('speed').onclick=e=>{
+  if(e.target.tagName!=='BUTTON')return
+  tick();speed=parseInt(e.target.textContent);state()
+}
+$('scale').onclick=e=>{
+  if(e.target.tagName!=='BUTTON')return
+  log=e.target.textContent==='Log'
+  for(const b of $('scale').children)b.setAttribute('aria-pressed',b===e.target)
+  draw()
+}
+$('range').onchange=draw
+$('reset').onclick=$('source').onchange=()=>{
+  run=new MockDetector($('source').value==='sample')
+  last=performance.now()
+  render()
+}
+$('save').onclick=()=>{
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([run.csv($('source').value)],{type:'text/csv'}))
+  link.download='RadonMCA-mock-'+$('source').value+'-'+Date.now()+'.csv'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+canvas.onpointermove=e=>{hover=e.offsetX;draw()}
+canvas.onpointerleave=()=>{hover=null;draw()}
+new ResizeObserver(draw).observe(canvas)
+state()
+setInterval(()=>{if(running && !document.hidden){tick();render()}},200)
+document.addEventListener('visibilitychange',()=>{last=performance.now()})
+</script>
+</body>
+</html>

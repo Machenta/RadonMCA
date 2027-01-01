@@ -1,0 +1,3 @@
+# Static Raspberry Pi build, linked with the linker that ships with Rust.
+[target.aarch64-unknown-linux-musl]
+linker = "rust-lld"
