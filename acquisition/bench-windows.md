@@ -2,6 +2,8 @@
 
 For an original Raspberry Pi Pico (RP2040), not a Pico 2. You need Windows 10 or 11 and a USB cable that carries data. Stop at the first step that does not match and note what you saw.
 
+For low-resource operation, double-click `Start-low-resource.cmd` instead of launching `radon-host.exe` directly. Keep the console open. Do not start both copies. The same firmware, data folder and browser URL apply.
+
 ## Part 1: the Pico alone
 
 Nothing is wired to the Pico, so nothing can be damaged. Allow about 45 minutes, of which 30 are waiting.

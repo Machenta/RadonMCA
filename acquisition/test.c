@@ -76,6 +76,20 @@ int main(void) {
     acquisition_check(&a, 9000000);
     assert(a.complete);
 
+    // Bench fixtures at 500 kS/s. Three scope levels and the Mega divider.
+    const int steps[] = {372, 745, 1117, 1008};
+    for (int j = 0; j < 4; ++j) {
+        const int base = j == 3 ? 2017 : 2048;
+        acquisition_start(&a, 0, 1, (Preset){ENDLESS, 0});
+        feed(base, 500);
+        for (int i = 0; i < 10000; ++i) {
+            feed(base + steps[j], 5);
+            feed(base, 495);
+        }
+        assert(a.accepted == 10000 && !a.rejected);
+        assert(a.bins[steps[j] / 2] == 10000);
+    }
+
     memset(&a, 0xff, sizeof a);                // largest counts still fit
     a.running = a.complete = false;
     a.preset = (Preset){COUNTS, UINT32_MAX};
