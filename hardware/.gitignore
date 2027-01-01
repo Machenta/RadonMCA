@@ -1,0 +1,15 @@
+# Simulation output and local KiCad state. The scripts next to each design recreate it.
+build/
+__pycache__/
+*.dat
+*.npz
+*.raw
+*.so
+*.kicad_prl
+*-backups/
+
+# Exports of files that are here already. Fabrication archives are kept.
+*.zip
+!*-candidate.zip
+!*-fabrication.zip
+!A18-prototype-Gerbers.zip
