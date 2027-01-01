@@ -34,6 +34,7 @@ class AcquisitionSettingsWindow : public QDialog
         bool infiniteAcquisition;
     
     public slots:
+        void accept() override;
         QString onSelectDirectoryButtonClicked();
         void on_single_run_button_clicked();
     

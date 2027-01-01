@@ -248,6 +248,32 @@ DeviceSettings::DeviceSettings(QWidget* parent) :
     m_intValidator(new QIntValidator(0, 4000000, this))
 {
     m_ui->setupUi(this);
+    setWindowTitle("RadonMCA · Device setup");
+    resize(650,425);
+    auto title=new QLabel("Device setup");
+    title->setProperty("role","heading");
+    auto outer=m_ui->gridLayout_3;
+    outer->removeWidget(m_ui->selectBox);
+    outer->removeWidget(m_ui->parametersBox);
+    outer->removeWidget(m_ui->additionalOptionsGroupBox);
+    outer->removeItem(m_ui->horizontalLayout);
+    outer->addWidget(title,0,0,1,2);
+    outer->addWidget(m_ui->selectBox,1,0);
+    outer->addWidget(m_ui->parametersBox,1,1);
+    outer->addWidget(m_ui->additionalOptionsGroupBox,2,0,1,2);
+    outer->addLayout(m_ui->horizontalLayout,3,0,1,2);
+    m_ui->gridLayout_3->setContentsMargins(20,18,20,18);
+    m_ui->gridLayout_3->setSpacing(14);
+    m_ui->selectBox->setTitle("Serial port");
+    m_ui->parametersBox->setTitle("Connection");
+    m_ui->baudRateLabel->setText("Baud rate");
+    m_ui->applyButton->setProperty("primary", true);
+    auto refresh = new QPushButton("Refresh ports");
+    m_ui->gridLayout->addWidget(refresh,7,0);
+    connect(refresh,&QPushButton::clicked,this,&DeviceSettings::fillPortsInfo);
+    auto cancel = new QPushButton("Cancel");
+    m_ui->horizontalLayout->insertWidget(1,cancel);
+    connect(cancel,&QPushButton::clicked,this,&QDialog::reject);
 
     m_ui->baudRateBox->setInsertPolicy(QComboBox::NoInsert);
 
