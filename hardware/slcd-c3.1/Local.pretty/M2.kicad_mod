@@ -1,0 +1,4 @@
+(footprint "M2" (version 20240108)(generator pcbnew)(layer "F.Cu")
+ (property "Reference" "X" (at 0 -2.35)(layer "F.SilkS")(effects(font(size 0.8 0.8))))
+ (property "Value" "M2" (at 0 0)(layer "F.Fab")(effects(font(size 0.8 0.8))))
+ (attr through_hole) (pad "" np_thru_hole circle(at 0 0)(size 2.3 2.3)(drill 2.3)(layers "*.Cu" "*.Mask")))

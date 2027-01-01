@@ -1,0 +1,9 @@
+Ref,Qty,Part,Notes
+PCB,1,C3.1 two layer ENIG,24 mm square 1.6 mm nominal
+J1,1,JST B2B-PH-K,Rear vertical through hole
+DUT,1,SLCD-61N5,Hold until die soldering confirmed
+X1 X2,2,Enamelled copper insulated over both edges,Trial 0.08 mm conductor with compatible finish
+Mount,4,Insulating support dots,Low stress electronics adhesive trial only
+Anchor,3,Insulating wire stakes,Low leakage noncorrosive electronics adhesive
+Hardware,4,M2 insulating mounting sets,Leave rear cable and loop clearance
+Cable,1,Straight two pin JST PH pair,Reuse if compatible and strain relieve to chassis
