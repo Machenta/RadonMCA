@@ -41,10 +41,7 @@ Device::~Device()
 void Device::openSerialPort()
 {
 
-	if (serial->isOpen()) {
-		qDebug() << "Serial port is already open";
-		emit serialPortStatusUpdate("Open");
-	}
+	if (serial->isOpen()) closeSerialPort();
 
 	const DeviceSettings::Settings p = settings->settings();
 	serial->setPortName(p.name);
@@ -66,17 +63,7 @@ void Device::openSerialPort()
 		qDebug() << "Error:" << serial->errorString();
 		emit serialPortStatusUpdate("Not Connected");
 	}
-
-	if (serial->open(QIODevice::ReadWrite))
-	{
-		clearSerialBuffer();
-	}
-
-	this->prepareAcquisition();
-
-
 }
-
 
 void Device::closeSerialPort()
 {
@@ -106,29 +93,16 @@ void Device::handleError(QSerialPort::SerialPortError error)
 
 void Device::onReadyRead()
 {
-    // lock the mutex
-	serial_mutex->lock();
-	while (serial->canReadLine()) {
-		lineData = serial->readLine();
-		line = QString::fromUtf8(lineData).trimmed();
-
-		
-		value = line.toInt(&ok);
-
-		if (ok) {
-			ADC_Reading_vec.push_back(value);
-			emit newDataReceived(ADC_Reading_vec);
-		}
-		else {
-			qDebug() << "Invalid data received" << line;
-		}
-	}
-
-	//emit newDataReceived(ADC_Reading_vec);
-	serial_mutex->unlock();
+    QVector<int> batch;
+    while (serial->canReadLine()) {
+        bool valid;
+        const int channel = serial->readLine().trimmed().toInt(&valid);
+        if (valid && channel > 0 && channel < 1024)
+            batch.append(channel);
+    }
+    if (!batch.isEmpty())
+        emit newDataReceived(batch);
 }
-
-
 
 void Device::updateDeviceSettings()
 {
