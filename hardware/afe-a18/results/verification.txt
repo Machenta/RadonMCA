@@ -1,0 +1,7 @@
+J6.1 ANODE W1 X1
+J6.2 BIAS W2 X2
+Boards, pin maps and result counts checked.
+A18 populations, 36 detector cases, 900 Pico phases and 32 injection cases checked.
+Front GUARD fill 259.3 mm². C17 SUM contour at 1 mm: 84.2% GUARD.
+A18 VDD bridges, guard mask centerlines, R17/R23, 46 loop screens and 600 sensitivity runs checked.
+Three board populations, input pins and fitted BOMs checked. No SUM, BLOCK or AUXQ vias.

@@ -1,0 +1,3 @@
+loop,mode,pF,stray_pF,load_pF,shunt_ohm,output_V,minus_V,crossover_Hz,phase_margin_deg,gain_margin_dB
+3A,Coupled,95,0,0,1e12,2.50072849,2.5004859,233339.98396689873,106.36286450334408,no crossing
+3A,Coupled,500,0,0,1e12,2.50072849,2.5004859,65019.72920874208,108.40937613490308,no crossing
