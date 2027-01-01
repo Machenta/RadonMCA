@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/nuno/RadonMCA/hardware/slcd-c3.1/Carrier.kicad_sch</source>
+    <date>2026-12-29T18:05:10+0100</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>SLCD-61N5 carrier</title>
+        <company/>
+        <rev>C3.1</rev>
+        <date/>
+        <source>Carrier.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="J1">
+      <value>B2B-PH-K</value>
+      <footprint>Local:PH</footprint>
+      <fields>
+        <field name="Footprint">Local:PH</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Head" part="PH" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d837fb6-4630-5436-9276-213b461ea92d</tstamps>
+    </comp>
+    <comp ref="X1">
+      <value>Anode wire</value>
+      <footprint>Local:Wire</footprint>
+      <fields>
+        <field name="Footprint">Local:Wire</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Head" part="Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e8c76ad1-e3f4-59e8-b4d1-9656fb7d66b2</tstamps>
+    </comp>
+    <comp ref="X2">
+      <value>Cathode wire</value>
+      <footprint>Local:Rear</footprint>
+      <fields>
+        <field name="Footprint">Local:Rear</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Head" part="Rear" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a8e227e6-4923-500f-b8cf-efd7fecf2658</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Head" part="PH">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">PH</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="K" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Head" part="Rear">
+      <fields>
+        <field name="Reference">X</field>
+        <field name="Value">Rear</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Head" part="Wire">
+      <fields>
+        <field name="Reference">X</field>
+        <field name="Value">Wire</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Head">
+      <uri>/home/nuno/RadonMCA/hardware/slcd-c3.1/Head.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/ANODE" class="Default">
+      <node ref="J1" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="X1" pin="1" pinfunction="A" pintype="passive"/>
+    </net>
+    <net code="2" name="/BIAS" class="Default">
+      <node ref="J1" pin="2" pinfunction="K" pintype="passive"/>
+      <node ref="X2" pin="1" pinfunction="K" pintype="passive"/>
+    </net>
+  </nets>
+</export>

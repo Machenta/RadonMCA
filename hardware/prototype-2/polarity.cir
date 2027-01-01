@@ -1,0 +1,13 @@
+A19.2 isolated input branch only - generic SS14 model and 10 mA equivalent resistive load
+V1 input15 0 15
+D3 input15 vin series
+.model series D(Is=1u N=1.1 Rs=.1 BV=40)
+Rload vin 0 1500
+C1 vin 0 470n
+.control
+set wr_singlescale
+dc V1 -15 15 30
+wrdata polarity.dat v(vin) i(V1)
+quit
+.endc
+.end

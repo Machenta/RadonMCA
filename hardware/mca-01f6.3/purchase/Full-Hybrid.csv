@@ -1,0 +1,51 @@
+Qty,References,Value,Candidate MPN or material,Footprint,Constraint,Portugal lookup
+1,J7,BNC IN,1-1478204-0,Connector_Coaxial:BNC_TEConnectivity_1478204_Vertical,6.25 mm drawing vs 6.35 mm footprint. Check physical fit or omit.,https://www.digikey.pt/en/products/result?keywords=1-1478204-0
+2,D1 D2,1N4148,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,,https://www.digikey.pt/en/products/result?keywords=1N4148
+1,D3,1N5817,1N5817,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,,https://www.digikey.pt/en/products/result?keywords=1N5817
+1,J4,5V IN,B2P-VH,Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical,Check 1.70 mm finished holes and latch clearance,https://www.digikey.pt/en/products/result?keywords=B2P-VH
+1,C25,1n,C1206C102J5GACTU,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=C1206C102J5GACTU
+7,C5 C6 C7 C10 C17 C22 C23,100n,C1206C104K5RACTU,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=C1206C104K5RACTU
+1,C27,200p,C1206C201J5GACTU,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=C1206C201J5GACTU
+2,C13 C18,220n,C1206C224K5RACTU,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=C1206C224K5RACTU
+1,C26,270p,C1206C271J5GACTU,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=C1206C271J5GACTU
+1,C2,4.7n,C1206C472J5GACTU,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=C1206C472J5GACTU
+1,C24,1u,C1210C105K3RACTU,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=C1210C105K3RACTU
+1,R1,220,CRCW1206220RFKEAHP,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=CRCW1206220RFKEAHP
+2,R20 R31,10,ERJ-8ENF10R0V,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=ERJ-8ENF10R0V
+1,TP7,ADC,FORMED WIRE 0.5 mm tinned Cu,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,,
+1,TP9,BUF,FORMED WIRE 0.5 mm tinned Cu,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,,
+2,TP8 TP10,GND,FORMED WIRE 0.5 mm tinned Cu,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,,
+1,TP4,MID,FORMED WIRE 0.5 mm tinned Cu,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,,
+1,TP5,P1,FORMED WIRE 0.5 mm tinned Cu,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,,
+1,TP6,P2,FORMED WIRE 0.5 mm tinned Cu,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,,
+1,TP1,PWR,FORMED WIRE 0.5 mm tinned Cu,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,,
+1,TP2,VDD,FORMED WIRE 0.5 mm tinned Cu,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,,
+1,TP3,VREF,FORMED WIRE 0.5 mm tinned Cu,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,,
+3,C3 C4 C11,10u,GCM32ER71E106MA57L,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=GCM32ER71E106MA57L
+2,C12 C16,4.7u,GRM32DR71E475KA61L,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=GRM32DR71E475KA61L
+6,C8 C9 C14 C15 C19 C20,22u,GRM32ER71A226KE20L,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=GRM32ER71A226KE20L
+1,U5,MCP1702-3302E/TO,MCP1702-3302E/TO,Package_TO_SOT_THT:TO-92_Inline_Wide,,https://www.digikey.pt/en/products/result?keywords=MCP1702-3302E%2FTO
+2,U1 U2,MCP6S21-I/SN,MCP6S21-I/SN,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,,https://www.digikey.pt/en/products/result?keywords=MCP6S21-I%2FSN
+1,C1,220n,MKS2C032201B00JSSD,Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,,https://www.digikey.pt/en/products/result?keywords=MKS2C032201B00JSSD
+2,U3 U4,OPA2316IDR,OPA2316IDR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,,https://www.digikey.pt/en/products/result?keywords=OPA2316IDR
+1,R19,100,RC1206FR-07100RL,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=RC1206FR-07100RL
+3,R14 R16 R23,10k,RC1206FR-0710KL,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=RC1206FR-0710KL
+2,R5 R6,15k,RC1206FR-0715KL,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=RC1206FR-0715KL
+3,R11 R32 R33,1.5k,RC1206FR-071K5L,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=RC1206FR-071K5L
+1,R3,1meg,RC1206FR-071ML,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=RC1206FR-071ML
+3,R12 R13 R15,1,RC1206FR-071RL,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=RC1206FR-071RL
+1,R4,220,RC1206FR-07220RL,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=RC1206FR-07220RL
+4,R27 R28 R29 R30,2.2k,RC1206FR-072K2L,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=RC1206FR-072K2L
+1,R24,470,RC1206FR-07470RL,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=RC1206FR-07470RL
+3,R2 R7 R8,47k,RC1206FR-0747KL,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=RC1206FR-0747KL
+1,U6,REF5025ID,REF5025ID,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,,https://www.digikey.pt/en/products/result?keywords=REF5025ID
+1,R21,1k,RNCS1206BKE1K00,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=RNCS1206BKE1K00
+2,R10 R22,10k,RT1206BRD0710KL,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=RT1206BRD0710KL
+1,R9,5.11k,RT1206BRE075K11L,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,https://www.digikey.pt/en/products/result?keywords=RT1206BRE075K11L
+1,U8,TL431BCLP,TL431BCLP,Local:TL431_LP_Wide,Texas Instruments LP only. Check custom pin numbering.,https://www.digikey.pt/en/products/result?keywords=TL431BCLP
+1,J2,ADC OUT,TSW-102-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,https://www.digikey.pt/en/products/result?keywords=TSW-102-07-G-S
+1,J6,MID MON,TSW-102-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,https://www.digikey.pt/en/products/result?keywords=TSW-102-07-G-S
+1,J1,PULSE IN,TSW-102-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,https://www.digikey.pt/en/products/result?keywords=TSW-102-07-G-S
+1,J3,SPI 3V3,TSW-105-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,,https://www.digikey.pt/en/products/result?keywords=TSW-105-07-G-S
+1,Harness,2-way housing,VHR-2N,,5 V only,https://www.digikey.pt/en/products/result?keywords=VHR-2N
+2,Harness,crimp,SVH-21T-P1.1,,"22-18 AWG, check insulation OD and tooling",https://www.digikey.pt/en/products/result?keywords=SVH-21T-P1.1

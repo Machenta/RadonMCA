@@ -1,0 +1,26 @@
+A19.3
+  explicit pin checks passed U1 U2 U3 U4 D3 J1 J2 J4 J5 J6 J7 R24 JP4
+  fit map rows 61 purchase references 62
+  one-segment supply and return True True
+  U3 pin 8 to C7 2.364 mm, nearest ground via 1.438 mm from return
+  one-segment supply and return True True
+  U4 pin 8 to C8 2.364 mm, nearest ground via 1.438 mm from return
+  SUM total branches 31.09 mm, vias 0
+  INV total branches 21.74 mm, vias 0
+  NEG total branches 24.15 mm, vias 0
+F6.6
+  explicit pin checks passed U1 U2 U3 U4 U5 U6 U8 J1 J2 J3 J4 J6 J7 D1 D2 D3 R27 R28 R29 R30
+  fit map rows 81 purchase references 81
+  one-segment supply and return True True
+  U1 pin 8 to C5 2.298 mm, nearest ground via 1.362 mm from return
+  one-segment supply and return True True
+  U2 pin 8 to C6 2.298 mm, nearest ground via 1.362 mm from return
+  one-segment supply and return True True
+  U3 pin 8 to C7 2.298 mm, nearest ground via 1.362 mm from return
+  one-segment supply and return True True
+  U4 pin 8 to C17 2.298 mm, nearest ground via 1.362 mm from return
+  FB total branches 11.97 mm, vias 0
+  FB2 total branches 12.93 mm, vias 0
+  SKIN total branches 9.88 mm, vias 0
+../slcd-c3.1
+  explicit pin checks passed J1 X1 X2

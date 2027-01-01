@@ -1,0 +1,24 @@
+C7 100n VDD 0
+C8 100n VDD 0
+C6 10u DIV 0
+C9 3.3p SUM CSA
+C14 560p INV SHAPE
+C15 15n FILT 0
+C16 680p NEG OUT
+U3 C7 pin 8 to capacitor pad centres mm 2.364
+U3 4 0 nearest plane via mm 1.098
+U3 8 VDD nearest plane via mm 1.098
+C7 2 0 nearest plane via mm 1.438
+U4 C8 pin 8 to capacitor pad centres mm 2.364
+U4 4 0 nearest plane via mm 1.098
+U4 8 VDD nearest plane via mm 1.098
+C8 2 0 nearest plane via mm 1.438
+SUM guard at 1 mm 73.5 %
+BLOCK guard at 1 mm 91.9 %
+PORT front copper to TEST or CAL mm 9.13
+AUXQ front copper to TEST or CAL mm 3.386
+BLOCK front copper to TEST or CAL mm 4.204
+U1 flat towards bottom, left to right VDD 0 VIN
+U2 flat towards bottom, left to right SET 0 ON
+PORT absolute peak V 0.3511
+AUXQ absolute peak V 0.3458

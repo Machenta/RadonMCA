@@ -1,0 +1,8 @@
+﻿MPN,Old buy,New buy,Old MCA refs,New MCA refs,Net delta EUR,Reason
+OPA2316IDR,5,3,U3 U4,,-3.28,Two for A19.3 plus one spare. Verify price for three.
+OPA2320AIDR,0,2,,U3 U4,7.14,Keep OPA2316IDR for A19.3.
+GRM32ER71A226KE20L,6,0,C8 C9 C14 C15 C19 C20,,-10.44,Removed from standard build.
+GRM32ER61A107ME20L,0,10,,C14 C15 C19 C20 C30 C31 C8 C9,9.59,8 fitted + 2 spares. Check effective capacitance at 1.65 V.
+RC1206FR-071RL,10,10,R12 R13 R15,R13,0.0,Keep pack of 10 for R13 and spare stock.
+WSL1206R0330FEA,0,2,,R12 R15,1.12,R12 and R15 only. Preserve 1 Ω on R13.
+C1210C105K3RACTU,1,3,C24,C24 C28 C29,0.88,"C24 plus C28 and C29. Prior estimate only, confirm Portugal stock and tier."

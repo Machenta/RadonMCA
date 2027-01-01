@@ -1,0 +1,28 @@
+A19.3-J7.step
+solid bounds (mm) (-4.825, -4.825, -1.885, 4.825, 4.825, 18.355)
+solid bounds (mm) (-3.5, -3.5, 2.355, 3.5, 3.5, 15.105)
+solid bounds (mm) (-4.0, -4.0, 9.105, 4.0, 4.0, 10.255)
+solid bounds (mm) (-0.455, -0.455, -1.745, 0.455, 0.455, 3.09934)
+solid bounds (mm) (-1.05, -1.05, 3.105, 1.05, 1.05, 15.105)
+solid bounds (mm) (-8.5, -42.0, 0.0, 89.5, 34.0, 1.53)
+PCB overlap mm3 0.0
+PCB overlap mm3 0.0
+PCB overlap mm3 0.0
+PCB overlap mm3 0.0
+PCB overlap mm3 0.0
+pad to housing (mm) 1.25399
+trace to housing (mm) 0.5
+F6.6-J7.step
+solid bounds (mm) (-4.825, -4.825, -1.885, 4.825, 4.825, 18.355)
+solid bounds (mm) (-3.5, -3.5, 2.355, 3.5, 3.5, 15.105)
+solid bounds (mm) (-4.0, -4.0, 9.105, 4.0, 4.0, 10.255)
+solid bounds (mm) (-0.455, -0.455, -1.745, 0.455, 0.455, 3.09934)
+solid bounds (mm) (-1.05, -1.05, 3.105, 1.05, 1.05, 15.105)
+solid bounds (mm) (-8.0, -25.0, 0.0, 90.0, 51.0, 1.53)
+PCB overlap mm3 0.0
+PCB overlap mm3 0.0
+PCB overlap mm3 0.0
+PCB overlap mm3 0.0
+PCB overlap mm3 0.0
+pad to housing (mm) 1.25399
+trace to housing (mm) 0.5

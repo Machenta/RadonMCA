@@ -1,0 +1,24 @@
+A19.3
+existing minima {'clearance': 0.2, 'copper_edge_clearance': 0.5, 'track_width': 0.2}
+conservative screen Counter({'text_height': 75, 'text_thickness': 74, 'silk_overlap': 6})
+track 0.22 vias {(0.35, 0.7)} min PTH ring (0.22499999999999998, 'J6', '1') PTH gap (1.25, 'J6', 'J6')
+connectors [('J1', 1.0), ('J2', 1.0), ('J4', 1.0), ('J5', 1.0), ('J6', 0.75), ('J7', 1.37), ('J7', 1.91), ('J8', 0.75)]
+F minimum mask web 0.575000000000003
+B minimum mask web 0.5799704140717035
+parallel close candidates (subset) 0 []
+F6.9
+existing minima {'clearance': 0.2, 'copper_edge_clearance': 0.5, 'track_width': 0.2}
+conservative screen Counter({'text_height': 114, 'text_thickness': 112, 'silk_overlap': 5})
+track 0.22 vias {(0.35, 0.7), (0.3, 0.7)} min PTH ring (0.35, 'J1', '1') PTH gap (1.539999999999992, 'J3', 'J3')
+connectors [('J1', 1.0), ('J2', 1.0), ('J3', 1.0), ('J4', 1.7), ('J5', 1.0), ('J6', 1.0), ('J7', 1.37), ('J7', 1.91)]
+F minimum mask web 0.30000000000001137
+B minimum mask web 0.5799704140717035
+parallel close candidates (subset) 1 [(0.0657, 'MID', (80.4, 73.0, 87.2, 79.8), (84.4, 73.0, 86.4, 75.0))]
+C3.1
+existing minima {'clearance': 0.2, 'copper_edge_clearance': 0.5, 'track_width': 0.2}
+conservative screen Counter()
+track 0.25 vias set() min PTH ring (0.22499999999999998, 'J1', '1') PTH gap (1.25, 'J1', 'J1')
+connectors [('J1', 0.75)]
+F minimum mask web 0.8000000000000114
+B minimum mask web 0.8000000000000114
+parallel close candidates (subset) 0 []

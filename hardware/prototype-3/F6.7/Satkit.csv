@@ -1,0 +1,9 @@
+﻿Basket,Product,Qty,Unit incl VAT,Line incl VAT,Purpose,Satkit Portugal
+Base,"680 resistors, 34 values, 1206 1%",1,5.54,5.54,Bench inventory. Keep specified board resistors.,https://satkit.pt/pack-de-resistencias-smd1206-680-unidades-em-34-valores-de
+Base,5 × 7 cm single-sided perfboard,2,0.58,1.16,2.54 mm grid for ADC1 monitor and dummy fixture. Replaces adapter allowance.,https://satkit.pt/placa-de-baquelite-para-prototipos-5x7cm-verde-para
+Base,"Black heat-shrink, 3 mm, by metre",2,0.29,0.58,Harness insulation. Deducted from combined shield allowance.,https://satkit.pt/tubo-termorretratil-preto-3mm-por-metro-para-eletronica-e
+Optional,ESD-14 fine tweezers,1,2.21,2.21,For 1206 and 1210 parts. Skip if owned.,https://satkit.pt/pincas-antiestaticas-esd-14-para-trabalhos-precisos-em
+Optional,GOOT CP-2515 solder wick,1,2.64,2.64,2.5 mm × 1.5 m for rework.,https://satkit.pt/soldadura-e-reballing/malla-dessoldadora-goot-wick-cp-2515-de-2-5-mm-x-1-5-metros
+Optional,"Kapton tape, 10 mm",1,4.31,4.31,Temporary masking and cable positioning.,https://satkit.pt/index.php?product_id=5012&route=product%2Fproduct
+Optional,Modular SMD storage box,4,0.74,2.96,One per capacitor value. Keep strips labelled.,https://satkit.pt/caixa-modular-para-componentes-smd-com-tampa-75mm-x-31-5mm
+Optional,Pro’sKit SN-390 PCB holder,1,14.76,14.76,Limited stock. Skip if you have a vise.,https://satkit.pt/suporte-para-pcb-pro-skit-sn-390-para-soldadura-e-montagem

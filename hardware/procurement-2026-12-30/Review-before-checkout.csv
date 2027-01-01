@@ -1,0 +1,12 @@
+﻿Section,MPN or material,Buy,Description,A19.3,F6.6,C3.1,Unit € net,Line € net,Evidence,Notes,Source
+Boards,1N4148,100,1N4148 DO-35,,D1 D2,,0.032,3.2,Prior Indexed,onsemi axial DO-35 only,https://eu.mouser.com/en/ProductDetail/onsemi/1N4148?qs=i4Fj9T%2FoRm8RMUhj5DeFQg%3D%3D
+Boards,RNCS1206BKE1K00,10,1k Ω 0.1% 1206,,R21,,0.12,1.2,Prior Check stock,"Exact catalogue listing found. Stock for this quantity unverified. German catalogue price, check minimum.",https://www.mouser.at/de/ProductDetail/SEI-Stackpole/RNCS1206BKE1K00?qs=FESYatJ8odJ2UucdJwJdOA%3D%3D
+Boards,C1210C105K3RACTU,1,1uF 1210 X7R,,C24,,0.44026826812788317,0.44,Prior Check stock,Exact catalogue listing found. Stock for this quantity unverified.,https://www.mouser.in/en/ProductDetail/KEMET/C1210C105K3RACTU?qs=fupkc3fsa%2FlJqf0vA3tj6w%3D%3D
+Boards,C1206C681J5GAC,1,680pF C0G 50V 1206,C16,,,0.19668446192750771,0.2,Prior Substitute,KEMET 680 pF 50 V C0G 5% 1206. Verify exact order suffix.,https://www.mouser.com/en/ProductDetail/KEMET/C1206C681J5GAC?qs=IeZyO0LKtX6gcRZCzdHw0A%3D%3D
+Boards,5000,20,Keystone 5000 red,TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 TP10,TP7 TP9 TP8 TP10 TP4 TP5 TP6 TP1 TP2 TP3,,0.196,3.92,Prior Indexed,Keystone miniature 5000 only,https://hr.mouser.com/en/ProductDetail/Keystone-Electronics/5000?qs=q0tsjPZWdm%252B9SiiTAbEwUw%3D%3D
+Boards,60712002241502,2,Würth WR-BNC vertical 50 Ω,J7,J7,,7.75,15.5,Check quote,4.78 mm square. Verify seating and plug access.,https://eu.mouser.com/en/ProductDetail/Wurth-Elektronik/60712002241502?qs=NeOn4crkEuuvoJ60oQHxdQ%3D%3D
+Boards,1206N3R3C202CT,3,3.3 pF 1206 ±0.25 pF C0G,C9,,,0.34,1.02,Check quote,Select one and keep two spares,https://hu.mouser.com/en/ProductDetail/Walsin/1206N3R3C202CT?qs=ZrPdAQfJ6DOtW2EoFWNpxA%3D%3D
+Boards,RC1206JR-070RL,3,0 Ω link 1206,JP4,,,0.15,0.45,Check quote,Install only after checks,
+Boards,SS14-E3/61T,3,40 V Schottky SMA,D3,,,0.35,1.05,Check quote,,https://www.vishay.com/docs/88746/ss12.pdf
+Boards,RC1206FR-07390KL,3,390 kΩ R21 1% 1206,,,,0.1,0.3,Check quote,Contingency pair only. Replace both H parts together.,
+Boards,RC1206FR-07274RL,3,274 Ω R22 1% 1206,,,,0.1,0.3,Check quote,Contingency pair only. Replace both H parts together.,

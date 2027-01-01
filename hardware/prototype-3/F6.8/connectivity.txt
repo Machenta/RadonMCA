@@ -1,0 +1,4 @@
+Fabrication ZIP SHA256 9e2b76d78a19dea96769649c6abc684b4a1d236e32a2aca7b3308480f0468d0f
+241 unique pins, 244 physical pads, 46 nets including isolated pins
+150 plated holes, 4 nonplated holes
+Opens: [] Shorts: [] Copper groups without pads: 0

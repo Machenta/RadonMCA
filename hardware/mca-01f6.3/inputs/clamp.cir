@@ -1,0 +1,33 @@
+F6.3 isolated input clamp
+.include tl431.lib
+.model axial D(IS=2.5n N=1.75 RS=0.6 CJO=4p TT=4n)
+C1 IN AC 220n
+C16 RAW 0 4.7u
+C24 DUMP 0 1u
+D1 SIG DUMP axial
+D2 0 SIG axial
+D3 PWR PROT schottky
+R1 AC SIG 220
+R2 SIG MID 47k
+R3 IN 0 1meg
+R11 SIG CH 1.5k
+R20 PROT RAW 10
+R21 KSH SENSE 1k
+R22 SENSE 0 10k
+R23 RAW 0 10k
+R24 RAW DUMP 470
+R31 DUMP KSH 10
+Vraw PWR 0 5
+Iraw RAW 0 6m
+.model schottky D(IS=2u N=1.1 RS=0.1 CJO=100p)
+Rsource SRC IN 1
+Xsh KSH 0 SENSE TL431
+Vmid MID 0 1.655
+Cinput CH 0 15p
+Vdd VDD 0 3.2
+Vhi CH h 0
+Dhi h VDD esd
+Vlo 0 l 0
+Dlo l CH esd
+.model esd D(Is=1p N=1 Rs=2)
+.nodeset v(dump)=2.78 v(sense)=2.495 v(raw)=4.6

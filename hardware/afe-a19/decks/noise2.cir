@@ -1,0 +1,87 @@
+AFE A18 6MeV
+.subckt OPA316 p m v g out
+Ren en 0 7350
+Bin op 0 V=1e5*(V(p)-V(m)+V(en))
+Rf op filt 1k noisy=0
+Cf filt 0 1.59155u
+Edrive out 0 filt 0 1
+.ends
+.options rshunt=1e12 method=gear
+C1 VIN 0 470n
+C2 VDD 0 100n
+C3 VDD 0 4.7u
+C4 BF 0 1u
+C5 BIAS 0 100n
+C6 DIV 0 10u
+C7 VDD 0 100n
+C8 VDD 0 100n
+C9 SUM CSA 3.3p
+C10 CAL SUM 1p
+C11 CAL 0 1n
+C12 CSA HP 4.7n
+C13 PZ HP 1u
+C14 INV SHAPE 560p
+C15 FILT 0 15n
+C16 NEG OUT 680p
+Rselect ON RAW 30m
+RJP4 OP PULSE 30m
+R1 VIN ON 680
+R2 ON SET 10k
+R3 SET 0 2.49k
+R4 RAW BF 47k
+R5 BF BIAS 47k
+R6 VDD DIV 10k
+R7 DIV 0 10k
+R8 SUM CSA 18meg
+R9 TEST CAL 100
+R10 CAL 0 100
+R11 CSA PZ 12.7k
+R12 HP INV 1k
+R13 INV SHAPE 8.66k
+R14 SHAPE FILT 330
+R15 NEG MID 1k
+R16 NEG OUT 2.2k
+R17 OUT OP 330
+R18 PULSE 0 100k
+R19 EXT LIMIT 1k
+R20 CSA SCAN 1k
+R23 MID GUARD 1k
+R24 ANODE SUM 1.5k
+XU3A DIV SUM VDD 0 CSA OPA316
+XU3B DIV MID VDD 0 MID OPA316
+XU4A MID INV VDD 0 SHAPE OPA316
+XU4B FILT NEG VDD 0 OUT OPA316
+Vext EXT 0 12.5
+Bsh ON 0 I=max(0,0.5*(V(SET)-2.495))
+Iset SET 0 2u
+Cdet DK DA 95p
+Ileak DK DA 2n
+Dphoto DA DK PD
+.model PD D(Is=1p N=1.5)
+RwireA ANODE DA 100m
+RwireK BIAS DK 100m
+Cpair DA DK 3p
+Cenv DA 0 2p
+Cguard GUARD 0 55p
+Cmidload MID 0 15p
+Cstray SUM 0 20p
+Cac PULSE acin 220n
+Rload acin ref 47220
+Vf ref 0 1.655
+Rin PULSE 0 1meg
+Cload PULSE 0 15p
+Vs VIN 0 15
+Vl VDD 0 5
+Ihit DK DA PULSE(0 2.67u 20u 1n 1n 99n 2m)
+Vtest TEST 0 0 AC 1
+.nodeset v(mid)=2.5 v(div)=2.5 v(csa)=2.46 v(sum)=2.5 v(on)=12.5 v(set)=2.495 v(bias)=12.5
+Rshot ns 0 1k
+Gshot DK DA ns 0 6.217909284791525e-06
+.control
+set wr_singlescale
+noise v(pulse) Vtest dec 50 10 10meg
+setplot noise1
+wrdata noise2.dat onoise_spectrum
+quit
+.endc
+.end

@@ -1,0 +1,31 @@
+# MCA-01 F6.8 · integrated shutdown prototype
+
+Use the [schematic](MCA.pdf), [fit map](fit.csv), [board](MCA.kicad_pcb) and [bare-board RFQ](FAB.md) together. Only the Full Active build is covered. Leave legacy optional pads unpopulated. No detector bias or chamber voltage belongs on this board. No S1 fixture or firmware is required. The candidate is for quoting and bench evaluation. It has not been built.
+
+## What changed
+
+The four-layer 98 × 76 mm outline and mounting holes remain unchanged. The new parts fit on top. R24 and TP2 moved for capacitor clearance. Only R9.1 changed net among the previous pins. The feedback networks, gain chain and filter remain as before.
+
+* D3 isolates the 10,000 µF C32 on PROT. The [Nichicon UVK1A103MHD](https://www.nichicon.com/en-us/part/uvk1a103mhd/8890/) is a 16 × 30.5 mm radial part on 7.5 mm pitch. Allow height tolerance, lead standoff and vent clearance. Positive goes to D3 cathode. R20 is now **1 Ω**, reducing loss during discharge and reference startup. R31 stays **10 Ω**. R20 is downstream of C32 and cannot limit its inrush. Check increased supply ripple sensitivity and clamp-rail current.
+* [U10 MAX809MEUR+T](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX803-MAX810Z.pdf) monitors PROT, not the Pico rail. Its active-low output is labelled READY. Low selects ground at [U11 TS5A3159DBVR](https://www.ti.com/lit/ds/symlink/ts5a3159.pdf) through NC. High selects the 2.5 V reference through NO. COM feeds R9. C33 and C34 bypass each supply locally. Use SOT-23-3 and SOT-23-6 DBV respectively. No SC70 or DCK. TP11 measures PROT and TP12 measures READY. Keep both away from Pico inputs.
+* R9 and R10 discharge C3 when READY is low. U3 and U4 follow DIV down, sinking charge from MID and MID2 while the 3.3 V rail is powered. The assumed 2 Ω switch resistance shifts nominal DIV by about −0.22 mV. Recalibrate. READY indicates switch selection only. Wait for settled voltages and reinitialize SPI before acquiring.
+* [Alternatives](alternatives.csv) compare a simulated 47 Ω switched shunt across each bank with the selected circuit. At 30 ms, the channel model draws about 7.86 mA with the shunt versus 1.45 mA without it for nearly identical voltage. The drivers actively oppose extra discharge. Retain all eight 100 µF ceramics. At 200 µF effective per bank peak simulated impedance remains below 0.1 Ω through 200 kHz, but at 140 µF it exceeds the target. Verify actual capacitance under bias. The [4.7 µF C3 trial](fast-C3.csv) raised modeled peak channel supply current to 66.45 mA. The fitted C3 remains 10 µF.
+
+## Limits of the evidence
+
+[Buffer transients](buffer.csv) use ngspice and the TI OPAx320-Q1 proxy with F6.7 reference interconnect estimates, fixed 3.3 V, ideal switched feed, 2 Ω series resistance, no credit for clamps and a grounded-source AC input approximation. Each stage is simulated separately. Startup, drop, re-enable after 160 ms and another failure 20 ms later are exercised in 12 runs. The latest sampled crossing below 150 mV of DIV, the bank and the representative input is 109.38 ms. The 230 ms restart sample includes intentional recharging. Peak channel current includes startup.
+
+[Charge bounds](hold.csv) are separate from the amplifier simulation. Assume no incoming current after a trip at 4.25 V, 8,000 µF minimum, 0.2 Ω lumped ESR and path resistance, 1.01 Ω R20, 1 ms assertion allowance, and ≤25 mA **total** post-trip current including capacitor leakage. RAW remains above the chosen 3.70 V screening floor for 165.32 ms. At 45 mA the 150 ms criterion fails. This is not a regulator guarantee. The final unpowered behavior, input backfeeding, shorts downstream of D3, GPIO drive, temperature, switch transients and simultaneous rail collapse require physical tests.
+
+## First article
+
+1. Confirm stack, plated holes, component clearance and electrical test with the fabricator. Check [continuity](continuity.csv) and C32 polarity. The drill parser reported KiCad's G90 header convention. Check both drills in the supplier preview.
+2. Initially leave PGAs, Pico, generator and AFE disconnected. Ramp a current-limited 5 V bench supply from zero. Avoid hot plugging. C32 alone needs at least 0.45 s to reach 4.5 V at 100 mA. Confirm normal PROT above 4.55 V, healthy RAW and VDD, startup current and no reset cycling. Measure C32 before handling.
+3. Trigger on TP12 falling. Record TP11, TP2 and TP4, then repeat for RAW, C19 pad 1 (MID2) and SIG. Check fast unplug, slow fall, brownout, bounce and early restart. Verify the 25 mA budget, actual timing, regulated VDD for at least 150 ms on sustained shutdown, both banks below 150 mV by then and no rebound. Check every PGA input against instantaneous rails throughout collapse per [Microchip limits](https://ww1.microchip.com/downloads/en/DeviceDoc/21117B.pdf). Stop for overshoot, droop, ringing or unexpected backfeed.
+4. Repeat with PGAs installed only after passing. Check both pin 3 voltages, reference impedance, ADC range, pulse heights, noise and gain under the actual supply. Validate Pico and AFE sequencing separately.
+
+## Purchase and reproduction
+
+Use [Mouser-F6.8.csv](Mouser-F6.8.csv) alone for a quote. It covers A19.3, F6.8 and the C3.1 dummy carrier, stock and spare op-amp. [Components.csv](Components.csv) includes the held detector separately. The €270.40 planning total uses the old €44 net board and freight allowance, Portuguese 23% VAT, a €3.50 net placeholder for C32, [DigiKey proxy for U10](https://www.digikey.de/en/products/detail/analog-devices-inc-maxim-integrated/MAX809MEUR-T/1173225), [U11](https://eu.mouser.com/en/ProductDetail/Texas-Instruments/TS5A3159DBVR?qs=0O%2FZFlpUpJWGf6nmVX%2FYzw%3D%3D) and [22 test points](https://eu.mouser.com/en/ProductDetail/Keystone-Electronics/5000?qs=q0tsjPZWdm%252B9SiiTAbEwUw%3D%3D). No live checkout, fabrication quote or order. Do not mix with F6.7 or S1 lists.
+
+Run bash run.sh with KiCad 9, KICAD9_FOOTPRINT_DIR, pcbnew, Gerbonara, Shapely, ngspice, NumPy and the existing local TI model. The checked-in scripts use the F6.7 source board and combined baseline BOM. Inspect erc.txt, drc.txt and connectivity.txt before using any regenerated archive.

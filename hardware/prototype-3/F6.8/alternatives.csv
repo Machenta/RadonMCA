@@ -1,0 +1,13 @@
+stage,case,peak_ohms_200k,phase_margin_deg,mA_at_30ms_from_supply,mid_at_30ms_V
+1,400 uF effective,0.07941,74.07,,
+1,200.0 uF effective,0.09175,61.26,,
+1,140.0 uF effective,0.11183,53.83,,
+1,100.0 uF effective,0.14015,46.96,,
+1,switch alone,,,1.45,0.68165
+1,47 ohm shunt,,,7.856,0.68144
+2,400 uF effective,0.07804,72.94,,
+2,200.0 uF effective,0.08698,61.73,,
+2,140.0 uF effective,0.10548,54.75,,
+2,100.0 uF effective,0.13213,48.07,,
+2,switch alone,,,1.45,0.68171
+2,47 ohm shunt,,,7.857,0.68145

@@ -1,0 +1,500 @@
+{
+  "J1": [
+    "PULSE IN",
+    "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    "TSW-102-07-G-S",
+    ""
+  ],
+  "C1": [
+    "220n",
+    "Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
+    "MKS2C032201B00JSSD",
+    ""
+  ],
+  "R1": [
+    "220",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "CRCW1206220RFKEAHP",
+    ""
+  ],
+  "U1": [
+    "MCP6S21-I/SN",
+    "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    "MCP6S21-I/SN",
+    ""
+  ],
+  "R11": [
+    "1.5k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-071K5L",
+    ""
+  ],
+  "U2": [
+    "MCP6S21-I/SN",
+    "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    "MCP6S21-I/SN",
+    ""
+  ],
+  "U3": [
+    "OPA2316IDR",
+    "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    "OPA2316IDR",
+    ""
+  ],
+  "R4": [
+    "220",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-07220RL",
+    ""
+  ],
+  "J2": [
+    "ADC OUT",
+    "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    "TSW-102-07-G-S",
+    ""
+  ],
+  "R2": [
+    "47k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-0747KL",
+    ""
+  ],
+  "R7": [
+    "47k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-0747KL",
+    ""
+  ],
+  "R8": [
+    "47k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-0747KL",
+    ""
+  ],
+  "R3": [
+    "1meg",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-071ML",
+    ""
+  ],
+  "D1": [
+    "1N4148",
+    "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+    "1N4148",
+    ""
+  ],
+  "D2": [
+    "1N4148",
+    "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+    "1N4148",
+    ""
+  ],
+  "C2": [
+    "470p",
+    "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "C1206C471J5GACTU",
+    ""
+  ],
+  "J3": [
+    "SPI 3V3",
+    "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+    "TSW-105-07-G-S",
+    ""
+  ],
+  "R5": [
+    "15k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-0715KL",
+    ""
+  ],
+  "R6": [
+    "15k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-0715KL",
+    ""
+  ],
+  "R9": [
+    "5.11k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RT1206BRE075K11L",
+    ""
+  ],
+  "R10": [
+    "10k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RT1206BRD0710KL",
+    ""
+  ],
+  "R22": [
+    "10k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RT1206BRD0710KL",
+    ""
+  ],
+  "C3": [
+    "10u",
+    "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder",
+    "GCM32ER71E106MA57L",
+    ""
+  ],
+  "C4": [
+    "10u",
+    "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder",
+    "GCM32ER71E106MA57L",
+    ""
+  ],
+  "C11": [
+    "10u",
+    "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder",
+    "GCM32ER71E106MA57L",
+    ""
+  ],
+  "C5": [
+    "100n",
+    "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "C1206C104K5RACTU",
+    ""
+  ],
+  "C6": [
+    "100n",
+    "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "C1206C104K5RACTU",
+    ""
+  ],
+  "C7": [
+    "100n",
+    "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "C1206C104K5RACTU",
+    ""
+  ],
+  "C10": [
+    "100n",
+    "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "C1206C104K5RACTU",
+    ""
+  ],
+  "C17": [
+    "100n",
+    "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "C1206C104K5RACTU",
+    ""
+  ],
+  "C23": [
+    "100n",
+    "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "C1206C104K5RACTU",
+    ""
+  ],
+  "R14": [
+    "10k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-0710KL",
+    ""
+  ],
+  "R23": [
+    "10k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-0710KL",
+    ""
+  ],
+  "C13": [
+    "220n",
+    "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "C1206C224K5RACTU",
+    ""
+  ],
+  "R12": [
+    "1",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-071RL",
+    ""
+  ],
+  "R13": [
+    "1",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-071RL",
+    ""
+  ],
+  "C8": [
+    "22u",
+    "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder",
+    "GRM32ER71A226KE20L",
+    ""
+  ],
+  "C9": [
+    "22u",
+    "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder",
+    "GRM32ER71A226KE20L",
+    ""
+  ],
+  "C14": [
+    "22u",
+    "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder",
+    "GRM32ER71A226KE20L",
+    ""
+  ],
+  "C15": [
+    "22u",
+    "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder",
+    "GRM32ER71A226KE20L",
+    ""
+  ],
+  "C19": [
+    "22u",
+    "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder",
+    "GRM32ER71A226KE20L",
+    ""
+  ],
+  "C20": [
+    "22u",
+    "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder",
+    "GRM32ER71A226KE20L",
+    ""
+  ],
+  "C12": [
+    "4.7u",
+    "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder",
+    "GRM32DR71E475KA61L",
+    ""
+  ],
+  "U5": [
+    "MCP1702-3302E/TO",
+    "Package_TO_SOT_THT:TO-92_Inline_Wide",
+    "MCP1702-3302E/TO",
+    ""
+  ],
+  "U6": [
+    "REF5025ID",
+    "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    "REF5025ID",
+    ""
+  ],
+  "C16": [
+    "4.7u",
+    "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder",
+    "GRM32DR71E475KA61L",
+    ""
+  ],
+  "U4": [
+    "OPA2316IDR",
+    "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    "OPA2316IDR",
+    ""
+  ],
+  "R15": [
+    "1",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-071RL",
+    ""
+  ],
+  "R16": [
+    "10k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-0710KL",
+    ""
+  ],
+  "C18": [
+    "220n",
+    "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "C1206C224K5RACTU",
+    ""
+  ],
+  "U7": [
+    "CD74HC4066M96",
+    "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+    "CD74HC4066M96",
+    ""
+  ],
+  "R17": [
+    "1k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-071KL",
+    ""
+  ],
+  "R18": [
+    "47k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-0747KL",
+    ""
+  ],
+  "J5": [
+    "RESET",
+    "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    "TSW-102-07-G-S",
+    ""
+  ],
+  "C21": [
+    "100n",
+    "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "C1206C104K5RACTU",
+    ""
+  ],
+  "J6": [
+    "MID MON",
+    "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    "TSW-102-07-G-S",
+    ""
+  ],
+  "R19": [
+    "100",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-07100RL",
+    ""
+  ],
+  "C22": [
+    "100n",
+    "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "C1206C104K5RACTU",
+    ""
+  ],
+  "D3": [
+    "1N5817",
+    "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+    "1N5817",
+    ""
+  ],
+  "R20": [
+    "10",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "ERJ-8ENF10R0V",
+    ""
+  ],
+  "R31": [
+    "10",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "ERJ-8ENF10R0V",
+    ""
+  ],
+  "R24": [
+    "470",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-07470RL",
+    ""
+  ],
+  "U8": [
+    "TL431BCLP",
+    "Local:TL431_LP_Wide",
+    "TL431BCLP",
+    "Texas Instruments LP only. Check custom pin numbering."
+  ],
+  "R21": [
+    "1k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RNCS1206BKE1K00",
+    ""
+  ],
+  "U9": [
+    "LM4040C25ILP",
+    "Package_TO_SOT_THT:TO-92_Inline_Wide",
+    "LM4040C25ILP",
+    ""
+  ],
+  "R26": [
+    "2.2k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-072K2L",
+    ""
+  ],
+  "R25": [
+    "0",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206JR-070RL",
+    ""
+  ],
+  "R27": [
+    "2.2k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-072K2L",
+    ""
+  ],
+  "R28": [
+    "2.2k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-072K2L",
+    ""
+  ],
+  "R29": [
+    "2.2k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-072K2L",
+    ""
+  ],
+  "R30": [
+    "2.2k",
+    "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+    "RC1206FR-072K2L",
+    ""
+  ],
+  "J7": [
+    "BNC IN",
+    "Connector_Coaxial:BNC_TEConnectivity_1478204_Vertical",
+    "1-1478204-0",
+    "6.25 mm drawing vs 6.35 mm footprint. Check physical fit or omit."
+  ],
+  "TP1": [
+    "PWR",
+    "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm",
+    "FORMED WIRE 0.5 mm tinned Cu",
+    ""
+  ],
+  "TP2": [
+    "VDD",
+    "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm",
+    "FORMED WIRE 0.5 mm tinned Cu",
+    ""
+  ],
+  "TP3": [
+    "VREF",
+    "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm",
+    "FORMED WIRE 0.5 mm tinned Cu",
+    ""
+  ],
+  "TP4": [
+    "MID",
+    "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm",
+    "FORMED WIRE 0.5 mm tinned Cu",
+    ""
+  ],
+  "TP5": [
+    "P1",
+    "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm",
+    "FORMED WIRE 0.5 mm tinned Cu",
+    ""
+  ],
+  "TP6": [
+    "P2",
+    "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm",
+    "FORMED WIRE 0.5 mm tinned Cu",
+    ""
+  ],
+  "TP7": [
+    "ADC",
+    "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm",
+    "FORMED WIRE 0.5 mm tinned Cu",
+    ""
+  ],
+  "TP8": [
+    "GND",
+    "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm",
+    "FORMED WIRE 0.5 mm tinned Cu",
+    ""
+  ],
+  "TP10": [
+    "GND",
+    "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm",
+    "FORMED WIRE 0.5 mm tinned Cu",
+    ""
+  ],
+  "TP9": [
+    "BUF",
+    "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm",
+    "FORMED WIRE 0.5 mm tinned Cu",
+    ""
+  ],
+  "C24": [
+    "1u",
+    "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder",
+    "C1210C105K3RACTU",
+    ""
+  ]
+}

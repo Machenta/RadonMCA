@@ -1,0 +1,2 @@
+# C3.2 coupon order
+24 mm square, 2 layers, 1.6 mm FR4, 35 µm copper, ENIG. Both masks and legends. Inner 7 mm square unplated route R1. Deburr both lips. Four 2.30 mm NPTH. Two J1 plated holes 0.85 mm nominal finished, standard soldered through-hole tolerance for prototype quote. Check actual PH pins on a coupon. Minimum track and clearance rules 0.20 mm, minimum silk clearance 0.15 mm. No paste. Do not add order numbers under sensor or near wire anchors.

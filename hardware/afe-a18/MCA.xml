@@ -1,0 +1,1479 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/nuno/RadonMCA/hardware/afe-a18/MCA.kicad_sch</source>
+    <date>2026-12-28T18:13:37+0100</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Detector module</title>
+        <company>AFE    /    Engineering prototype</company>
+        <rev>A18</rev>
+        <date/>
+        <source>MCA.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>470n</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7e8ee59b-fca4-5774-82e9-d957e09a6483</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>89c1195d-63b8-5fd1-b768-1c95fa1f6da2</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>4.7u</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d1bc181f-01b3-5259-85cb-f5c5b70f01c7</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ff2c6a01-7b1d-5247-8309-4b98952027be</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5876ed30-c5e3-5b76-a255-67ec742845d8</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>10u</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8b88ecdb-d06b-5110-9959-ed8ef1df9558</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>633b3881-5a1b-5f9b-bed9-0e5a994ca951</tstamps>
+    </comp>
+    <comp ref="C8">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3d7a6ea5-fb20-5f5d-afc7-3db161d0e8f1</tstamps>
+    </comp>
+    <comp ref="C9">
+      <value>3.3p</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Ch" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a934916a-6d48-54b2-8531-6fae6b93ff19</tstamps>
+    </comp>
+    <comp ref="C10">
+      <value>1p</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Ch" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca2b40e2-8be9-52e0-b2d5-ed20657eb50d</tstamps>
+    </comp>
+    <comp ref="C11">
+      <value>1n</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5bb9c2a1-09be-59e9-b239-19e163748aa5</tstamps>
+    </comp>
+    <comp ref="C12">
+      <value>4.7n</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Ch" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d69f94ce-2e89-577f-a9f5-7e91cbe53151</tstamps>
+    </comp>
+    <comp ref="C13">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Ch" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>24dce922-c662-5320-a32e-da672386315e</tstamps>
+    </comp>
+    <comp ref="C14">
+      <value>560p</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Ch" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>28a7f48b-5487-5261-9259-70a810421c29</tstamps>
+    </comp>
+    <comp ref="C15">
+      <value>15n</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>10000258-dace-51c8-be5c-101c6aa6fa8b</tstamps>
+    </comp>
+    <comp ref="C16">
+      <value>680p</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Ch" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d4ada04c-bb6d-567b-9e61-223ccad03346</tstamps>
+    </comp>
+    <comp ref="C17">
+      <value>3.3p</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Ch" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8f524af6-8b10-5554-84b0-72b88d6fc4ef</tstamps>
+    </comp>
+    <comp ref="C18">
+      <value>4.7n</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Ch" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5334fcf0-a5ee-537b-a5a5-eb45bd7c64c1</tstamps>
+    </comp>
+    <comp ref="C19">
+      <value>560p</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Ch" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>329d26d1-d517-58de-90c7-20e270012203</tstamps>
+    </comp>
+    <comp ref="C20">
+      <value>15n</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>71b15547-6d5d-540e-841e-06c1c4717046</tstamps>
+    </comp>
+    <comp ref="C21">
+      <value>680p</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Ch" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>912a29f9-3af2-59c3-aa12-4a82585c2498</tstamps>
+    </comp>
+    <comp ref="C22">
+      <value>10n</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Ch" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76fd4e94-5f34-589b-a783-56280b7ca470</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>1N4148</value>
+      <footprint>Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Clamp" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eb3ecc26-11d8-5222-8a95-03ff5ca762e8</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>1N4148</value>
+      <footprint>Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Clamp" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>59ae00c7-f75a-5e5a-9c0b-3a527ec6c3db</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>15 V</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="In" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0437d87f-1561-5dee-91c5-e135aef8c269</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>EXT BIAS</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="In" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7f71e929-dc2d-5989-b9f4-c438cbfff257</tstamps>
+    </comp>
+    <comp ref="J4">
+      <value>TO MCA</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Out" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f3960ea9-e47a-5641-9ac9-8388757eab99</tstamps>
+    </comp>
+    <comp ref="J5">
+      <value>SELECT</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Selector" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9bf707f9-eb3c-563d-8bb4-a7afd3b0c8bd</tstamps>
+    </comp>
+    <comp ref="J6">
+      <value>B2B-PH-K</value>
+      <footprint>Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Detector" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f6f22dd7-abbd-58ac-bdcc-5ffed9ef92f7</tstamps>
+    </comp>
+    <comp ref="J7">
+      <value>CAL BNC</value>
+      <footprint>Connector_Coaxial:BNC_TEConnectivity_1478204_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_Coaxial:BNC_TEConnectivity_1478204_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="In" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>afcb835d-f994-5edf-9dfe-746b3281eaa7</tstamps>
+    </comp>
+    <comp ref="J8">
+      <value>LV CHARGE</value>
+      <footprint>Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Charge" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e68dc16a-ab22-5d1d-a4c6-d7303bc6015a</tstamps>
+    </comp>
+    <comp ref="JP4">
+      <value>0</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c81ce2bd-632d-51a2-87a1-4674ba6a556f</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>680</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e7e502be-1fc1-531f-90cb-115cf09a7e79</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>893cbbd8-6336-5a0e-8ea9-25ec4e20b46c</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>2.49k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6f063600-18a7-5a0b-9bce-cdb6c1fc23e9</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>49e66325-e3b4-5a37-b031-066eff7e72d4</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>865e074c-2b81-51ac-a47d-69664a91795d</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b46f8b1f-0b64-5f65-8ecc-000a00589163</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>de46f913-8a74-5e71-bcd8-681f4d539722</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>18meg</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f20f007b-3487-527a-bfb7-aa8d3dc16027</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>100</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>06b7db41-97d2-51b2-aa15-c9795eeae3c6</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>100</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2238e27d-ad8d-5782-a894-a0006acc94bf</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>12.7k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b3bed4f6-1315-59ab-8103-997f021a1b22</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>26f95473-67f5-56af-a41c-00b28595f42f</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>8.66k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2f77c374-07d5-5f55-a73d-140032b32e56</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>330</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3f8967ef-36f1-5e59-a2f1-321f81cfa86f</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>93aac629-09d4-56c6-b843-8947fd861127</tstamps>
+    </comp>
+    <comp ref="R16">
+      <value>2.2k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>134debb3-16ea-5f5d-9184-70e8c0be9c71</tstamps>
+    </comp>
+    <comp ref="R17">
+      <value>330</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4471042-d696-584d-b8e9-7a4a0f45392b</tstamps>
+    </comp>
+    <comp ref="R18">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>734707fb-eb6e-5181-9d06-255540149869</tstamps>
+    </comp>
+    <comp ref="R19">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d91688f-c847-52d5-be02-f56c76f74577</tstamps>
+    </comp>
+    <comp ref="R20">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7fcf53ed-1752-5d43-a6e3-c2556b333627</tstamps>
+    </comp>
+    <comp ref="R21">
+      <value>2.2meg</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9261adce-e26c-5273-b956-8dee09c62138</tstamps>
+    </comp>
+    <comp ref="R22">
+      <value>1.54k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>67f06be1-dff0-5799-95ce-985050081cf9</tstamps>
+    </comp>
+    <comp ref="R23">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>80cc49cc-00b7-5383-a1da-90ad7f1613a5</tstamps>
+    </comp>
+    <comp ref="R24">
+      <value>1.5k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cc735828-0dda-5da6-b542-36f984d53bb7</tstamps>
+    </comp>
+    <comp ref="R25">
+      <value>1.5k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f1624506-a0fa-522f-b19d-0bcc9f1404d6</tstamps>
+    </comp>
+    <comp ref="R26">
+      <value>10meg</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d6b4113-a7ec-553d-8b49-b1390601edff</tstamps>
+    </comp>
+    <comp ref="R27">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Rh" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7cc8c9df-97c3-5b92-a9e4-a283221f38a3</tstamps>
+    </comp>
+    <comp ref="TP1">
+      <value>VIN</value>
+      <footprint>TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Probe" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>817a70ec-866c-55ad-8364-7d27e09c8e42</tstamps>
+    </comp>
+    <comp ref="TP2">
+      <value>VDD</value>
+      <footprint>TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Probe" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>332b6a07-feb3-582a-872c-d9f7fa777363</tstamps>
+    </comp>
+    <comp ref="TP3">
+      <value>ON</value>
+      <footprint>TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Probe" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b45243cd-b3e2-5105-b0ec-91a2e3c369c2</tstamps>
+    </comp>
+    <comp ref="TP4">
+      <value>BIAS</value>
+      <footprint>TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Probe" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1fcc79e4-dd09-54f6-96cb-063903ce91af</tstamps>
+    </comp>
+    <comp ref="TP5">
+      <value>GUARD</value>
+      <footprint>TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Probe" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0bb88011-09a3-5979-9810-921d52a59325</tstamps>
+    </comp>
+    <comp ref="TP6">
+      <value>SCAN</value>
+      <footprint>TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Probe" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>987afd17-ee03-59f0-a1b9-b55b6cb17102</tstamps>
+    </comp>
+    <comp ref="TP7">
+      <value>SHAPE</value>
+      <footprint>TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Probe" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bdaecb43-21de-5c51-8367-ae0c1e04ca66</tstamps>
+    </comp>
+    <comp ref="TP8">
+      <value>OUT</value>
+      <footprint>TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Probe" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>919d37ca-8efd-5c92-bb1a-5a10edeff1fd</tstamps>
+    </comp>
+    <comp ref="TP9">
+      <value>0</value>
+      <footprint>TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Probe" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a914bb34-30e9-5045-a7e6-7f225d912ec5</tstamps>
+    </comp>
+    <comp ref="TP10">
+      <value>0</value>
+      <footprint>TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Probe" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fd27d577-50da-5931-9d85-978da0639beb</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>LM78L05ACZ</value>
+      <footprint>Package_TO_SOT_THT:TO-92_Inline_Wide</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_THT:TO-92_Inline_Wide</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Power" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>42667ba4-eb0b-5389-a3b1-04d275f1d1b9</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>TL431BCLP</value>
+      <footprint>Local:TL431_LP_Wide</footprint>
+      <fields>
+        <field name="Footprint">Local:TL431_LP_Wide</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Shunt" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4061e7ce-6a94-5fd1-8b06-ddc69b55fde8</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>OPA2316ID</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Op" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a3e950f2-0595-5bde-91df-403c143fb858 c68804ce-df34-5edc-b7af-e8239368ffc3 9ff3411e-f83c-54c5-9aa6-9e63a9866259</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>OPA2316ID</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCA" part="Op" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="MCA.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>80ba2b60-7cdf-58c5-b703-9cf6ceb21de6 7175e371-efa5-51bf-9beb-c07dbcc8f3c2 606e8850-a146-5370-8eff-f3b4bdc526a4</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="MCA" part="C">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCA" part="Ch">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">Ch</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCA" part="Charge">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">Charge</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="IN" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCA" part="Clamp">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">Clamp</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCA" part="Detector">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">Detector</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="K" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCA" part="In">
+      <fields>
+        <field name="Reference">I</field>
+        <field name="Value">In</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="LINE" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCA" part="Op">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Op</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="−" type="passive"/>
+        <pin num="3" name="+" type="passive"/>
+        <pin num="4" name="V−" type="passive"/>
+        <pin num="5" name="+" type="passive"/>
+        <pin num="6" name="−" type="passive"/>
+        <pin num="7" name="" type="passive"/>
+        <pin num="8" name="V+" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCA" part="Out">
+      <fields>
+        <field name="Reference">O</field>
+        <field name="Value">Out</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="LINE" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCA" part="Power">
+      <fields>
+        <field name="Reference">P</field>
+        <field name="Value">Power</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OUT" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="IN" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCA" part="Probe">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">Probe</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCA" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCA" part="Rh">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">Rh</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCA" part="Selector">
+      <fields>
+        <field name="Reference">S</field>
+        <field name="Value">Selector</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="INT" type="passive"/>
+        <pin num="2" name="RAW" type="passive"/>
+        <pin num="3" name="EXT" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCA" part="Shunt">
+      <fields>
+        <field name="Reference">S</field>
+        <field name="Value">Shunt</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+        <pin num="3" name="REF" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="MCA">
+      <uri>/home/nuno/RadonMCA/hardware/afe-a18/MCA.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="0" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C20" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="D1" pin="2" pintype="passive"/>
+      <node ref="D2" pin="1" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="J7" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="J8" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J8" pin="3" pinfunction="GND" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="R26" pin="2" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="TP10" pin="1" pintype="passive"/>
+      <node ref="TP9" pin="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="V−" pintype="passive"/>
+      <node ref="U4" pin="4" pinfunction="V−" pintype="passive"/>
+    </net>
+    <net code="2" name="ANODE" class="Default">
+      <node ref="J6" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="R24" pin="1" pintype="passive"/>
+    </net>
+    <net code="3" name="AUXQ" class="Default">
+      <node ref="C22" pin="1" pintype="passive"/>
+      <node ref="D1" pin="1" pintype="passive"/>
+      <node ref="D2" pin="2" pintype="passive"/>
+      <node ref="R26" pin="1" pintype="passive"/>
+      <node ref="R27" pin="2" pintype="passive"/>
+    </net>
+    <net code="4" name="BF" class="Default">
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="BIAS" class="Default">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="J6" pin="2" pinfunction="K" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="TP4" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="BLOCK" class="Default">
+      <node ref="C22" pin="2" pintype="passive"/>
+      <node ref="R25" pin="1" pintype="passive"/>
+    </net>
+    <net code="7" name="CAL" class="Default">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+    </net>
+    <net code="8" name="CSA" class="Default">
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C17" pin="2" pintype="passive"/>
+      <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+      <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="R22" pin="1" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="U3" pin="1" pintype="passive"/>
+    </net>
+    <net code="9" name="DIV" class="Default">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="+" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="+" pintype="passive"/>
+    </net>
+    <net code="10" name="EXT" class="Default">
+      <node ref="J2" pin="1" pinfunction="LINE" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+    </net>
+    <net code="11" name="FILT" class="Default">
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="C20" pin="1" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="U4" pin="5" pinfunction="+" pintype="passive"/>
+    </net>
+    <net code="12" name="GUARD" class="Default">
+      <node ref="R23" pin="2" pintype="passive"/>
+      <node ref="TP5" pin="1" pintype="passive"/>
+    </net>
+    <net code="13" name="HP" class="Default">
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C18" pin="2" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+    </net>
+    <net code="14" name="INV" class="Default">
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="C19" pin="1" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="−" pintype="passive"/>
+    </net>
+    <net code="15" name="LIMIT" class="Default">
+      <node ref="J5" pin="3" pinfunction="EXT" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+    </net>
+    <net code="16" name="MID" class="Default">
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R23" pin="1" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="−" pintype="passive"/>
+      <node ref="U3" pin="7" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="+" pintype="passive"/>
+    </net>
+    <net code="17" name="NEG" class="Default">
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="C21" pin="1" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="−" pintype="passive"/>
+    </net>
+    <net code="18" name="ON" class="Default">
+      <node ref="J5" pin="1" pinfunction="INT" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="TP3" pin="1" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="K" pintype="passive"/>
+    </net>
+    <net code="19" name="OP" class="Default">
+      <node ref="JP4" pin="1" pintype="passive"/>
+      <node ref="R17" pin="2" pintype="passive"/>
+    </net>
+    <net code="20" name="OUT" class="Default">
+      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="C21" pin="2" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
+      <node ref="TP8" pin="1" pintype="passive"/>
+      <node ref="U4" pin="7" pintype="passive"/>
+    </net>
+    <net code="21" name="PORT" class="Default">
+      <node ref="J8" pin="2" pinfunction="IN" pintype="passive"/>
+      <node ref="R27" pin="1" pintype="passive"/>
+    </net>
+    <net code="22" name="PULSE" class="Default">
+      <node ref="J4" pin="1" pinfunction="LINE" pintype="passive"/>
+      <node ref="JP4" pin="2" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+    </net>
+    <net code="23" name="PZ" class="Default">
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R22" pin="2" pintype="passive"/>
+    </net>
+    <net code="24" name="RAW" class="Default">
+      <node ref="J5" pin="2" pinfunction="RAW" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="25" name="SCAN" class="Default">
+      <node ref="R20" pin="2" pintype="passive"/>
+      <node ref="TP6" pin="1" pintype="passive"/>
+    </net>
+    <net code="26" name="SET" class="Default">
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="REF" pintype="passive"/>
+    </net>
+    <net code="27" name="SHAPE" class="Default">
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C19" pin="2" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+      <node ref="TP7" pin="1" pintype="passive"/>
+      <node ref="U4" pin="1" pintype="passive"/>
+    </net>
+    <net code="28" name="SUM" class="Default">
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="R21" pin="1" pintype="passive"/>
+      <node ref="R24" pin="2" pintype="passive"/>
+      <node ref="R25" pin="2" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="−" pintype="passive"/>
+    </net>
+    <net code="29" name="TEST" class="Default">
+      <node ref="J7" pin="1" pinfunction="LINE" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+    </net>
+    <net code="30" name="VDD" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="TP2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="OUT" pintype="passive"/>
+      <node ref="U3" pin="8" pinfunction="V+" pintype="passive"/>
+      <node ref="U4" pin="8" pinfunction="V+" pintype="passive"/>
+    </net>
+    <net code="31" name="VIN" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="LINE" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="TP1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="IN" pintype="passive"/>
+    </net>
+  </nets>
+</export>

@@ -1,0 +1,4 @@
+(footprint "Wire" (version 20240108)(generator pcbnew)(layer "F.Cu")
+ (property "Reference" "X" (at 0 -2.35)(layer "F.SilkS")(effects(font(size 0.8 0.8))))
+ (property "Value" "Wire" (at 0 0)(layer "F.Fab")(effects(font(size 0.8 0.8))))
+ (attr smd) (pad "1" smd rect(at 0 0)(size 1.6 1.8)(solder_mask_margin 0.05)(layers "F.Cu" "F.Mask")))

@@ -1,0 +1,3 @@
+Nominal Anode wire surface to upper silicon edge 0.305 mm
+Nominal Cathode wire surface to rear mask along run to X2 0.076 mm
+Nominal clearance at aperture exit 0.41 mm

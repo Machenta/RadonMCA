@@ -1,0 +1,6 @@
+﻿Part,Base qty,Buy,Base net,New net,Added net,Notes
+CL31B104KBCNNNC,20,100,1.42,4.2,2.78,Mouser Belgium 100 tier.
+CL31B105KAHNNNE,10,50,0.89,4.45,3.56,Prior price allowance. Verify Portuguese 50 tier. Reserve one for monitor.
+CL31B106KAHNNNE,0,20,0.0,3.04,3.04,General stock only. Mouser Europe 10 tier. Retain the specified PCB capacitors.
+C1206C103K5RACTU,0,20,0.0,2.14,2.14,General stock only. Mouser Europe 10 tier. Retain the specified PCB capacitors.
+Satkit 680,0,1,0.0,4.5,4.5,"Satkit €5.54 incl VAT. Keep rated board parts. Kit lacks 220 Ω, 470 Ω, 2.2 kΩ and 47 kΩ."

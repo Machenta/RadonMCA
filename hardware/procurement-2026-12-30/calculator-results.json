@@ -1,0 +1,262 @@
+{
+  "confirmed": {
+    "url": "https://cart.jlcpcb.com/quote?edaOrderUrl=https%3A%2F%2Feasyeda.com%2Forder&electropolishingOnlyNo=no&achieveDate=72",
+    "inputs": [
+      [
+        "Select",
+        "More"
+      ],
+      [
+        "X",
+        "98"
+      ],
+      [
+        "Y",
+        "76"
+      ],
+      [
+        "Select",
+        "mm"
+      ],
+      [
+        "",
+        ""
+      ]
+    ],
+    "options": [
+      "FR-4",
+      "4",
+      "Industrial/Consumer electronics",
+      "1",
+      "Single PCB",
+      "1.6mm",
+      "Green",
+      "White",
+      "FR4 TG135",
+      "LeadFree HASL",
+      "1 oz",
+      "0.5 oz",
+      "Yes",
+      "JLC04161H-7628",
+      "No requirement",
+      "Plugged",
+      "Not Specified",
+      "0.3mm/(0.4/0.45mm)",
+      "±0.2mm(Regular)",
+      "No",
+      "Remove Mark",
+      "Flying Probe Fully Test",
+      "No",
+      "No",
+      "No",
+      "No",
+      "No",
+      "No",
+      "No",
+      "No"
+    ],
+    "price": "\nSpecial Offer\n$8.00\nVia Covering\n$0.00\nSurface Finish\n$5.20\nPCB Build Time \n 3-4 days\n$0.00\n 3 days PCBA Only\n$0.00\n 2-3 days\n$66.20\nCalculated Price\n$13.20\n\nAdditional charges may apply for special cases\n\nOrder on JLCONE Desktop: Save $1–$20 Per Order\nSAVE TO CART\nShipping Estimate\n$21.84\nDHL Express\n2-4 business days\nWeight \n0.25kg\n"
+  },
+  "q0": {
+    "url": "https://cart.jlcpcb.com/quote?edaOrderUrl=https%3A%2F%2Feasyeda.com%2Forder&electropolishingOnlyNo=no&achieveDate=72",
+    "inputs": [
+      [
+        "Select",
+        "More"
+      ],
+      [
+        "X",
+        "98"
+      ],
+      [
+        "Y",
+        "76"
+      ],
+      [
+        "Select",
+        "mm"
+      ],
+      [
+        "",
+        ""
+      ]
+    ],
+    "options": [
+      "FR-4",
+      "4",
+      "Industrial/Consumer electronics",
+      "1",
+      "Single PCB",
+      "1.6mm",
+      "Green",
+      "White",
+      "FR4 TG135",
+      "LeadFree HASL",
+      "1 oz",
+      "0.5 oz",
+      "No",
+      "Plugged",
+      "Not Specified",
+      "0.3mm/(0.4/0.45mm)",
+      "±0.2mm(Regular)",
+      "No",
+      "Remove Mark",
+      "Flying Probe Fully Test",
+      "No",
+      "No",
+      "No",
+      "No",
+      "No",
+      "No",
+      "No",
+      "No"
+    ],
+    "price": "\nSpecial Offer\n$8.00\nVia Covering\n$0.00\nSurface Finish\n$5.20\nPCB Build Time \n 3-4 days\n$0.00\n 3 days PCBA Only\n$0.00\n 2-3 days\n$66.20\nCalculated Price\n$13.20\n\nAdditional charges may apply for special cases\n\nOrder on JLCONE Desktop: Save $1–$20 Per Order\nSAVE TO CART\nShipping Estimate\n$21.84\nDHL Express\n2-4 business days\nWeight \n0.25kg\n",
+    "portugal": "\tCosts \tDelivery Time\tRating\tRestriction\n\t\nDHL Express\n\t\n$21.84\n\t\n2-4 business days\n\t\n--\n\t\n≤10000kg\n≤295x195cm\n\n\n\t\nFedEx Express\n\t\n$26.83\n\t\n5-7 business days\n\t\n--\n\t\n≤10000kg\n≤270cm\n\n\n\t\nUPS Worldwide Express Saver\n\t\n$43.85\n\t\n5-7 business days\n\t\n--\n\t\n≤10000kg\n≤270cm\n\n\n\t\nDHL Express (DDP)\n\t\n$21.84\n\t\n2-4 business days\n\t\n--\n\t\n≤10000kg\n≤295x195cm\n\n\n\t\nUPS Express Saver(DDP)\n\t\n$43.85\n\t\n5-7 business days\n\t\n--\n\t\n≤10000kg\n≤270cm\n\n\n\t\nFedEx Express （DDP)\n\t\n$25.61\n\t\n5-7 business days\n\t\n--\n\t\n≤10000kg\n≤270cm\n\n\n\t\nEuroPacket\n\t\n$16.50 $26.41\n\t\n7-11 business days\n\t\n--\n\t\n≤20kg\n≤60x60cm\n\n\n\t\nGlobal Standard Direct Line\n\t\n$1.50 $7.56\n\t\n12-16 business days\n\t\n--\n\t\n≤1.5kg\n≤$150\n≤55x40cm\n\n\n\t\n"
+  },
+  "p1": {
+    "url": "https://www.pcbway.com/orderonline.aspx",
+    "inputs": [
+      [
+        "",
+        "Calculate"
+      ],
+      [
+        "intselPinBanNum",
+        ""
+      ],
+      [
+        "Length",
+        "98"
+      ],
+      [
+        "Width",
+        "76"
+      ],
+      [
+        "hidNum",
+        "5"
+      ]
+    ],
+    "options": [
+      "Single pieces",
+      " 1 ",
+      "4 Layers",
+      " FR-4",
+      "S1000H TG150",
+      "1.6",
+      "6/6mil",
+      "0.3mm ↑",
+      "Green",
+      "White",
+      "None",
+      "No",
+      "HASL lead free",
+      "Tenting vias",
+      "1 oz Cu",
+      "1 oz",
+      "Yes (extra+$ 1.5)"
+    ],
+    "price": "\nPCB Price\nBuild Time\nQty\nTotal\n\n4-5 days\n\n5\n$33.70\n\n 24hours \n\n5\n$366.09\n\nFinal price is subject to our review.\n\nShipping Cost:\n$5.98\n PORTUGAL \n \nGlobal Direct Shipping 6-10 business days, wt:0.13kg \nShipment Date\n2027/1/5 AM\nDelivery Date\n2027/1/13\nPCB Cost: \n$33.70\nShipping:\n$5.98\nTotal:\n$39.68\nNotice: Customs duties and VAT are not included!\n"
+  },
+  "carrier0": {
+    "url": "https://cart.jlcpcb.com/quote?edaOrderUrl=https%3A%2F%2Feasyeda.com%2Forder&electropolishingOnlyNo=no&achieveDate=72",
+    "inputs": [
+      [
+        "Select",
+        "More"
+      ],
+      [
+        "X",
+        "24"
+      ],
+      [
+        "Y",
+        "24"
+      ],
+      [
+        "Select",
+        "mm"
+      ],
+      [
+        "",
+        ""
+      ]
+    ],
+    "options": [
+      "FR-4",
+      "2",
+      "Industrial/Consumer electronics",
+      "Yes",
+      "1",
+      "Single PCB",
+      "1.6mm",
+      "Green",
+      "White",
+      "FR4 TG135",
+      "ENIG",
+      "1 U\"",
+      "1 oz",
+      "Tented",
+      "Not Specified",
+      "0.3mm/(0.4/0.45mm)",
+      "±0.2mm(Regular)",
+      "No",
+      "Remove Mark",
+      "Flying Probe Fully Test",
+      "No",
+      "No",
+      "No",
+      "No",
+      "No",
+      "No"
+    ],
+    "price": "\nSpecial Offer\n$2.00\nVia Covering\n$0.00\nSurface Finish\n$16.70\nDeburring/Edge rounding\n$0.10\nPCB Build Time \n 3 days\n$0.00\n 24 hours\n$7.60\n 24 hours PCBA Only\n$0.00\nCalculated Price\n$18.80\n\nAdditional charges may apply for special cases\n\nOrder on JLCONE Desktop: Save $1–$20 Per Order\nSAVE TO CART\nShipping Estimate\n$21.84\nDHL Express\n2-4 business days\nWeight \n0.14kg\n",
+    "portugal": "\tCosts \tDelivery Time\tRating\tRestriction\n\t\nDHL Express\n\t\n$21.84\n\t\n2-4 business days\n\t\n--\n\t\n≤10000kg\n≤295x195cm\n\n\n\t\nFedEx Express\n\t\n$26.83\n\t\n5-7 business days\n\t\n--\n\t\n≤10000kg\n≤270cm\n\n\n\t\nUPS Worldwide Express Saver\n\t\n$43.85\n\t\n5-7 business days\n\t\n--\n\t\n≤10000kg\n≤270cm\n\n\n\t\nDHL Express (DDP)\n\t\n$21.84\n\t\n2-4 business days\n\t\n--\n\t\n≤10000kg\n≤295x195cm\n\n\n\t\nUPS Express Saver(DDP)\n\t\n$43.85\n\t\n5-7 business days\n\t\n--\n\t\n≤10000kg\n≤270cm\n\n\n\t\nFedEx Express （DDP)\n\t\n$25.61\n\t\n5-7 business days\n\t\n--\n\t\n≤10000kg\n≤270cm\n\n\n\t\nEuroPacket\n\t\n$16.50 $25.00\n\t\n7-11 business days\n\t\n--\n\t\n≤20kg\n≤60x60cm\n\n\n\t\nGlobal Standard Direct Line\n\t\n$1.50 $5.85\n\t\n12-16 business days\n\t\n--\n\t\n≤1.5kg\n≤$150\n≤55x40cm\n\n\n\t\n"
+  },
+  "carrier1": {
+    "url": "https://www.pcbway.com/orderonline.aspx",
+    "inputs": [
+      [
+        "",
+        "Calculate"
+      ],
+      [
+        "intselPinBanNum",
+        ""
+      ],
+      [
+        "Length",
+        "24"
+      ],
+      [
+        "Width",
+        "24"
+      ],
+      [
+        "hidNum",
+        "5"
+      ]
+    ],
+    "options": [
+      "Single pieces",
+      " 1 ",
+      "2 Layers",
+      " FR-4",
+      "S1000H TG150",
+      "1.6",
+      "6/6mil",
+      "0.3mm ↑",
+      "Green",
+      "White",
+      "None",
+      "No",
+      "Immersion gold(ENIG)",
+      "1U\"",
+      "Tenting vias",
+      "1 oz Cu",
+      "Yes (extra+$ 1.5)"
+    ],
+    "price": "\nPCB Price\nBuild Time\nQty\nTotal\n\n3-4 days\n\n5\n$50.32\n\n 24hours \n\n5\n$123.93\n\nFinal price is subject to our review.\n\nShipping Cost:\n$4.55\n PORTUGAL \n \nGlobal Direct Shipping 6-10 business days, wt:0.01kg \nShipment Date\n2027/1/4 AM\nDelivery Date\n2027/1/12\nPCB Cost: \n$50.32\nShipping:\n$4.55\nTotal:\n$54.87\nNotice: Customs duties and VAT are not included!\n"
+  }
+}

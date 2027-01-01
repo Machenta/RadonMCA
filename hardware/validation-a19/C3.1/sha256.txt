@@ -1,0 +1,11 @@
+56129eef3652c3a8bc9f30aae966e6536e8895c8cef00fe692883c05066a9a99  ../slcd-c3.1/Carrier.kicad_pcb
+4d44d04166533446e0ac210ab2af256f0cdb8c968518025e5017ed1716bab97f  ../slcd-c3.1/Carrier.kicad_sch
+9bffaca5a7e71e508837efc3159141eaf4181ed4e9bfb9ac189f09ae5abaac9a  C3.1/Carrier-B_Cu.gbr
+2fb0bf9f46975fe8c52ebb5f7dd5578a5c48f261c11b84f708950e39e4c81460  C3.1/Carrier-B_Mask.gbr
+3c8e11962149f427efb19cc9a46605744b90aac7b0b7448da58b1c45f07e2937  C3.1/Carrier-B_Silkscreen.gbr
+c5de270f0e4cee5b29fda326c493ffa5caf36fd3a2e45768d1dba2c034411c2b  C3.1/Carrier-Edge_Cuts.gbr
+2d754e58e142e7e1a937ddbb4d39407c337820a3442591ce035e538df3b0c6ca  C3.1/Carrier-F_Cu.gbr
+36cd3cc8c6b8faac660eee584d34420f718840c75ff1fc79f3431ab3ab1a2fce  C3.1/Carrier-F_Mask.gbr
+43dbba7df8de90197c07c49c6ad659f6069a577cee1364fb28765810a12a02ba  C3.1/Carrier-F_Silkscreen.gbr
+68cee810fb18ca00c2020ed13cd43dd07716d1488ec6396210a011acda631df1  C3.1/Carrier-PTH.drl
+e91dedb479248424a926eaca0db3c36eb55f673772a12c7b7b345ac7b40af440  C3.1/Carrier-NPTH.drl

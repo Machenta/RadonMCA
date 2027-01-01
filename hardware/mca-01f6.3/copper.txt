@@ -1,0 +1,39 @@
+In1.Cu 0 largest fill outline 6769.2 mm²
+In2.Cu VDD largest fill outline 6742.6 mm²
+AC      top   4.4 mm  bottom   0.0 mm
+ADC     top  20.9 mm  bottom   0.0 mm
+BUF     top  21.8 mm  bottom   0.0 mm
+CH      top   5.2 mm  bottom   0.0 mm
+CS1     top   4.6 mm  bottom  61.3 mm
+CS2     top   9.1 mm  bottom  30.0 mm
+IN      top  28.7 mm  bottom   0.0 mm
+MOSI    top   7.5 mm  bottom  75.3 mm
+P1      top  30.1 mm  bottom   0.0 mm
+P2      top  24.7 mm  bottom   0.0 mm
+SCK     top   6.5 mm  bottom  61.1 mm
+SIG     top  35.4 mm  bottom   0.0 mm
+SKIN    top   9.9 mm  bottom   0.0 mm
+SKJ     top  15.3 mm  bottom   0.0 mm
+In1.Cu M3 wall gaps mm [1.4, 1.4, 1.4, 2.246095]
+In2.Cu M3 wall gaps mm [1.4, 1.4, 1.4, 2.246095]
+U1.2 SPI clearance lower bound 1.950 mm
+U1.3 SPI clearance lower bound 2.175 mm
+U2.2 SPI clearance lower bound 3.790 mm
+U2.3 SPI clearance lower bound 3.790 mm
+P1 to SPI conservative projected clearance 1.664 mm
+P2 to SPI conservative projected clearance 3.070 mm
+SKJ to SPI conservative projected clearance 3.000 mm
+SKIN to SPI conservative projected clearance 3.066 mm
+BUF to SPI conservative projected clearance 6.672 mm
+ADC to SPI conservative projected clearance 9.825 mm
+IN to unregulated supply projected clearance lower bound 21.26 mm
+AC to unregulated supply projected clearance lower bound 32.77 mm
+SIG to unregulated supply projected clearance lower bound 20.82 mm
+CH to unregulated supply projected clearance lower bound 31.42 mm
+P1 to unregulated supply projected clearance lower bound 19.46 mm
+P2 to unregulated supply projected clearance lower bound 20.02 mm
+SKJ to unregulated supply projected clearance lower bound 16.53 mm
+SKIN to unregulated supply projected clearance lower bound 18.20 mm
+BUF to unregulated supply projected clearance lower bound 21.62 mm
+ADC to unregulated supply projected clearance lower bound 25.85 mm
+TP5 to CH/SIG projected clearance lower bound 7.38 mm

@@ -1,0 +1,22 @@
+﻿Section,MPN or material,Buy,Description,A19.3,F6.6,C3.1,Unit € net,Line € net,Evidence,Notes,Source
+Boards,RNCS1206BKE1K00,10,1k Ω 0.1% 1206,,R21,,0.12,1.2,Prior Check stock,"Exact catalogue listing found. Stock for this quantity unverified. German catalogue price, check minimum.",https://www.mouser.at/de/ProductDetail/SEI-Stackpole/RNCS1206BKE1K00?qs=FESYatJ8odJ2UucdJwJdOA%3D%3D
+Boards,C1210C105K3RACTU,1,1uF 1210 X7R,,C24,,0.44026826812788317,0.44,Prior Check stock,Exact catalogue listing found. Stock for this quantity unverified.,https://www.mouser.in/en/ProductDetail/KEMET/C1210C105K3RACTU?qs=fupkc3fsa%2FlJqf0vA3tj6w%3D%3D
+Boards,60712002241502,2,Würth WR-BNC vertical 50 Ω,J7,J7,,7.75,15.5,Check quote,4.78 mm square. Verify seating and plug access.,https://eu.mouser.com/en/ProductDetail/Wurth-Elektronik/60712002241502?qs=NeOn4crkEuuvoJ60oQHxdQ%3D%3D
+Detector,SLCD-61N5,1,External photodiode,,,DUT,16.1,16.1,Hold process,One die. Indexed €16.10. Verify bonding first.,https://eu.mouser.com/en/ProductDetail/Advanced-Photonix/SLCD-61N5?qs=tlsG%2FOw5FFi0Js323tyj%2FA%3D%3D
+Boards,1206N3R3C202CT,3,3.3 pF 1206 ±0.25 pF C0G,C9,,,0.34,1.02,Check quote,Select one and keep two spares,https://hu.mouser.com/en/ProductDetail/Walsin/1206N3R3C202CT?qs=ZrPdAQfJ6DOtW2EoFWNpxA%3D%3D
+Boards,RC1206JR-070RL,3,0 Ω link 1206,JP4,,,0.15,0.45,Check quote,Install only after checks,
+Boards,SS14-E3/61T,3,40 V Schottky SMA,D3,,,0.35,1.05,Check quote,,https://www.vishay.com/docs/88746/ss12.pdf
+Boards,RC1206FR-07390KL,3,390 kΩ R21 1% 1206,,,,0.1,0.3,Check quote,Contingency pair only. Replace both H parts together.,
+Boards,RC1206FR-07274RL,3,274 Ω R22 1% 1206,,,,0.1,0.3,Check quote,Contingency pair only. Replace both H parts together.,
+Bench,"Tinned braid, heat shrink and grounded rear shield",1,Shield materials,,,,6,6,Allowance,Insulate both ends. Terminate braid at AFE ground only.,
+Bench,Small adapter board,1,ADC1 monitor and dummy fixtures,,,,2,2,Allowance,,
+Bench,40 AWG enamelled wire,1,40 AWG enamelled wire,,,X1 X2,5,5,Allowance,Reuse if suitable. Zero assumes owned.,
+Bench,Insulating adhesive for mounts and stakes,1,Insulating adhesive for mounts and stakes,,,Mount Anchor,7,7,Allowance,Reuse if suitable. Zero assumes owned.,
+Bench,M2 insulating feet and carrier fixings,1,M2 insulating feet and carrier fixings,,,Hardware,4,4,Allowance,Reuse if suitable. Zero assumes owned.,
+Bench,PCB supports and cable clamp,1,PCB supports and cable clamp,,,,3,3,Allowance,Reuse if suitable. Zero assumes owned.,
+Bench,"A19.3 to F6.6, SPI, ADC and ground jumpers",1,"A19.3 to F6.6, SPI, ADC and ground jumpers",,,,0,0,Allowance,Reuse if suitable. Zero assumes owned.,
+Fabrication,A19.3 four layer,5,5 bare PCBs per design,,,,3,15,Allowance,"Planning allowance, confirm DFM and panel charges",
+Fabrication,F6.6 four layer,5,5 bare PCBs per design,,,,3,15,Allowance,"Planning allowance, confirm DFM and panel charges",
+Fabrication,C3.1 ENIG two layer,5,5 bare PCBs per design,,,,1.6,8.0,Allowance,"Planning allowance, confirm DFM and panel charges",
+Delivery,Fabricator freight,1,Combined shipment,,,,6,6,Allowance,,
+Delivery,Parts delivery,1,Assume eligible free shipping,,,,0,0,Allowance,Add second supplier freight if needed,

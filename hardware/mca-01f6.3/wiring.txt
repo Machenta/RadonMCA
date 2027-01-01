@@ -1,0 +1,32 @@
+master 89 footprints checked, 89 selected
+  C5 to IC GND via spacing 7.80 mm
+  U1.8 to C5 pad centres 2.30 mm, direct F.Cu, direct GND via 1.36 mm
+  C6 to IC GND via spacing 7.80 mm
+  U2.8 to C6 pad centres 2.30 mm, direct F.Cu, direct GND via 1.36 mm
+  C7 to IC GND via spacing 7.80 mm
+  U3.8 to C7 pad centres 2.30 mm, direct F.Cu, direct GND via 1.36 mm
+  C17 to IC GND via spacing 7.80 mm
+  U4.8 to C17 pad centres 2.30 mm, direct F.Cu, direct GND via 1.36 mm
+  U7.14 to C21 pad centres 2.36 mm, direct F.Cu, direct GND via 1.44 mm
+  U6.2 to C12 pad centres 2.36 mm, direct F.Cu, direct GND via 1.36 mm
+  U5.2 to C16 pad centres 4.60 mm, direct F.Cu, direct GND via 1.36 mm
+  U5.3 to C4 pad centres 4.40 mm, direct F.Cu, direct GND via 1.46 mm
+Lite 89 footprints checked, 69 selected
+  C5 to IC GND via spacing 7.80 mm
+  U1.8 to C5 pad centres 2.30 mm, direct F.Cu, direct GND via 1.36 mm
+  C7 to IC GND via spacing 7.80 mm
+  U3.8 to C7 pad centres 2.30 mm, direct F.Cu, direct GND via 1.36 mm
+  U5.2 to C16 pad centres 4.60 mm, direct F.Cu, direct GND via 1.36 mm
+  U5.3 to C4 pad centres 4.40 mm, direct F.Cu, direct GND via 1.46 mm
+Full 89 footprints checked, 81 selected
+  C5 to IC GND via spacing 7.80 mm
+  U1.8 to C5 pad centres 2.30 mm, direct F.Cu, direct GND via 1.36 mm
+  C6 to IC GND via spacing 7.80 mm
+  U2.8 to C6 pad centres 2.30 mm, direct F.Cu, direct GND via 1.36 mm
+  C7 to IC GND via spacing 7.80 mm
+  U3.8 to C7 pad centres 2.30 mm, direct F.Cu, direct GND via 1.36 mm
+  C17 to IC GND via spacing 7.80 mm
+  U4.8 to C17 pad centres 2.30 mm, direct F.Cu, direct GND via 1.36 mm
+  U6.2 to C12 pad centres 2.36 mm, direct F.Cu, direct GND via 1.36 mm
+  U5.2 to C16 pad centres 4.60 mm, direct F.Cu, direct GND via 1.36 mm
+  U5.3 to C4 pad centres 4.40 mm, direct F.Cu, direct GND via 1.46 mm

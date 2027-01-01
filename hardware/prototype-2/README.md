@@ -1,0 +1,24 @@
+# A19.2 H and F6.5 Full Active • prototype review
+
+Low-voltage bench candidates only. No chamber HV. C3.1 remains a coupon. Start from the assembly and guard precautions in ../fit-trial/README.md, with the following changes. Use this folder’s fit maps and candidate archives together. Do not mix BOMs.
+
+## Board changes and fit
+
+* A19.2 J1 pin 1 feeds D3 anode. Fit [Vishay SS14](https://www.vishay.com/docs/88746/ss12.pdf) SMA with the band on pad 1 toward protected VIN. TP1 now reads after the diode. Pin 2 of J1 is ground. Verify with continuity and diode mode before powering. The added drop reduces TL431 headroom. At 15 V and an assumed 0.5 V drop, 12.52 V at ON and R1 680 Ω give about 2.91 mA before the 1 mA divider and detector load. Check ON and bias at the actual supply and load. This only addresses reversed J1 supply polarity. Do not reverse a populated assembly to test it.
+* F6.5 changes BNC silk and revision markings only. compare.py checks all four exported copper layers against F6.4. No gain, filter or firmware changes. The two boards have different D3 parts.
+* [Amphenol drawing 112404 Rev A](https://www.amphenolrf.com/assets/file/4065785585#page=1) gives Ø11 mm flange, centre Ø1.30 and four Ø1.50 holes on 6.35 mm centres. dimensions.py checks both J7 patterns. Silk arcs moved from radius 5.06 to 5.70 mm. Inspect actual base clearance over the masked centre trace, plug access, finished hole tolerances, Keystone 5000 and formed TO-92 leads against checks/*/fit.pdf at 100%. See ../slcd-c3.1/FAB.md for the coupon. No sign-off on physical fit.
+* Use a short insulated twisted PH pair with insulated braid, anchored to the enclosure. Connect braid at AFE ground TP9 only. Keep shield away from J6 contacts, SUM, guard and carrier wire joints. Ground the insulated rear screen separately to the same ground. Measure assembled capacitance and noise. No shield pin added to J6.
+
+## First power and standalone headroom test
+
+Start with J5 and JP4 open and no detector or MCA. Use a current-limited 15 V supply. Check TP1, TP2, TP3 and midpoint. Use 470 pF or two parallel 1 nF capacitors across J6 for dummy tests, bias off. Drive J7 with a 534 mV step measured at the connector. For 470 pF expect roughly +219 mV at TP8. Fit JP4 only after tests with power removed. F6.5 uses 5 V at J4. Verify J2 range on a scope before attaching the Pico. Start at unity.
+
+Optional external monitor on a small adapter, separate from the acquisition firmware. Use a MicroPython Pico with monitor.py during bench characterization. No simultaneous histogram capture on this Pico. Power Pico first, share ground with TP10, then connect TP6 through 10 kΩ to GP27/ADC1. Put another 10 kΩ and 1 µF in parallel from ADC1 to ground. Verify the divided voltage with a meter before connecting GP27. Do not connect TP6 directly or leave the AFE driving an unpowered Pico. Disconnect signal first. Reserve parts from BOM stock. R20 adds 1 kΩ, giving a 2.1 ratio. Verify calibration against a scope. The 0.55 V headroom and 0.15 V rail warnings are provisional. A DC test cannot catch individual clipped pulses or guarantee valid spectra.
+
+## Screens and limits
+
+* corners.py runs 96 baseline and 32 stress ngspice transients with the divider, a generic series diode, ideal 5 V regulator, simplified shunt and prepared TI amplifier model. Stress cases use 5/45 °C, 0.4 pF extra feedback capacitance and opposing tolerance limits on R8/R21 and R11/R22. Leakage is a fixed independent stimulus. Temperature drift of the sensor, real shield capacitance, noise and extracted layout are unverified. polarity.cir checks only the isolated diode with a resistive load.
+* With 470 pF, 27 °C and 3.3 µA, H produces 213 mV. At 5 µA H rails and ADC1 reads about 8 mV. The alternate 390 kΩ / 274 Ω pair gives 176 mV pulses and 282 mV at ADC1 at 5 µA. Always change both together and recalibrate. Keep R24. Measure leakage at operating bias and temperature before selecting the pair. Die attachment and long dark records remain open.
+* filter.py evaluates the ideal unity Sallen-Key stage only. The 32 R/C extrema give −3 dB at 150.4–169.6 kHz versus 159.5 kHz nominal. Excludes real buffer response, PGA and ADC loading. No new end-to-end claim.
+* Portugal.xlsx includes estimates for five boards each, one assembly, spares, shielding and one held die. Existing Pico and tools assumed. Price tiers, fabrication, freight, stock and C9 require quotes. Mouser-review.csv excludes held die and bench allowances. No purchases made.
+* Rebuild in repo using KiCad 9 with stock libraries and pcbnew, Gerbonara, Shapely, ReportLab, NumPy, XlsxWriter and ngspice. Run boards.py, audit.py, dimensions.py, compare.py, budget.py, corners.py, filter.py and ngspice -b polarity.cir. Use ../afe-a19/build prepared models. Archive is a snapshot. Only candidate ZIPs are main-board supplier previews.
