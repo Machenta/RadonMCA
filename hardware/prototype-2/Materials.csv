@@ -1,0 +1,89 @@
+﻿Section,MPN or material,Buy,Description,A19.2,F6.5,C3.1,Unit € net,Line € net,Evidence,Notes,Source
+Boards,ERJ-8ENF10R0V,2,10 Ω 1% 1206 ERJ,,R20 R31,,0.155,0.31,Prior Indexed,,https://eu.mouser.com/fr/ProductDetail/Panasonic-Industry/ERJ-8ENF10R0V?qs=sGAEpiMZZMtlubZbdhIBIGGkozl1QdRpMLFCqFCwt7w%3D
+Boards,RT1206BRD0710KL,10,10k Ω 0.1% 1206,R2 R6 R7,R10 R22,,0.178,1.78,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/YAGEO/RT1206BRD0710KL?qs=sGAEpiMZZMtlubZbdhIBIJ7yYQeDdCmRxqviQV4KBFs%3D
+Boards,CGA6P1X7R1E106M250AC,3,10uF 1210 X7R,,C3 C4 C11,,0.774,2.32,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/TDK/CGA6P1X7R1E106M250AC?qs=NRhsANhppD%2Fu0gVxYrmzlA%3D%3D
+Boards,C1206C106K3RACTU,1,10uF X7R ≥25V 1206,C6,,,1.45,1.45,Prior Indexed,,https://hr.mouser.com/en/ProductDetail/KEMET/C1206C106K3RACTU?qs=iP0bYSAMAFrasEXHZohwqw%3D%3D
+Boards,RC1206FR-0712K7L,100,12.7k Ω 1% 1206,R11,,,0.014842148421484213,1.48,Prior Indexed,,https://hu.mouser.com/en/c/passive-components/resistors/film-resistors/thick-film-resistors-smd/?application=High+Reliability&case+code+-+in=1206&pg=4&temperature+coefficient=100+PPM+%2F+C&tolerance=1+%25
+Boards,C1206C153J5GACTU,1,15nF C0G 50V 1206,C15,,,1.14,1.14,Prior Indexed,,https://hr.mouser.com/it/ProductDetail/KEMET/C1206C153J5GACTU?qs=Fn3VdHBzkcnz0raQ1d0q3g%3D%3D
+Boards,CRMA1210AF18M0FKEF,2,18 MΩ 1% 1210,R8,,,0.3559052168212044,0.71,Prior Substitute,"Vishay Techno CRMA series, 1210, 18 MΩ 1%. Check CSA leakage and noise on prototype.",https://www.mouser.com/en/c/passive-components/resistors/?resistance=18+MOhms
+Boards,1N4148,100,1N4148 DO-35,,D1 D2,,0.032,3.2,Prior Indexed,onsemi axial DO-35 only,https://eu.mouser.com/en/ProductDetail/onsemi/1N4148?qs=i4Fj9T%2FoRm8RMUhj5DeFQg%3D%3D
+Boards,1N5817-T,5,1N5817 DO-41,,D3,,0.318,1.59,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/Diodes-Incorporated/1N5817-T?qs=d3C4ppQ%252BH%2FfTp29c2mqM%252Bg%3D%3D
+Boards,RNCS1206BKE1K00,10,1k Ω 0.1% 1206,,R21,,0.12,1.2,Prior Check stock,"Exact catalogue listing found. Stock for this quantity unverified. German catalogue price, check minimum.",https://www.mouser.at/de/ProductDetail/SEI-Stackpole/RNCS1206BKE1K00?qs=FESYatJ8odJ2UucdJwJdOA%3D%3D
+Boards,C1206C102J5GACTU,5,1nF C0G 50V 1206,C11,C25,,0.32,1.6,Prior Indexed,Two extra in parallel for 2 nF dummy,https://lv.mouser.com/en/ProductDetail/KEMET/C1206C102J5GACTU?qs=GK%2F2Lt7I%2FGJYyiiG9GA8Lg%3D%3D
+Boards,KGM31BCG1H1R0BT,2,1pF C0G 50V ±0.1pF 1206,C10,,,1.3486934532171957,2.7,Prior Indexed,"Kyocera AVX 1 pF ±0.1 pF, C0G. Check legacy number match.",https://www.mouser.com/en/c/passive-components/capacitors/ceramic-capacitors/?capacitance=1+pF&tolerance=0.1+pF
+Boards,C1210C105K3RACTU,1,1uF 1210 X7R,,C24,,0.44026826812788317,0.44,Prior Check stock,Exact catalogue listing found. Stock for this quantity unverified.,https://www.mouser.in/en/ProductDetail/KEMET/C1210C105K3RACTU?qs=fupkc3fsa%2FlJqf0vA3tj6w%3D%3D
+Boards,TSW-102-07-G-S,5,2 pin header,J2 J4,J2 J6 J1,,0.31,1.55,Prior Indexed,,https://gr.mouser.com/en/ProductDetail/Samtec/TSW-102-07-G-S?qs=iT52DjcXudsNPhlNCDp8vw%3D%3D
+Boards,RT1206BRD072K49L,10,2.49k Ω 0.1% 1206,R3,,,0.132,1.32,Prior Indexed,,https://www.mouser.lu/en/ProductDetail/YAGEO/RT1206BRD072K49L?qs=L%2FgSpqKJZEvwLS8AZILyyw%3D%3D
+Harness,M7582-46,5,2.54 mm shunt,,,,0.133,0.67,Prior Indexed,,https://hr.mouser.com/en/ProductDetail/Harwin/M7582-46?qs=7s%252BXa3YB%252Byr6%252BQgSWGuBjA%3D%3D
+Boards,TSW-103-07-G-S,1,2.54 mm • 3 pin,J5,,,0.146,0.15,Prior Indexed,,https://lv.mouser.com/lv/ProductDetail/Samtec/TSW-103-07-G-S?qs=iT52DjcXudtntd1jApTIAw%3D%3D
+Boards,C1206C201J5GACTU,1,200pF C0G 50V 1206,,C27,,0.439,0.44,Prior Indexed,,https://www.mouser.fr/fr/ProductDetail/KEMET/C1206C201J5GACTU?qs=sGAEpiMZZMsh%252B1woXyUXj7Xrx%2FwEOvnuQ1qWkGgHyD4%3D
+Boards,MKS2C032201B00JA00,1,220 nF film 63 V P5,,C1,,0.7024445068839561,0.7,Prior Substitute,"WIMA MKS2 220 nF 63 V 5%, 5 mm pitch. Verify lead form and body clearance.",https://www.mouser.com/en/ProductDetail/WIMA/MKS2C032201B00JA00?qs=sJjjjplDs9v8%2F9a5W7uWgg%3D%3D
+Boards,CRCW1206220RFKEAHP,1,220 Ω 1% 1206 pulse,,R1,,0.267,0.27,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/Vishay/CRCW1206220RFKEAHP?qs=k2%2FDWSARqgEZFxNFtzKsnQ%3D%3D
+Boards,C1206C224K5RACTU,2,220nF X7R ≥25V 1206,,C13 C18,,0.32,0.64,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/KEMET/C1206C224K5RACTU?qs=tl6yqnxyPsFIfT4Dl5cBag%3D%3D
+Boards,GRM32ER71A226KE20L,6,22uF 1210 X7R,,C8 C9 C14 C15 C19 C20,,1.74,10.44,Prior Indexed,,https://gr.mouser.com/en/ProductDetail/Murata-Electronics/GRM32ER71A226KE20L?qs=sGAEpiMZZMvsSlwiRhF8qsDt8B2LujiHDr7qbs6U8UE%3D
+Boards,C1206C271J5GAC7800,1,270pF C0G 50V 1206,,C26,,0.21541631544441323,0.22,Prior Substitute,KEMET 270 pF 50 V C0G 5% 1206. Check packing suffix.,https://www.mouser.com/en/ProductDetail/KEMET/C1206C271J5GAC7800?qs=iEvsikg1EVynhiT0p24i8g%3D%3D
+Boards,C1206C472J5GACTU,1,4.7nF C0G 50V 1206,C12,,,0.2903437295120352,0.29,Prior Indexed,,https://www.mouser.com/es/ProductDetail/KEMET/C1206C472J5GACTU?qs=r2jlKVnzDcPwarRnjYNqcw%3D%3D
+Boards,GRM32DR71E475KA61L,2,4.7uF 1210 X7R,,C12 C16,,0.851,1.7,Prior Indexed,,https://hr.mouser.com/en/ProductDetail/Murata-Electronics/GRM32DR71E475KA61L?qs=CHiu0TXTCq8EYhU3uA%252BS6A%3D%3D
+Boards,C1206C475K3RACTU,1,4.7uF X7R ≥25V 1206,C3,,,0.714,0.71,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/KEMET/C1206C475K3RACTU?qs=lqAf%2FiVYw9ikrtbXLNEtpA%3D%3D
+Boards,C1206C474K5RACTU,1,470nF X7R ≥25V 1206,C1,,,0.224,0.22,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/KEMET/C1206C474K5RACTU?qs=lqAf%2FiVYw9hE46tsGkfGSg%3D%3D
+Boards,C1206C471J5GACTU,2,470pF C0G 50V 1206,,C2,,0.258,0.52,Prior Indexed,Second part reserved for A19.2 J6 dummy,https://www.mouser.fr/fr/ProductDetail/KEMET/C1206C471J5GACTU?qs=ZOMoNePovRraej5DEynZ2g%3D%3D
+Boards,TSW-105-07-G-S,1,5 pin header,,J3,,0.3146350233728874,0.31,Prior Indexed,,https://my.mouser.com/en/ProductDetail/Samtec/TSW-105-07-G-S?qs=NxGO64s6WXgX3ambHrFfzQ%3D%3D
+Boards,PTN1206E5111BST1,2,5.11k Ω 0.1% 1206,,R9,,1.3273258645884072,2.65,Prior Substitute,Vishay Thin Film 5.11 kΩ 0.1% 1206. Two instead of ten to limit cost. One fitted. Australian $ interpreted as AUD. Verify pricing.,https://au.mouser.com/en/c/passive-components/resistors/smd-resistors-chip-resistors/thin-film-resistors/?pg=3&resistance=5.11+kOhms&tolerance=0.1+%25
+Boards,C1206C561J5GACTU,1,560pF C0G 50V 1206,C14,,,0.5151259717149012,0.52,Prior Indexed,,https://www.mouser.com/en/ProductDetail/KEMET/C1206C561J5GACTU?qs=HJVzmxtVamGGiDAaeFtQvQ%3D%3D
+Boards,C1206C681J5GAC,1,680pF C0G 50V 1206,C16,,,0.19668446192750771,0.2,Prior Substitute,KEMET 680 pF 50 V C0G 5% 1206. Verify exact order suffix.,https://www.mouser.com/en/ProductDetail/KEMET/C1206C681J5GAC?qs=IeZyO0LKtX6gcRZCzdHw0A%3D%3D
+Boards,RC1206FR-078K66L,100,8.66k Ω 1% 1206,R13,,,0.015,1.5,Prior Substitute,"Proposed Yageo cut tape, 1206 8.66 kΩ 1% 250 mW. Original RMCF1206FT8K66 listing showed reel quantities only.",https://hr.mouser.com/en/ProductDetail/YAGEO/RC1206FR-078K66L?qs=sGAEpiMZZMtlubZbdhIBIA%2FbwdaGwAn1ZrHkNH9bASw%3D
+Boards,B2B-PH-K-S(LF)(SN),5,B2B-PH-K,J6,,J1,0.095,0.47,Prior JST suffix,,https://gr.mouser.com/en/ProductDetail/JST-Commercial/B2B-PH-K-SLFSN?qs=cdbOS8ANM9AlozzPlOt72g%3D%3D
+Boards,B2P-VH(LF)(SN),1,JST VH 2 pin,,J4,,0.138,0.14,Prior JST suffix,,https://eu.mouser.com/pl/ProductDetail/JST-Commercial/B2P-VHLFSN?qs=QpmGXVUTftEIUcnoKC896A%3D%3D
+Boards,LM78L05ACZ/LFT4,2,LM78L05ACZ,U1,,,0.497,0.99,Prior Substitute,"TI 5 V TO-92. Check LFT4 lead form, OUT/GND/IN and 2.54 mm hole pitch before ordering. Confirm availability before payment.",https://eu.mouser.com/en/ProductDetail/Texas-Instruments/LM78L05ACZ-LFT4?qs=sGAEpiMZZMuLLNXTG1MZau16jGmWCqoBJbLo1Bm7B20%3D
+Boards,5000,20,Keystone 5000 red,TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 TP10,TP7 TP9 TP8 TP10 TP4 TP5 TP6 TP1 TP2 TP3,,0.196,3.92,Prior Indexed,Keystone miniature 5000 only,https://hr.mouser.com/en/ProductDetail/Keystone-Electronics/5000?qs=q0tsjPZWdm%252B9SiiTAbEwUw%3D%3D
+Boards,MCP1702-3302E/TO,2,MCP1702-3302E/TO,,U5,,0.559,1.12,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/Microchip-Technology/MCP1702-3302E-TO?qs=jZi1jxfVU95RAHKJCz8stQ%3D%3D
+Boards,MCP6S21-I/SN,3,MCP6S21-I/SN,,U1 U2,,1.28,3.84,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/Microchip-Technology/MCP6S21-I-SN?qs=Q%2Fw7XRh99ilVcP3da4pafA%3D%3D
+Boards,OPA2316IDR,5,OPA2316ID,U3 U4,U3 U4,,1.639037182729231,8.2,Prior Indexed,,https://www.mouser.com/en/c/semiconductors/amplifier-ics/operational-amplifiers-op-amps/?series=OPA2316
+Boards,REF5025ID,1,REF5025ID,,U6,,7.95,7.95,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/Texas-Instruments/REF5025ID?qs=xL7PkI2RoJ5H%2FlK7gVBgag%3D%3D
+Boards,TL431BCLP,3,TL431BCLP,U2,U8,,0.826,2.48,Prior Indexed,Texas Instruments version only. Check TO-92 pinout.,https://gr.mouser.com/en/ProductDetail/Texas-Instruments/TL431BCLP?qs=sGAEpiMZZMvAX9OfPh%252B2NXhObUHPjP75anfpOn2sfos%3D
+Boards,112404,2,Vertical PCB BNC,J7,J7,,3.36,6.72,Check fit,112404 pattern on both revisions. Check plug access.,https://lv.mouser.com/en/ProductDetail/Amphenol-RF/112404?qs=1K%2FD%252BSl2CTNlg0LiPKjnoQ%3D%3D
+Boards,B2B-XH-A(LF)(SN),1,XH 2 pin • 15 V,J1,,,0.086,0.09,Prior JST suffix,,https://eu.mouser.com/pl/ProductDetail/JST-Commercial/B2B-XH-ALFSN?qs=cdbOS8ANM9DdcSn9qRmfCw%3D%3D
+Boards,RC1206FR-071RL,10,1 Ω 1% 1206,,R12 R13 R15,,0.038,0.38,Prior Indexed,,https://eu.mouser.com/de/ProductDetail/YAGEO/RC1206FR-071RL?qs=UiDTtNFP6s94b%252Bbi%2FB1%2FGA%3D%3D
+Boards,RMCF1206FT1K50,10,1.5k Ω 1% 1206,R24,R11 R32 R33,,0.01556178026766262,0.16,Prior Indexed,,https://www.mouser.co.uk/en/ProductDetail/SEI-Stackpole/RMCF1206FT1K50?qs=FESYatJ8odIoyltaI03nRA%3D%3D
+Boards,RC1206FR-07100RL,10,100 Ω 1% 1206,R9 R10,R19,,0.022,0.22,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/YAGEO/RC1206FR-07100RL?qs=95p1rjcSoiyYE%2Fn9Zjq2BQ%3D%3D
+Boards,RC1206FR-07100KL,10,100k Ω 1% 1206,R18,,,0.022,0.22,Prior Indexed,,https://eu.mouser.com/tr/ProductDetail/YAGEO/RC1206FR-07100KL?qs=XiHlnyMtlzIPjdId8aaAEA%3D%3D
+Boards,CL31B104KBCNNNC,20,100nF X7R ≥25V 1206,C2 C5 C7 C8,C5 C6 C7 C10 C17 C22 C23,,0.071,1.42,Prior Indexed,,https://www.mouser.sk/en/ProductDetail/Samsung-Electro-Mechanics/CL31B104KBCNNNC?qs=349EhDEZ59oHABbyGq1iKA%3D%3D
+Boards,RC1206FR-0710KL,10,10k Ω 1% 1206,,R14 R16 R23,,0.024,0.24,Prior Indexed, Reserve two 10k and one 1uF from stock for monitor.,https://gr.mouser.com/en/ProductDetail/YAGEO/RC1206FR-0710KL?qs=sGAEpiMZZMvdGkrng054t86tGsW6RoVVJQHLHPFQ11s%3D
+Boards,RMCF1206FT15K0,10,15k Ω 1% 1206,,R5 R6,,0.01779526084106022,0.18,Prior Indexed,,https://www.mouser.com/en/c/passive-components/resistors/smd-resistors-chip-resistors/thick-film-resistors/?q=G15
+Boards,RC1206FR-071KL,10,1k Ω 1% 1206,R12 R15 R19 R20 R23,,,0.022,0.22,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/YAGEO/RC1206FR-071KL?qs=sGAEpiMZZMtlubZbdhIBID87VadTXIWGJhP6p2TIDLM%3D
+Boards,RC1206FR-071ML,10,1meg Ω 1% 1206,,R3,,0.025,0.25,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/YAGEO/RC1206FR-071ML?qs=UiDTtNFP6s%2FIdfvZ18D7Eg%3D%3D
+Boards,CL31B105KAHNNNE,10,1uF X7R ≥25V 1206,C4 C13,,,0.0889763042053011,0.89,Prior Indexed, Reserve two 10k and one 1uF from stock for monitor.,https://www.mouser.com/en/ProductDetail/Samsung-Electro-Mechanics/CL31B105KAHNNNE?qs=349EhDEZ59p5FHnPIxx1UQ%3D%3D
+Boards,RMCF1206FT2K20,10,2.2k Ω 1% 1206,R16,R27 R28 R29 R30,,0.01779526084106022,0.18,Prior Indexed,,https://www.mouser.com/ProductDetail/SEI-Stackpole/RMCF1206FT2K20?qs=FESYatJ8odJNsUjAIGAilw%3D%3D
+Boards,RMCF1206FT220R,10,220 Ω 1% 1206,,R4,,0.016758840288252055,0.17,Prior Indexed,,https://www.mouser.co.uk/en/ProductDetail/SEI-Stackpole/RMCF1206FT220R?qs=sGAEpiMZZMtlubZbdhIBIA%252B43obPAL0tVtR6Cu%2F25HY%3D
+Boards,RC1206FR-07330RL,10,330 Ω 1% 1206,R14 R17,,,0.022,0.22,Prior Indexed,,https://gr.mouser.com/en/ProductDetail/YAGEO/RC1206FR-07330RL?qs=sGAEpiMZZMtlubZbdhIBIKjip0x71NJPk0A1Bs3AWNQ%3D
+Boards,RC1206FR-07470RL,10,470 Ω 1% 1206,,R24,,0.022,0.22,Prior Indexed,,https://eu.mouser.com/en/ProductDetail/YAGEO/RC1206FR-07470RL?qs=sGAEpiMZZMvdGkrng054t8AJgcdMkx7xaGWBGDi6IUE%3D
+Boards,RC1206FR-0747KL,10,47k Ω 1% 1206,R4 R5,R2 R7 R8,,0.022,0.22,Prior Indexed,,https://nl.mouser.com/en/ProductDetail/YAGEO/RC1206FR-0747KL?qs=fiyQ2z0a5emCDAPrRKyH9Q%3D%3D
+Boards,RC1206FR-07680RL,10,680 Ω 1% 1206,R1,,,0.02341481689613187,0.23,Prior Indexed,,https://www.mouser.com/en/ProductDetail/YAGEO/RC1206FR-07680RL?qs=bz%2FLPVPAsTJ33YljGmSB%2Fg%3D%3D
+Harness,XHP-2,2,JST 2-way housing,,,,0.09365926758452749,0.19,Prior Indexed, Remove only if matching wired plugs are on hand.,https://www.mouser.com/en/ProductDetail/JST-Commercial/XHP-2?qs=QpmGXVUTftGT4osVcj8ZRw%3D%3D
+Harness,ASXHSXH22K305,2,Pre-crimped lead,,,,0.774,1.55,Prior Indexed,Double-ended black lead. Mark polarity and verify housing fit. Remove only if matching wired plugs are on hand.,https://eu.mouser.com/en/ProductDetail/JST-Commercial/ASXHSXH22K305?qs=QpmGXVUTftGhmPXmq91YLw%3D%3D
+Harness,VHR-2N,2,JST 2-way housing,,,,0.086,0.17,Prior Indexed, Remove only if matching wired plugs are on hand.,https://eu.mouser.com/en/ProductDetail/JST-Commercial/VHR-2N?qs=QpmGXVUTftEY2QzmkcuZ2A%3D%3D
+Harness,ASVHSVH16K305,2,Pre-crimped lead,,,,0.817,1.63,Prior Indexed,Double-ended black lead. Mark polarity and verify housing fit. Remove only if matching wired plugs are on hand.,https://www.mouser.it/en/ProductDetail/JST-Commercial/ASVHSVH16K305?qs=sGAEpiMZZMv0DJfhVcWlK5htW%252Bg4imkYyQf%2Fg%252Bqox6GOzwflPF9joQ%3D%3D
+Harness,PHR-2,3,JST 2-way housing,,,,0.086,0.26,Prior Indexed, Keep one housing and two leads for the dummy. Remove only if matching wired plugs are on hand.,https://eu.mouser.com/en/ProductDetail/JST-Commercial/PHR-2?qs=uQD7XCvsSCPbuNAeCaXSCg%3D%3D
+Harness,ASPHSPH24K102,4,Pre-crimped lead,,,,0.327,1.31,Prior Indexed,Double-ended black lead. Mark polarity and verify housing fit. Keep one housing and two leads for the dummy. Remove only if matching wired plugs are on hand.,https://nl.mouser.com/en/ProductDetail/JST-Commercial/ASPHSPH24K102?qs=QpmGXVUTftEPACXqWOB9ig%3D%3D
+Optional A,RV1206FR-072M2L,10,2.2 MΩ • AFE R21,,,,0.06087852392994286,0.61,Prior Substitute,Alternative pair ONLY. Do not mix with H.,https://www.mouser.com/ProductDetail/YAGEO/RV1206FR-072M2L?qs=Ckxxx%252BAapeznbMIjG4su5g%3D%3D
+Optional A,RC1206FR-071K54L,10,1.54 kΩ • AFE R22,,,,0.022,0.22,Prior Indexed,Alternative pair ONLY. Do not mix with H.,https://www.mouser.lt/lt/ProductDetail/YAGEO/RC1206FR-071K54L?qs=sGAEpiMZZMtG0KNrPCHnjTtiZEI2zSDgZMxjHVVdkRM%3D
+Detector,SLCD-61N5,1,External photodiode,,,DUT,16.1,16.1,Hold process,One die. Indexed €16.10. Verify bonding first.,https://eu.mouser.com/en/ProductDetail/Advanced-Photonix/SLCD-61N5?qs=tlsG%2FOw5FFi0Js323tyj%2FA%3D%3D
+Boards,CRCW1206511KFKEAHP,3,511 kΩ 1206 1%,R21,,,0.417,1.25,Indexed,,https://eu.mouser.com/en/c/passive-components/resistors/smd-resistors-chip-resistors/thick-film-resistors/?m=Vishay&series=CRCW
+Boards,TNPW1206357RBEEN,3,357 Ω 1206 0.1%,R22,,,0.834,2.5,Indexed,,https://eu.mouser.com/pl/ProductDetail/Vishay/TNPW1206357RBEEN?qs=AeBljyeJo%252BiCXGA7TJgemg%3D%3D
+Boards,1206N3R3C202CT,3,3.3 pF 1206 ±0.25 pF C0G,C9,,,0.34,1.02,Check quote,Select one and keep two spares,https://hu.mouser.com/en/ProductDetail/Walsin/1206N3R3C202CT?qs=ZrPdAQfJ6DOtW2EoFWNpxA%3D%3D
+Boards,RC1206JR-070RL,3,0 Ω link 1206,JP4,,,0.15,0.45,Check quote,Install only after checks,
+Boards,SS14-E3/61T,3,40 V Schottky SMA,D3,,,0.35,1.05,Check quote,,https://www.vishay.com/docs/88746/ss12.pdf
+Boards,RC1206FR-07390KL,3,390 kΩ R21 1% 1206,,,,0.1,0.3,Check quote,Contingency pair only. Replace both H parts together.,
+Boards,RC1206FR-07274RL,3,274 Ω R22 1% 1206,,,,0.1,0.3,Check quote,Contingency pair only. Replace both H parts together.,
+Bench,"Tinned braid, heat shrink and grounded rear shield",1,Shield materials,,,,6,6,Allowance,Insulate both ends. Terminate braid at AFE ground only.,
+Bench,Small adapter board,1,ADC1 monitor and dummy fixtures,,,,2,2,Allowance,,
+Bench,40 AWG enamelled wire,1,40 AWG enamelled wire,,,X1 X2,5,5,Allowance,Reuse if suitable. Zero assumes owned.,
+Bench,Insulating adhesive for mounts and stakes,1,Insulating adhesive for mounts and stakes,,,Mount Anchor,7,7,Allowance,Reuse if suitable. Zero assumes owned.,
+Bench,M2 insulating feet and carrier fixings,1,M2 insulating feet and carrier fixings,,,Hardware,4,4,Allowance,Reuse if suitable. Zero assumes owned.,
+Bench,PCB supports and cable clamp,1,PCB supports and cable clamp,,,,3,3,Allowance,Reuse if suitable. Zero assumes owned.,
+Bench,"A19.2 to F6.5, SPI, ADC and ground jumpers",1,"A19.2 to F6.5, SPI, ADC and ground jumpers",,,,0,0,Allowance,Reuse if suitable. Zero assumes owned.,
+Fabrication,A19.2 four layer,5,5 bare PCBs per design,,,,3,15,Allowance,"Planning allowance, confirm DFM and panel charges",
+Fabrication,F6.5 four layer,5,5 bare PCBs per design,,,,3,15,Allowance,"Planning allowance, confirm DFM and panel charges",
+Fabrication,C3.1 ENIG two layer,5,5 bare PCBs per design,,,,1.6,8.0,Allowance,"Planning allowance, confirm DFM and panel charges",
+Delivery,Fabricator freight,1,Combined shipment,,,,6,6,Allowance,,
+Delivery,Parts delivery,1,Assume eligible free shipping,,,,0,0,Allowance,Add second supplier freight if needed,
