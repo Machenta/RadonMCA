@@ -1,0 +1,134 @@
+﻿Board (choose one F2 variant),Stage,Quantity,Value or part,Footprint,References,Specification / check before ordering
+AFE A10,Bench,2,0,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP9 TP10,
+AFE A10,Bench,2,100,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R9 R10,1%
+AFE A10,Bench,1,100k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R18,1%
+AFE A10,Bench,4,100n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C2 C5 C7 C8,X7R 25 V minimum
+AFE A10,Bench,3,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R2 R6 R7,0.1%
+AFE A10,Bench,1,10u,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C6,X7R 25 V minimum
+AFE A10,Bench,1,12.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R11,1%
+AFE A10,Bench,1,15 V,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,J1,
+AFE A10,Bench,1,15n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C15,C0G 50 V
+AFE A10,Bench,1,18meg,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R8,1%
+AFE A10,Bench,3,1k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R1 R12 R15,1%
+AFE A10,Bench,1,1n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C11,C0G 50 V
+AFE A10,Bench,1,1p,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C10,C0G 50 V
+AFE A10,Bench,2,1u,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C4 C13,X7R 25 V minimum
+AFE A10,Bench,1,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R16,1%
+AFE A10,Bench,1,2.49k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R3,0.1%
+AFE A10,Bench,1,220,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R17,1%
+AFE A10,Bench,1,3.3p,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C9,C0G 50 V
+AFE A10,Bench,1,330,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R14,1%
+AFE A10,Bench,1,4.7n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C12,C0G 50 V
+AFE A10,Bench,1,4.7u,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C3,X7R 25 V minimum
+AFE A10,Bench,1,470n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C1,X7R 25 V minimum
+AFE A10,Bench,2,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R4 R5,1%
+AFE A10,Bench,1,560p,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C14,C0G 50 V
+AFE A10,Bench,1,680p,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C16,C0G 50 V
+AFE A10,Bench,1,8.66k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R13,1%
+AFE A10,Bench,1,BIAS,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP4,
+AFE A10,Bench,1,CSA,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP6,
+AFE A10,Bench,1,EXT BIAS,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,J2,
+AFE A10,Bench,1,LM78L05ACZ,Package_TO_SOT_THT:TO-92_Inline_Wide,U1,"TI LP pin order, verify suffix"
+AFE A10,Bench,1,MID,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP5,
+AFE A10,Bench,1,ON,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP3,
+AFE A10,Bench,2,OPA2316ID,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,U3 U4,
+AFE A10,Bench,1,OUT,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP8,
+AFE A10,Bench,1,SHAPE,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP7,
+AFE A10,Bench,1,TEST,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,J3,
+AFE A10,Bench,1,TL431BCLP,Package_TO_SOT_THT:TO-92_Inline_Wide,U2,
+AFE A10,Bench,1,TO F2,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,J4,
+AFE A10,Bench,1,VDD,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP2,
+AFE A10,Bench,1,VIN,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP1,
+AFE A10,Defer until sensor fit verified,1,S3590-09,Local:S3590_09,D1,Windowless. Confirm bottom drawing and polarity before fitting
+AFE A10,External bias only,1,0,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,JP2,DNP by default. 0 ohm link
+AFE A10,Internal bias only,1,0,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,JP1,DNP by default. 0 ohm link
+AFE A10,Output link after validation,1,0,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,JP4,DNP by default. 0 ohm link
+AFE A10,Sensor link after validation,1,0,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,JP3,DNP by default. 0 ohm link
+MCA F2 Lite,Bench,1,0,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R25,"0 ohm link, Lite only"
+MCA F2 Lite,Bench,1,1,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R12,1% 0.125 W or higher
+MCA F2 Lite,Bench,1,1,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R13,1% 0.25 W
+MCA F2 Lite,Bench,1,1.5k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R11,1% 0.125 W or higher
+MCA F2 Lite,Bench,1,10,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R20,1% 0.125 W or higher
+MCA F2 Lite,Bench,1,100,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R4,1% 0.125 W or higher
+MCA F2 Lite,Bench,6,100n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C5 C6 C7 C10 C17 C23,"X7R 10 V, check DC derating"
+MCA F2 Lite,Bench,2,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R10 R22,0.1%
+MCA F2 Lite,Bench,2,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R14 R23,1% 0.125 W or higher
+MCA F2 Lite,Bench,3,10u,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,C3 C4 C11,"X7R 10 V, check DC derating"
+MCA F2 Lite,Bench,4,150,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R27 R28 R29 R30,"SPI series damping, 1%"
+MCA F2 Lite,Bench,2,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,D1 D2,
+MCA F2 Lite,Bench,1,1N5817,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,D3,
+MCA F2 Lite,Bench,1,1meg,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R3,1% 0.125 W or higher
+MCA F2 Lite,Bench,1,1n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C2,C0G 5% 50 V
+MCA F2 Lite,Bench,1,2.21k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R21,0.1%
+MCA F2 Lite,Bench,1,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R26,1% 0.125 W or higher
+MCA F2 Lite,Bench,1,220,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R1,1% pulse-rated
+MCA F2 Lite,Bench,1,220n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C13,X7R 10 V
+MCA F2 Lite,Bench,1,220n,Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,C1,"Film 63 V, 5 mm pitch"
+MCA F2 Lite,Bench,2,22u,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,C8 C9,"X7R 10 V, check DC derating"
+MCA F2 Lite,Bench,1,4.7u,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,C16,"X7R 25 V, verify effective capacitance"
+MCA F2 Lite,Bench,1,470,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R24,1% 0.125 W or higher
+MCA F2 Lite,Bench,4,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R2 R5 R7 R8,1% 0.125 W or higher
+MCA F2 Lite,Bench,1,5.11k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R9,0.1%
+MCA F2 Lite,Bench,1,5V IN,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,J4,"Keyed XH 2.50mm, pin 1 +5V"
+MCA F2 Lite,Bench,1,ADC,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP7,Through-hole test loop
+MCA F2 Lite,Bench,1,ADC OUT,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,J2,
+MCA F2 Lite,Bench,1,BNC IN,Connector_Coaxial:BNC_TEConnectivity_1478204_Vertical,J7,"Vertical BNC, 6.35 mm square shield pattern. Check mechanical fit."
+MCA F2 Lite,Bench,1,BUF,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP9,Through-hole test loop
+MCA F2 Lite,Bench,2,GND,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP8 TP10,Through-hole test loop
+MCA F2 Lite,Bench,1,LM4040C25ILP,Package_TO_SOT_THT:TO-92_Inline_Wide,U9,
+MCA F2 Lite,Bench,1,MCP1702-3302E/TO,Package_TO_SOT_THT:TO-92_Inline_Wide,U5,
+MCA F2 Lite,Bench,1,MCP6S21-I/P,Package_DIP:DIP-8_W7.62mm_LongPads,U1,
+MCA F2 Lite,Bench,1,MID,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP4,Through-hole test loop
+MCA F2 Lite,Bench,1,OPA2316IDR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,U3,
+MCA F2 Lite,Bench,1,P1,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP5,Through-hole test loop
+MCA F2 Lite,Bench,1,P2,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP6,Through-hole test loop
+MCA F2 Lite,Bench,1,PULSE IN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,J1,
+MCA F2 Lite,Bench,1,PWR,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP1,Through-hole test loop
+MCA F2 Lite,Bench,1,SPI 3V3,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,J3,F2 pinout. Pin 1 ground. Do not reuse F1 cable.
+MCA F2 Lite,Bench,1,TL431BCLP,Package_TO_SOT_THT:TO-92_Inline_Wide,U8,
+MCA F2 Lite,Bench,1,VDD,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP2,Through-hole test loop
+MCA F2 Lite,Bench,1,VREF,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP3,Through-hole test loop
+MCA F2 Full,Bench,2,1,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R12 R15,1% 0.125 W or higher
+MCA F2 Full,Bench,1,1,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R13,1% 0.25 W
+MCA F2 Full,Bench,1,1.5k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R11,1% 0.125 W or higher
+MCA F2 Full,Bench,1,10,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R20,1% 0.125 W or higher
+MCA F2 Full,Bench,2,100,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R4 R19,1% 0.125 W or higher
+MCA F2 Full,Bench,7,100n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C5 C6 C7 C10 C17 C22 C23,"X7R 10 V, check DC derating"
+MCA F2 Full,Bench,2,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R10 R22,0.1%
+MCA F2 Full,Bench,3,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R14 R16 R23,1% 0.125 W or higher
+MCA F2 Full,Bench,3,10u,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,C3 C4 C11,"X7R 10 V, check DC derating"
+MCA F2 Full,Bench,4,150,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R27 R28 R29 R30,"SPI series damping, 1%"
+MCA F2 Full,Bench,2,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,D1 D2,
+MCA F2 Full,Bench,1,1N5817,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,D3,
+MCA F2 Full,Bench,1,1meg,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R3,1% 0.125 W or higher
+MCA F2 Full,Bench,1,1n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C2,C0G 5% 50 V
+MCA F2 Full,Bench,1,2.21k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R21,0.1%
+MCA F2 Full,Bench,1,220,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R1,1% pulse-rated
+MCA F2 Full,Bench,1,220n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C13,X7R 10 V
+MCA F2 Full,Bench,1,220n,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,C18,"X7R 10 V, check DC derating"
+MCA F2 Full,Bench,1,220n,Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,C1,"Film 63 V, 5 mm pitch"
+MCA F2 Full,Bench,6,22u,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,C8 C9 C14 C15 C19 C20,"X7R 10 V, check DC derating"
+MCA F2 Full,Bench,2,4.7u,Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,C12 C16,"X7R 25 V, verify effective capacitance"
+MCA F2 Full,Bench,1,470,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R24,1% 0.125 W or higher
+MCA F2 Full,Bench,5,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R2 R5 R6 R7 R8,1% 0.125 W or higher
+MCA F2 Full,Bench,1,5.11k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,R9,0.1%
+MCA F2 Full,Bench,1,5V IN,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,J4,"Keyed XH 2.50mm, pin 1 +5V"
+MCA F2 Full,Bench,1,ADC,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP7,Through-hole test loop
+MCA F2 Full,Bench,1,ADC OUT,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,J2,
+MCA F2 Full,Bench,1,BNC IN,Connector_Coaxial:BNC_TEConnectivity_1478204_Vertical,J7,"Vertical BNC, 6.35 mm square shield pattern. Check mechanical fit."
+MCA F2 Full,Bench,1,BUF,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP9,Through-hole test loop
+MCA F2 Full,Bench,2,GND,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP8 TP10,Through-hole test loop
+MCA F2 Full,Bench,1,MCP1702-3302E/TO,Package_TO_SOT_THT:TO-92_Inline_Wide,U5,
+MCA F2 Full,Bench,2,MCP6S21-I/P,Package_DIP:DIP-8_W7.62mm_LongPads,U1 U2,
+MCA F2 Full,Bench,1,MID,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP4,Through-hole test loop
+MCA F2 Full,Bench,1,MID MON,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,J6,
+MCA F2 Full,Bench,2,OPA2316IDR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,U3 U4,
+MCA F2 Full,Bench,1,P1,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP5,Through-hole test loop
+MCA F2 Full,Bench,1,P2,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP6,Through-hole test loop
+MCA F2 Full,Bench,1,PULSE IN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,J1,
+MCA F2 Full,Bench,1,PWR,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP1,Through-hole test loop
+MCA F2 Full,Bench,1,REF5025ID,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,U6,
+MCA F2 Full,Bench,1,SPI 3V3,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,J3,F2 pinout. Pin 1 ground. Do not reuse F1 cable.
+MCA F2 Full,Bench,1,TL431BCLP,Package_TO_SOT_THT:TO-92_Inline_Wide,U8,
+MCA F2 Full,Bench,1,VDD,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP2,Through-hole test loop
+MCA F2 Full,Bench,1,VREF,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,TP3,Through-hole test loop
