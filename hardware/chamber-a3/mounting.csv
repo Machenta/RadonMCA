@@ -1,0 +1,24 @@
+Stage,Qty,Item,Notes
+Fit,1,Hammond 1550WF,Aluminium box incl. lid and 6 screws and EVA gasket. Confirm hardware and inside dimensions
+Fit,1,Cup gauge,90 mm OD 70 mm bore. Electrode-free fit only
+Fit,1,Collar gauge,90 mm OD 36 mm opening. Check access and 1 mm shim allowance
+Fit,1,Tray gauge,68 mm OD 64 mm internal diameter. Test removal with inert dummy
+Fit,1 set,Nonmetallic locating blocks and shims,Keep right end wall free. Restrain cup on all axes. Establish fit on real casting before selecting
+Fit,1,Opaque removable lead seal and strain relief,Concept only. Verify light and gas leakage separately
+AFE,1,A12 98 x 76 mm four-layer PCB,Outside lid. Check 1 to 1 before fabrication
+AFE,4,M3 standoff sets,16 mm nominal incl separate fastening hardware and bonded pads. Verify rear J6 access
+Head,1,A12 carrier 24 x 24 mm two-layer PCB,18 mm square hole pattern
+Head,1,Insulating support saddle,Use existing A12 support as trial fit
+Head,4,M2 insulating fastener sets with spacers,Measure clamp length and lid anchors. No conductive screw heads at sensor
+Head,2,Mill-Max 305-43-001-30-010800,Check insertion on dummy first
+Head,1,JST PHR-2 housing,Sensor lead to A12 J6 only
+Head,2,SPH-002T-P0.5S contacts with 28 AWG leads,25 mm nominal free length. Verify bend and removal
+Head,1,S3590-09 reference or dummy,Defer purchase until socket fit. Alternate sensors require compatible carrier
+Analyzer,1,MCA-01 F2 Full four-layer PCB,Separate 98 x 76 mm board. Choose one assembly
+Analyzer,1,External insulating mounting plate,Allow for BNC and probe access
+Analyzer,4,M3 standoff and fastener sets for F2,Select length for underside clearance
+Analyzer,1,Short two-conductor signal harness,A12 J4 to F2 J1 after bench validation
+Analyzer,2,Keyed power leads,15 V A12 J1 and 5 V F2 J4. Label and prevent cross-connection
+Acquisition,1,Existing Raspberry Pi Pico RP2040 and USB data cable,Gain control and ADC capture with pico/radon_pico.uf2. Bench validation pending
+Acquisition,1,F2 J3 five-wire SPI harness,GP2 GP3 GP4 GP5 and ground
+Acquisition,1,F2 J2 short analog pair,GP26 ADC0 and AGND after scope and power checks
