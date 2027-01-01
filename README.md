@@ -25,6 +25,12 @@ The Windows Visual Studio solution also includes the dashboard. Use Qt VS Tools 
 - **Analysis** opens a frozen copy of the current run. Open folder replaces the snapshot with valid 1,024-bin CSV files. Individual and Accumulated share adjustable regions, a logarithmic view and channel limits. The legacy activity formula is uncalibrated.
 - **Timed runs** opens the separate serial acquisition window (`./build/RadonMCA --classic`). Setup contains the device and acquisition dialogs. The classic count display retains the original endpoint baseline, while dashboard and offline analysis use sidebands. Use one window per serial port.
 
+## Hardware
+
+The [hardware guide](hardware/README.md) links the current universal MCA, detector front end and chamber bias studies. MCA-01 D1 includes the host-tested pulse analyzer and KiCad/ngspice project. Its gain control and acquisition logic are separate from the Qt serial protocol. CTest runs the fast analyzer regression alongside the Qt tests.
+
+See the [electronics review](docs/hardware-review.md) for schematic and BOM discrepancies, including the high-voltage fixture warning, and a proposed measurement plan.
+
 ## Interactive mock detector
 
 Open [preview/index.html](preview/index.html) directly in a modern browser. It works offline and runs independently of the Qt application. No detector or installation is required.

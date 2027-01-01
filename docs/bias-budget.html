@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadonMCA · Collection supply budget</title>
+<style>
+body{font:14px system-ui;margin:0}main{max-width:760px;margin:auto}h2{font-size:17px;margin:6px 0}p{font-size:13px;line-height:1.55}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}label{font-size:12px}input{display:block;width:100%;box-sizing:border-box;padding:6px;margin-top:3px;border:1px solid #8193a6;border-radius:5px;color:inherit;background:transparent}button{padding:6px 10px;margin:12px 4px 8px 0;border-radius:6px;background:#1a566c;color:white;border:0;cursor:pointer}.bar{height:20px;display:flex;background:#8899aa29;border-radius:5px;overflow:hidden}#hv{background:#0e9fa8}#rest{background:#7183d6}output{display:block;font-weight:600;margin:8px 0}#parts{font-size:13px;margin:7px 0}
+</style>
+<main><h2>Can the detector run for 90 days?</h2>
+<p>37 Wh usable battery energy · 17.13 mW total allowance. Inputs are illustrative, not measurements.</p>
+<section>
+<label>Collection magnitude (V)<input id="volts" type="number" min="1" max="800" value="600"></label>
+<label>Total HV load (µA)<input id="load" type="number" min="0" step="any" value="1"></label>
+<label>Conversion efficiency (%)<input id="eff" type="number" min="1" max="100" value="50"></label>
+<label>HV idle draw (mW)<input id="idle" type="number" min="0" step="any" value="0.5"></label>
+<label>Other electronics (mW)<input id="other" type="number" min="0" step="any" value="12"></label>
+</section>
+<button id="old">Fig. 2.8 divider only</button><button id="new">Low-leakage example</button>
+<output id="result" aria-live="polite"></output><div class="bar"><div id="hv"></div><div id="rest"></div></div><div id="parts"></div>
+<p id="limit"></p>
+<p>The teal segment is HV input power. Purple covers everything else. The bar is capped at the 90-day budget. Include sensing, bleed paths and chamber leakage in the HV load. The divider preset uses V / 11.5 MΩ at the selected voltage once. Actual assembly values are unresolved.</p>
+<p>HV input (mW) = idle + V × µA / (1000 × fractional efficiency). Runtime excludes aging and temperature effects. This model does not establish safe operating voltages.</p></main>
+<script>
+const el=id=>document.getElementById(id)
+function update(){
+ const [v,i,e,p,r]=Array.from(document.querySelectorAll('input'),a=>a.valueAsNumber)
+ const budget=37000/(24*90)
+ const valid=Array.from(document.querySelectorAll('input')).every(a=>a.checkValidity()&&Number.isFinite(a.valueAsNumber))
+ const hv=p+v*i/(10*e), total=hv+r
+ if(!valid||total<=0){el('result').textContent='Enter valid values and a positive total draw.';el('parts').textContent=el('limit').textContent='';el('hv').style.width=el('rest').style.width='0';return}
+ el('result').textContent=(37000/(24*total)).toFixed(1)+' days · '+total.toFixed(2)+' mW · '+(total<=budget?'within budget':'over budget')
+ const fraction=Math.min(1,hv/budget)
+ el('hv').style.width=100*fraction+'%'
+ el('rest').style.width=100*Math.min(1-fraction,r/budget)+'%'
+ el('parts').textContent='HV supply '+hv.toFixed(2)+' mW   ·   Other '+r.toFixed(2)+' mW'
+ el('limit').textContent=budget>r+p?'Maximum HV load for 90 days at these settings is '+((budget-r-p)*10*e/v).toFixed(2)+' µA.':'No power remains for the HV load.'
+}
+document.addEventListener('input',update)
+el('old').onclick=()=>{el('load').value=(el('volts').valueAsNumber/11.5).toFixed(3);update()}
+el('new').onclick=()=>{[600,1,50,0.5,12].forEach((value,k)=>document.querySelectorAll('input')[k].value=value);update()}
+update()
+</script></html>
